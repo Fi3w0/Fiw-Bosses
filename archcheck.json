@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "max_lines": 400,
+  "sources": [
+    "**/*.java",
+    "**/*.kt"
+  ],
+  "size_exempt": [
+    "**/src/test/**",
+    "buildSrc/**"
+  ],
+  "ratchet": {
+    "common-1.20.1/src/main/java/com/fiw/fiw_bosses/command/BossCommand.java": 766,
+    "common-1.20.1/src/main/java/com/fiw/fiw_bosses/entity/BossEntity.java": 1577,
+    "common-1.20.1/src/main/java/com/fiw/fiw_bosses/goal/DomainGoal.java": 510,
+    "common-1.21.1/src/main/java/com/fiw/fiw_bosses/command/BossCommand.java": 766,
+    "common-1.21.1/src/main/java/com/fiw/fiw_bosses/entity/BossEntity.java": 1575,
+    "common-1.21.1/src/main/java/com/fiw/fiw_bosses/goal/DomainGoal.java": 509,
+    "common-1.21.11/src/main/java/com/fiw/fiw_bosses/command/BossCommand.java": 766,
+    "common-1.21.11/src/main/java/com/fiw/fiw_bosses/entity/BossEntity.java": 1577,
+    "common-1.21.11/src/main/java/com/fiw/fiw_bosses/goal/DomainGoal.java": 509,
+    "common-1.21.8/src/main/java/com/fiw/fiw_bosses/command/BossCommand.java": 766,
+    "common-1.21.8/src/main/java/com/fiw/fiw_bosses/entity/BossEntity.java": 1579,
+    "common-1.21.8/src/main/java/com/fiw/fiw_bosses/goal/DomainGoal.java": 509,
+    "common-26.1.2/src/main/java/com/fiw/fiw_bosses/command/BossCommand.java": 766,
+    "common-26.1.2/src/main/java/com/fiw/fiw_bosses/entity/BossEntity.java": 1580,
+    "common-26.1.2/src/main/java/com/fiw/fiw_bosses/goal/DomainGoal.java": 509,
+    "common-26.3/src/main/java/com/fiw/fiw_bosses/command/BossCommand.java": 766,
+    "common-26.3/src/main/java/com/fiw/fiw_bosses/entity/BossEntity.java": 1580,
+    "common-26.3/src/main/java/com/fiw/fiw_bosses/goal/DomainGoal.java": 509,
+    "core/src/main/java/com/fiw/fiw_bosses/config/ConfigValidator.java": 585
+  },
+  "boundaries": [
+    {
+      "name": "core has no Minecraft or loader code",
+      "paths": [
+        "core/**/*.java",
+        "core/**/*.kt"
+      ],
+      "forbid": [
+        "^\\s*import\\s+(net\\.minecraft|com\\.mojang|net\\.fabricmc|net\\.neoforged|net\\.minecraftforge)\\b"
+      ]
+    },
+    {
+      "name": "common code has no loader-specific code",
+      "paths": [
+        "common*/**/*.java",
+        "common*/**/*.kt"
+      ],
+      "forbid": [
+        "^\\s*import\\s+(net\\.fabricmc|net\\.neoforged|net\\.minecraftforge)\\b"
+      ]
+    }
+  ],
+  "forbid": [
+    {
+      "name": "no machine-specific paths",
+      "paths": [
+        "**/*.java",
+        "**/*.kt",
+        "**/*.json",
+        "**/*.gradle",
+        "**/*.kts",
+        "**/*.properties"
+      ],
+      "patterns": [
+        "/Users/fiw\\b",
+        "/home/fiw\\b",
+        "C:\\\\\\\\Users\\\\\\\\"
+      ]
+    }
+  ]
+}
