@@ -1,47 +1,64 @@
-Abilities are the special attacks and tricks a boss uses on top of its normal melee hit. Each
-[phase](Phases) has its own `abilities` list, so a boss can learn new moves as it loses health.
-There are 61 abilities; each one has its own page, listed at the bottom.
+![abilities: 61](https://img.shields.io/badge/abilities-61-e5534b?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-## Adding an ability
+Abilities are the special attacks and tricks a boss uses on top of its normal melee hit. Each [phase](Phases) has its own `abilities` list, so a boss can learn new moves as it loses health. Every ability has its own page with a diagram, settings, examples and a timeline; they are all listed at the bottom, grouped by role.
 
-Put an entry in a phase's `abilities` list:
+> [!TIP]
+> New to abilities? Start a boss with one readable attack ([earthquake](earthquake), [aoe_smash](aoe_smash) or [beam](beam)), test it, then add a second one in a later phase.
+
+## Quick example
+
+A two-phase boss: a slam at full health, then a crack and a cage once it drops below half.
 
 ```json
-{ "type": "earthquake", "cooldownTicks": 160, "params": { "length": 20, "damage": 9 } }
+{
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        { "type": "slam", "cooldownTicks": 120 }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.5,
+      "transitionMessage": "&cThe ground answers to me!",
+      "abilities": [
+        { "type": "bone_cage", "cooldownTicks": 220 },
+        { "type": "earthquake", "cooldownTicks": 160, "params": { "damage": 10 } }
+      ]
+    }
+  ]
+}
 ```
+
+## Adding an ability
 
 | Key | Default | What it does |
 |-----|---------|--------------|
 | `type` | required | The ability id, for example `earthquake`. A typo is reported by `/boss validate` and the ability is skipped. |
-| `cooldownTicks` | `60` | Wait after the ability ends before it can be used again. Counted every 2nd game tick, so `60` is about 6 s. A few abilities use it differently; their pages say so. |
-| `params` | `{}` | The ability's own settings. Anything you leave out uses the default from its page. Unknown keys are ignored, so check the spelling. |
+| `cooldownTicks` | `60` | Wait after the ability ends before it can be used again. Counted every 2nd game tick, so `60` is about 6 s and `200` about 20 s. A few abilities use it differently; their pages say so. |
+| `params` | `{}` | The ability's own settings. Anything you leave out uses the default from its page. |
 
-Most abilities also take a `taunt` param: a chat line sent as `[Boss] text` to players within 48
-blocks, with `&` colour codes. Each page says when its taunt is sent.
+Most abilities also take a `taunt` param: a chat line sent as `[Boss] text` to players within 48 blocks, with `&` colour codes. Each page says when its taunt is sent.
+
+> [!WARNING]
+> Unknown keys inside `params` are ignored without a warning. If a change does nothing, check the spelling against the ability's settings table.
 
 ## Timing
 
-Minecraft runs mob AI every 2nd game tick, and most abilities count their time in those steps.
-For every ability except [earthquake](earthquake), [doom_mark](doom_mark) and
-[bone_cage](bone_cage), a value written in ticks lasts about twice as long as the number suggests:
-`duration: 100` is about 10 s, and a speed in "blocks per tick" moves at half that per game tick.
-Those three count real ticks (`20` = 1 s). Potion effect durations (Slowness, Glowing and so on)
-are always real ticks. Each ability page gives the real time in seconds at the defaults.
+Minecraft runs mob AI every 2nd game tick, and most abilities count their time in those steps of 0.1 s. For every ability except [earthquake](earthquake), [doom_mark](doom_mark) and [bone_cage](bone_cage), a value written in ticks lasts about twice as long as the number suggests: `duration: 100` is about 10 s, and a speed in "blocks per tick" moves at half that per game tick. Those three count real ticks (`20` = 1 s). Potion effect durations (Slowness, Glowing and so on) are always real ticks. Every ability page gives real seconds at the defaults, and its timeline shows the whole cast.
 
 ## Order and priority
 
-The order of the `abilities` list is the priority: the first entry wins when two abilities want
-to start together. An ability that holds the boss still or turns it toward a target can be cut
-off by an earlier one that also does. Abilities that do neither (such as [shield](shield),
-[heal](heal) or [summon_minions](summon_minions)) run alongside everything else. The boss's normal
-melee hit never interrupts an ability.
+The order of the `abilities` list is the priority: the first entry wins when two abilities want to start together. An ability that holds the boss still or turns it toward a target can be cut off by an earlier one that also does. Abilities that do neither (such as [shield](shield), [heal](heal) or [summon_minions](summon_minions)) run alongside everything else. The boss's normal melee hit never interrupts an ability.
+
+> [!NOTE]
+> Put long casts (domains, beams, channels) first in the list so a quick attack cannot cut them off.
 
 ## Who gets hit and how hard
 
-- Each page says whether the ability hits only players or any mob the boss may attack.
+- Each page's badges say whether the ability hits only players or players and mobs, and whether armor reduces the damage.
 - Allies are spared by the [faction](Factions) and friendly-fire settings.
-- Ability damage is multiplied by the phase's `damageMultiplier` and `abilityDamageMultiplier`,
-  and by the [variant](Variants) the boss spawned as.
+- Ability damage is multiplied by the phase's `damageMultiplier` and `abilityDamageMultiplier`, and by the [variant](Variants) the boss spawned as.
 - Players in creative or spectator mode are skipped by most abilities.
 
 ## All abilities
@@ -156,6 +173,6 @@ melee hit never interrupts an ability.
 
 <!-- index:end -->
 
-**Works on:** every version and loader. Small visual differences on 1.20.1 are noted on each page.
+---
 
-**See also:** [Phases](Phases), [Minions](Minions), [Troubleshooting](Troubleshooting)
+**Works on:** every version and loader; small visual differences on 1.20.1 are noted on each page. **See also:** [Phases](Phases) · [Minions](Minions) · [Troubleshooting](Troubleshooting)

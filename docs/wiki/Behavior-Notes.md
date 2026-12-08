@@ -1,5 +1,24 @@
 This page collects the rules that apply to every boss and are not set in any one config field: who a boss attacks, how abilities share the boss's attention, when it cannot be hurt, and what survives a restart. Read it when a boss does something you did not expect.
 
+> [!TIP]
+> Quickest check: boss does something odd? Read the section named after it here (targeting, ability order, invulnerable states, restarts). Most surprises are in one of those four.
+
+## Quick example
+
+Ability order is priority. Here the boss always lets `charge` finish before `slam` can interrupt it, because `charge` comes first in the list:
+
+```json
+{
+  "abilities": [
+    { "type": "charge", "cooldownTicks": 120 },
+    { "type": "slam", "cooldownTicks": 100, "params": { "radius": 4, "damage": 8 } },
+    { "type": "heal", "cooldownTicks": 400, "params": { "amount": 60.0 } }
+  ]
+}
+```
+
+`heal` locks nothing, so it can run beside the others.
+
 ## Targeting
 
 - A boss only targets players. It picks the nearest player when it activates, and it also fights back against whoever hurts it.
@@ -31,6 +50,24 @@ The per ability pages say which ones lock the boss. Cooldown and timing numbers 
 - Explosions do not damage or push bosses.
 - Damage with the generic kill type (`/kill`, `/boss kill`) always lands, whatever the state.
 
+## Examples
+
+**Put the signature attack first.** The ability that must never be interrupted goes first in the list. A minor attack goes last.
+
+```json
+{ "abilities": [ { "type": "beam", "cooldownTicks": 160 }, { "type": "melee_slash", "cooldownTicks": 60 } ] }
+```
+
+**Let a boss be wounded in its intro.** A boss with `preFightDialogue` cannot be hurt until a player right-clicks it, so players cannot snipe it from afar. See [Dialogue](Dialogue).
+
+**Keep movement smart for a duelist, plain for a tank.** `side` (default) circles the target, `vanilla` charges straight in.
+
+```json
+{ "movement": "vanilla" }
+```
+
+**Remove a boss safely.** `/boss kill` gives no rewards or records. Use it for test bosses. For a real kill use a weapon or plain `/kill`.
+
 ## Rewards and records
 
 - A boss pays out its loot, rewards and summary once, however it dies.
@@ -53,6 +90,12 @@ The per ability pages say which ones lock the boss. Cooldown and timing numbers 
 
 Admin commands and the full list of settings live on [Commands](Commands) and [Boss Fields](Boss-Fields).
 
-**Works on:** every version and loader.
+> [!WARNING]
+> Deleting a boss file does not remove living bosses at once. They vanish the next time they load, so do not expect `/boss reload` to clear the arena.
 
-**See also:** [Phases](Phases), [Movement](Movement), [Abilities](Abilities), [Anti-Cheese](Anti-Cheese)
+> [!NOTE]
+> Phases never go back up when the boss heals. Only `/boss phase` moves a boss to an earlier phase.
+
+---
+
+**Works on:** every version and loader. **See also:** [Phases](Phases) · [Movement](Movement) · [Abilities](Abilities) · [Anti-Cheese](Anti-Cheese)

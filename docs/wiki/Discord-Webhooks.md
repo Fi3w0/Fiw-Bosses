@@ -1,5 +1,18 @@
 A Discord webhook posts a message into one of your Discord channels every time a boss is killed for real. Use it to announce kills to your community. Posting happens in the background and never slows the server.
 
+> [!TIP]
+> Quickest start: create the webhook in Discord, paste its URL into `settings.json` under `webhooks.discord`, run `/boss reload`, then kill a test boss with a weapon, not `/boss kill`.
+
+## Quick example
+
+The global webhook, used for every boss:
+
+```json
+{
+  "webhooks": { "discord": "https://discord.com/api/webhooks/ID/TOKEN" }
+}
+```
+
 ## Set it up
 
 In Discord, open your channel settings, go to Integrations, create a webhook and copy its URL. Put it in `config/fiw_bosses/settings.json`, then run `/boss reload`:
@@ -26,6 +39,32 @@ A boss can use its own channel, or opt out of the global one:
 }
 ```
 
+## Examples
+
+**One channel for all bosses.** The global line above, nothing else.
+
+**World boss in its own channel.** Everyday bosses use the global webhook, the world boss posts into an announcements channel.
+
+```json
+{
+  "id": "evening_titan",
+  "webhook": { "discord": "https://discord.com/api/webhooks/ID/TOKEN" }
+}
+```
+
+**Silence a test boss.** The global webhook stays on, this boss never posts.
+
+```json
+{ "id": "test_boss", "webhook": { "enabled": false } }
+```
+
+**Pause everything but keep the URL.** Useful for maintenance, for example when you test bosses all day.
+
+```json
+{ "webhooks": { "discord": "https://discord.com/api/webhooks/ID/TOKEN", "enabled": false } }
+```
+
+> [!WARNING]
 > Never post a webhook URL in an issue, a screenshot or a log. Anyone who has it can post to your channel.
 
 ## Settings
@@ -68,6 +107,9 @@ It posts on every kill that counts: the boss died, the damage record is not empt
 
 The post is one attempt with a 5 second connection limit and a 10 second request limit. There are no retries. If Discord is unreachable or answers with an error, a warning is logged and the kill is not posted later.
 
-**Works on:** every version and loader.
+> [!NOTE]
+> The post does not depend on the fight summary. You can have the Discord feed with the in-game summary off.
 
-**See also:** [Settings File](Settings-File), [Fight Summary](Fight-Summary), [Kill Records](Kill-Records)
+---
+
+**Works on:** every version and loader. **See also:** [Settings File](Settings-File) · [Fight Summary](Fight-Summary) · [Kill Records](Kill-Records)

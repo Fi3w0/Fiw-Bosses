@@ -1,5 +1,24 @@
 Equipment is what the boss holds and wears: weapon, shield and armor. It shows on the boss and lets you give it enchanted or custom items. You can also swap the gear when a new phase starts.
 
+> [!TIP]
+> Start with `item` only: `{ "item": "minecraft:diamond_sword" }` in `mainHand`. Add `nbt` for enchants and names later, and `equipment` in a phase to swap gear mid fight.
+
+## Quick example
+
+```json
+{
+  "id": "guard_captain",
+  "displayName": "&7Guard Captain",
+  "equipment": {
+    "mainHand": { "item": "minecraft:iron_sword" },
+    "chest": { "item": "minecraft:iron_chestplate" }
+  },
+  "phases": [ {} ]
+}
+```
+
+An iron sword in hand and an iron chestplate on. Every other slot stays empty.
+
 ## Slots
 
 Every slot is optional. Leave a slot out, or set it to `null`, and the boss wears nothing there.
@@ -31,6 +50,42 @@ The slots are `mainHand`, `offHand`, `head`, `chest`, `legs` and `feet`. Each ho
 The mod does not change how worn items behave. As on any mob, armor and weapons can add their usual bonuses on top of the boss's own `armor` and `attackDamage`, so check the real numbers in a test fight. A boss holding `minecraft:mace` also gets the vanilla mace smash attack, the same as any mob that holds one. To tame it, use `"minecraft:mace"` in [Damage Protection](Damage-Protection).
 
 A boss with a `renderEntity` disguise still gets its equipment, shown on the disguised mob where the model supports it.
+
+## Examples
+
+**Armed and armored.** A full diamond set for a knight. The first snippet in [Slots](#slots) shows it.
+
+**Bow archer.** A boss that visibly holds a bow, with a ranged ability to match.
+
+```json
+{
+  "id": "forest_archer",
+  "displayName": "&2Forest Archer",
+  "equipment": { "mainHand": { "item": "minecraft:bow" }, "head": { "item": "minecraft:leather_helmet" } },
+  "movement": "sniper",
+  "phases": [
+    { "abilities": [ { "type": "ranged_projectile", "cooldownTicks": 30 } ] }
+  ]
+}
+```
+
+**Named weapon.** A sharpness V sword. The NBT section below explains each part and how to add a name.
+
+```json
+{
+  "id": "blademaster",
+  "displayName": "&cBlademaster",
+  "equipment": {
+    "mainHand": {
+      "item": "minecraft:diamond_sword",
+      "nbt": "{Enchantments:[{id:\"minecraft:sharpness\",lvl:5}]}"
+    }
+  },
+  "phases": [ {} ]
+}
+```
+
+**Gear that changes per phase.** Starts with iron and finishes in netherite, see [Equipment per phase](#equipment-per-phase).
 
 ## NBT and custom items
 
@@ -105,6 +160,9 @@ A slot cannot be cleared by a phase: leaving it out keeps the old item. To show 
 
 Minions have the same `equipment` block, see [Minions](Minions).
 
-**Works on:** every version and loader. Only the `nbt` format differs on 1.20.1, see above.
+> [!WARNING]
+> Equipment is only a look and a hand item. It does not make the boss stronger by itself: a boss with a diamond sword still hits for its own `attackDamage` plus whatever the item adds, so test the real numbers. A boss holding `minecraft:mace` also uses the vanilla mace smash.
 
-**See also:** [Boss Fields](Boss-Fields), [Phases](Phases), [Looks](Looks), [Fiw Custom Items](Fiw-Custom-Items)
+---
+
+**Works on:** every version and loader. Only the `nbt` format differs on 1.20.1, see above. **See also:** [Boss Fields](Boss-Fields) · [Phases](Phases) · [Looks](Looks) · [Fiw Custom Items](Fiw-Custom-Items)

@@ -2,6 +2,19 @@ The fight summary is an optional chat recap sent when a boss dies: the killing b
 
 Only real participants appear. A player who never took part is never listed as "0 damage".
 
+> [!TIP]
+> Quickest start: run `/boss summary on` as an admin. It saves to `settings.json` and every boss sends the recap from the next kill.
+
+## Quick example
+
+Turn it on for the whole server in `settings.json`, with a top 5 list and a larger audience:
+
+```json
+{
+  "fightSummary": { "enabled": true, "topCount": 5, "broadcastRange": 96 }
+}
+```
+
 ## What it looks like
 
 ```text
@@ -54,7 +67,45 @@ The global values live in `settings.json` under `fightSummary`. A boss can overr
 
 A section with no entries (nobody took damage, nobody died) is left out.
 
-Per-boss override, always on for this boss, only the damage ranking:
+### Settings in practice
+
+- `topCount` sets how long the rankings are. `3` fits a 5-player group, `5` to `10` suits a raid. The `/boss summary top` command accepts `1` to `10`.
+- `broadcastRange` is only about outsiders. Participants always get the message wherever they are. Raise it for a world boss so onlookers see it, set `0` to tell only the fighters.
+- Turn off `showDamageTaken` and `showDeaths` when you do not want to shame players who died. Keep `showUniqueDrops` on for raids: it announces who won the rare item.
+- `showDuration` and `showKillingBlow` are cheap, keep them on.
+
+## Examples
+
+**Server default.** On for everybody, standard lists. This goes in `settings.json`.
+
+```json
+{ "fightSummary": { "enabled": true } }
+```
+
+**One boss only.** The global summary stays off. This boss, a raid boss, turns it on with a top 5.
+
+```json
+{
+  "id": "raid_titan",
+  "fightSummary": { "enabled": true, "topCount": 5 }
+}
+```
+
+**Quiet boss.** Damage ranking only, shown to the fighters and nobody else.
+
+```json
+{
+  "fightSummary": {
+    "enabled": true,
+    "showDamageTaken": false,
+    "showDeaths": false,
+    "showKillingBlow": false,
+    "broadcastRange": 0
+  }
+}
+```
+
+**Always on for this boss**, with the damage ranking only and a longer list:
 
 ```json
 {
@@ -78,8 +129,9 @@ These commands change the global values and save them to `settings.json`. They n
 /boss summary show <damage|taken|deaths|drops|killer|duration> <true|false>
 ```
 
-`/boss summary` rewrites the whole `settings.json`. If the file had a mistake when it was loaded, fix and reload it first, otherwise the defaults are saved over it.
+> [!WARNING]
+> `/boss summary` rewrites the whole `settings.json`. If the file had a mistake when it was loaded, fix and reload it first, otherwise the defaults are saved over it.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Raid Rewards](Raid-Rewards), [Settings File](Settings-File), [Discord Webhooks](Discord-Webhooks), [Kill Records](Kill-Records)
+**Works on:** every version and loader. **See also:** [Raid Rewards](Raid-Rewards) · [Settings File](Settings-File) · [Discord Webhooks](Discord-Webhooks) · [Kill Records](Kill-Records)

@@ -1,5 +1,25 @@
 Looks cover what the boss looks like and how big it is: a player skin, a disguise as another mob, its size and its hitbox. Every boss is the same FIW boss entity underneath, which is what gives it phases, abilities, a boss bar and saved state. The look is only the outside.
 
+> [!TIP]
+> Quickest start: set `"renderEntity": "minecraft:zombie"` (or any mob id) to look like that mob, or `"skin": { "type": "player", "value": "SomeName" }` for a player look. You do not need a skin file to start.
+
+## Quick example
+
+A boss that looks like a skeleton, is half as big again and has a longer reach:
+
+```json
+{
+  "id": "bone_giant",
+  "displayName": "&fBone Giant",
+  "renderEntity": "minecraft:skeleton",
+  "scale": 1.5,
+  "reach": 1.0,
+  "phases": [ {} ]
+}
+```
+
+Each part is explained below: the disguise in [renderEntity and baseEntity](#renderentity-and-baseentity), the size in [Size and hitbox](#size-and-hitbox).
+
 ## Skin
 
 By default a boss has the Steve skin. The `skin` block sets another one.
@@ -41,6 +61,16 @@ The server asks Mojang for the skin of that account when the server starts and o
 The file is read at server start and on `/boss reload`. If it is missing, the log says `Skin file not found: ...` and the boss keeps the default skin.
 
 A `renderEntity` or `baseEntity` disguise (below) replaces the skin completely.
+
+## Settings at a glance
+
+| Field | Default | Use it to |
+|-------|---------|-----------|
+| `skin` | player `Steve` | Give the boss a player look. |
+| `renderEntity` | none | Disguise it as another mob. Wins over `baseEntity` and over `skin`. |
+| `baseEntity` | `"custom"` | Same disguise, older style. Leave as `"custom"` for bosses. |
+| `scale` | `1.0` | Make it bigger or smaller, hitbox included. |
+| `reach` | `0.0` | Give it extra melee reach. |
 
 ## renderEntity and baseEntity
 
@@ -98,6 +128,60 @@ The hitbox follows the look. A boss with a `renderEntity` gets that mob's hitbox
 - `scale` and `reach` also work on custom minions (`"baseEntity": "custom"`). Shadow clones copy them. Difficulty [variants](Variants) keep the boss's size.
 - Both the server and the clients must run the same mod version for sizes to show correctly.
 
-**Works on:** every version and loader. On 1.20.1, which has no scale attribute, the size is synced by the mod itself, with the same result.
+## Examples
 
-**See also:** [Boss Fields](Boss-Fields), [Equipment](Equipment), [Minions](Minions), [Troubleshooting](Troubleshooting#the-skin-is-steve-or-the-wrong-size)
+**Player skin from a name.** The simplest look change.
+
+```json
+{ "id": "notch_double", "displayName": "&bNotch Double", "skin": { "type": "player", "value": "Notch" }, "phases": [ {} ] }
+```
+
+**Custom skin file.** Put `ghoul.png` in `config/fiw_bosses/skins/` first.
+
+```json
+{
+  "id": "ghoul",
+  "displayName": "&2Ghoul",
+  "skin": { "type": "file", "value": "ghoul", "slim": false },
+  "phases": [ {} ]
+}
+```
+
+**Mob disguise that keeps FIW abilities.** A warden look with teleporting movement and its own size.
+
+```json
+{
+  "id": "warden_cultist",
+  "displayName": "&3Warden Cultist",
+  "renderEntity": "minecraft:warden",
+  "movement": "phase_walk",
+  "phases": [ {} ]
+}
+```
+
+**Tiny, quick boss.** Half size, so it hits from closer and is harder to hit.
+
+```json
+{ "id": "imp", "displayName": "&cImp", "scale": 0.5, "speed": 0.38, "reach": 0.5, "phases": [ {} ] }
+```
+
+**Colossus.** Twice the size, with its abilities tuned for it. Remember that ability `radius` and `range` do not grow with `scale`.
+
+```json
+{
+  "id": "colossus",
+  "displayName": "&8Colossus",
+  "renderEntity": "minecraft:iron_golem",
+  "scale": 2.0,
+  "phases": [
+    { "abilities": [ { "type": "aoe_smash", "cooldownTicks": 80, "params": { "radius": 8 } } ] }
+  ]
+}
+```
+
+> [!WARNING]
+> A boss with a `renderEntity` ignores `skin` completely. If your skin never shows, check that no `renderEntity` or mob id in `baseEntity` is set.
+
+---
+
+**Works on:** every version and loader. On 1.20.1, which has no scale attribute, the size is synced by the mod itself, with the same result. **See also:** [Boss Fields](Boss-Fields) · [Equipment](Equipment) · [Minions](Minions) · [Troubleshooting](Troubleshooting#the-skin-is-steve-or-the-wrong-size)

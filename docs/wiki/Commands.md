@@ -1,4 +1,20 @@
-Every FIW Bosses command starts with `/boss`. You need permission level 2 (game master) to use any of them, and level 3 (admin) for `reload` and `validate`. The console and operators with a high enough level can use all of them. Boss ids and minion ids are suggested as you type.
+Every FIW Bosses command starts with `/boss`. You need permission level 2 (game master) to use any of them, and level 3 (admin) for `reload` and `validate`. The console and operators with a high enough level can use all of them. Boss ids and minion ids are suggested as you type. Run them in game or from the server console. If you are new, the five you will use every day are `validate`, `reload`, `spawn`, `kill` and `phase`.
+
+> [!TIP]
+> Type `/boss spawn ` and press Tab: boss ids from your files are suggested as you type, so you never have to remember them.
+
+## Quick example
+
+The test loop for any edit, in order:
+
+```text
+/boss validate
+/boss reload
+/boss kill first_boss
+/boss spawn first_boss
+```
+
+`validate` finds mistakes without changing anything. `reload` reads the files again. `kill` removes the old boss, which still has the old settings, and `spawn` makes a fresh one with the new file.
 
 ## All commands
 
@@ -31,7 +47,7 @@ Every FIW Bosses command starts with `/boss`. You need permission level 2 (game 
 | `/boss summary top <n>` | 2 | Set how many players the ranking lists (1 to 10). |
 | `/boss summary show <section> <true/false>` | 2 | Show or hide one section. |
 
-`<targets>` is a normal entity selector, for example `@e[type=fiw_bosses:boss,limit=1,sort=nearest]`.
+`<targets>` is a normal entity selector, for example `@e[type=fiw_bosses:boss,limit=1,sort=nearest]`. That one means "the single closest boss to me". Use `@e[type=fiw_bosses:boss]` for every boss, or add `,distance=..30` to only pick bosses within 30 blocks.
 
 ## Spawning
 
@@ -73,6 +89,43 @@ These move a boss without touching its HP. Targets must be bosses whose fight ha
 /boss phase @e[type=fiw_bosses:boss,limit=1,sort=nearest] next
 /boss rage @e[type=fiw_bosses:boss,limit=1,sort=nearest] start fury
 /boss rage @e[type=fiw_bosses:boss,limit=1,sort=nearest] end
+```
+
+## Examples
+
+**Test phase 2 without grinding.** Spawn the boss, then jump straight to its second phase. The transition message and sound play as normal.
+
+```text
+/boss spawn first_boss
+/boss phase @e[type=fiw_bosses:boss,limit=1,sort=nearest] set 2
+```
+
+**Fix a summon that is stuck.** A boss died in an odd way and the summon item says it is still alive. Look first, then clear it.
+
+```text
+/boss limits first_boss
+/boss limits first_boss reset
+```
+
+**Test a rage.** The boss needs a `rages` block with a rage called `fury`, see [Rages and Enrage](Rages-and-Enrage). Start it, watch it, end it.
+
+```text
+/boss rage @e[type=fiw_bosses:boss,limit=1,sort=nearest] start fury
+/boss rage @e[type=fiw_bosses:boss,limit=1,sort=nearest] end
+```
+
+**Clean up after a test session.** Remove every boss and every minion in loaded chunks.
+
+```text
+/boss kill all
+/boss minion kill all
+```
+
+**Quieten the chat after a kill.** Show only the top 3 players and hide the deaths section.
+
+```text
+/boss summary top 3
+/boss summary show deaths false
 ```
 
 ## Reload and validate
@@ -119,6 +172,9 @@ The summary is the chat message after a kill, see [Fight Summary](Fight-Summary)
 /boss summary show deaths false
 ```
 
-**Works on:** every version and loader. The permission levels are the same everywhere.
+> [!WARNING]
+> `/boss kill` is an admin kill: no raid rewards, no reward commands, no fight summary and no kill record. Do not use it to "finish" a real fight if players expect their rewards.
 
-**See also:** [Config Files](Config-Files), [Troubleshooting](Troubleshooting), [Phases](Phases)
+---
+
+**Works on:** every version and loader. The permission levels are the same everywhere. **See also:** [Config Files](Config-Files) · [Troubleshooting](Troubleshooting) · [Phases](Phases)

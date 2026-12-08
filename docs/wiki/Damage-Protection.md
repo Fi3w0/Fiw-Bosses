@@ -1,5 +1,23 @@
 Damage protection scales or blocks the damage a boss takes, depending on the weapon or the type of damage. Use it to tame over-tuned weapons such as the mace or spear, or custom weapons from other mods, or to give a boss immunities.
 
+> [!TIP]
+> Start with one key. If players cheese the boss with one weapon, set that weapon's item id to `0.3` and test again. Add more keys only when you see a real problem.
+
+## Quick example
+
+The mace is the usual culprit, so this boss takes 20% from it and is also resistant to magic:
+
+```json
+{
+  "id": "mace_proof",
+  "displayName": "&8Mace Proof",
+  "protection": { "minecraft:mace": 0.2, "magic": 0.5 },
+  "phases": [ {} ]
+}
+```
+
+A fuller version with every kind of key:
+
 ```json
 {
   "id": "armored_boss",
@@ -50,6 +68,34 @@ There are three kinds of key. The first that matches wins.
 
 Damage that matches no key is taken in full. Because the item key is checked first, a player holding a mace with `"minecraft:mace": 0.2` set deals 20% damage with every hit, including a potion thrown while the mace is still in their main hand.
 
+## Examples
+
+**Immune to fall damage.** Players cannot kill it by dropping it from a height. `0` means the hit is cancelled.
+
+```json
+{ "protection": { "fall": 0 } }
+```
+
+**Fire boss.** Fire and lava do nothing, explosions only a little, water and cold are normal.
+
+```json
+{ "protection": { "fire": 0, "explosion": 0.5 } }
+```
+
+**Archer killer.** Arrows and other projectiles do 20%, so players must go into melee.
+
+```json
+{ "protection": { "projectile": 0.2 } }
+```
+
+**Weak to one weapon.** A boss that takes triple damage from a trident and half from everything a player holds in melee.
+
+```json
+{ "protection": { "minecraft:trident": 3.0, "melee": 0.5 } }
+```
+
+Check order matters here: the item key matches first, so a trident hit uses `3.0`, not the `melee` value.
+
 ## Per phase
 
 A [phase](Phases) can have its own `protection` map. It is merged over the boss's map **key by key**: a key in the phase map replaces the boss value for that key, and keys the phase does not mention keep the boss's value.
@@ -93,6 +139,9 @@ Where a damage type is missing, use the item id instead: `"minecraft:mace": 0.2`
 
 `protection` also works on custom minions (`"baseEntity": "custom"`), at the top level of the minion file. Minions with a vanilla `baseEntity` are not affected, see [Minions](Minions).
 
-**Works on:** every version and loader, with the damage type differences above.
+> [!WARNING]
+> `0` means full immunity, not "no protection". The hit is cancelled with no hurt animation, which looks like a bug to players. A multiplier of `1.0` is the neutral value.
 
-**See also:** [Boss Fields](Boss-Fields), [Phases](Phases), [Factions](Factions), [Equipment](Equipment)
+---
+
+**Works on:** every version and loader, with the damage type differences above. **See also:** [Boss Fields](Boss-Fields) · [Phases](Phases) · [Factions](Factions) · [Equipment](Equipment)

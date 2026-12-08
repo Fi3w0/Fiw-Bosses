@@ -1,11 +1,18 @@
 Schedules make a boss spawn on its own at a set place, either every N minutes or at fixed times of day, with server-wide countdown messages first. Use them for world events. At most one boss from a schedule is alive at a time. While the last one lives (even in an unloaded chunk) the schedule skips its turn.
 
+> [!TIP]
+> Quickest start: copy `examples/schedules/clockwork_guardian.json` into `config/fiw_bosses/bosses/`, run `/boss reload`, then use `/boss schedule trigger clockwork_guardian` to see the countdown and spawn now.
+
 There are two places to write a schedule:
 
 - In `settings.json` under `"schedules": [ ... ]`. Each entry needs `id` and `boss`.
 - In a boss file as `"schedule": { ... }`. `id` and `boss` default to that boss. A `boss` that names another boss is ignored with a warning.
 
 If the same boss is scheduled in both places, the boss file wins and the `settings.json` entry is ignored. `/boss reload` and the server log list every problem found. `examples/schedules/clockwork_guardian.json` is a working boss file with an interval schedule. Copy it to `config/fiw_bosses/bosses/`.
+
+## Quick example
+
+Two daily spawns of a hard Ember Warden in the Nether, at 18:00 and 21:30 server time, at one of two places, with a countdown at 10 minutes, 1 minute and 10 seconds.
 
 ```json
 {
@@ -27,7 +34,7 @@ If the same boss is scheduled in both places, the boss file wins and the `settin
 }
 ```
 
-The same inside a boss file (the schedule goes in the boss's own JSON):
+The same idea inside a boss file (the schedule goes in the boss's own JSON, and `id` and `boss` default to that boss):
 
 ```json
 {
@@ -70,7 +77,66 @@ Each location:
 | `x`, `z` | `0` | Block position. |
 | `y` | none | Height. When left out, the boss stands on the top block at that spot. |
 
+### intervalMinutes or times
+
+`intervalMinutes` is a repeating timer: `30` spawns every half hour, good for a busy server's roaming boss. `times` is a clock: `["20:00"]` is every evening at eight, good for an event people plan around. The clock is the server's time zone. There is no day-of-week setting, so for a weekends-only event use `enabled` and `/boss reload`, or run `/boss schedule trigger <id>` yourself.
+
+### announceSeconds
+
+Seconds before the spawn at which a countdown message goes out. `[600, 60, 10]` warns 10 minutes, 1 minute and 10 seconds before. Give `[]` for a surprise spawn, or `[300]` for one warning. The countdown also shows where the boss will appear, which is what draws players to the spot.
+
+### locations
+
+One entry is picked at random for each spawn. List several for a roaming boss. Leave out `y` and the boss stands on the highest block at that spot, which is almost always what you want. Give `y` for caves or the Nether, where a top block would be the ceiling.
+
 Message placeholders: `{boss}` (display name), `{time}` (such as `10m 00s` or `45s`), `{x}`, `{y}`, `{z}` and `{dimension}`. In the countdown, `{y}` shows `~` when the location has no `y`. In the spawn message `{y}` is the real height.
+
+## Examples
+
+**Roaming boss.** Spawns every 45 minutes at the world centre. Nothing else to set. This uses a default countdown.
+
+```json
+{ "id": "roamer", "boss": "clockwork_guardian", "intervalMinutes": 45, "locations": [ { "x": 0, "z": 0 } ] }
+```
+
+**Evening world boss.** One fixed time, a long warning, and a message that tells players where to go. There is no weekday setting, so for a weekends-only event flip `"enabled"` on Friday and Monday and run `/boss reload`.
+
+```json
+{
+  "id": "evening_titan",
+  "boss": "storm_sentinel",
+  "times": ["20:00"],
+  "locations": [ { "dimension": "minecraft:overworld", "x": 500, "z": -200 } ],
+  "announceSeconds": [900, 300, 60, 10],
+  "announceMessage": "&e{boss}&e rises in {time} at {x}, {z}. Bring friends!",
+  "spawnMessage": "&c{boss}&c has risen at {x}, {y}, {z}!"
+}
+```
+
+**Random lair, hard variant.** Two lairs in different dimensions, the nether one underground.
+
+```json
+{
+  "id": "hard_hunt",
+  "boss": "ember_warden",
+  "variant": "hard",
+  "intervalMinutes": 120,
+  "locations": [
+    { "dimension": "minecraft:overworld", "x": 300, "z": 300 },
+    { "dimension": "minecraft:the_nether", "x": 100, "y": 70, "z": -80 }
+  ],
+  "spawnMessage": "&4The hunt begins! {boss}&4 is at {x}, {y}, {z} in {dimension}."
+}
+```
+
+**Event with rewards and a record.** Pair a schedule with [Raid Rewards](Raid-Rewards) and a 22 hour lockout, so each player can loot the daily boss once a day. Scheduled spawns ignore [Spawn Limits](Spawn-Limits).
+
+```json
+{
+  "schedule": { "times": ["19:00"], "locations": [ { "x": 0, "z": 0 } ] },
+  "rewards": { "lootMode": "per_player", "lockoutHours": 22 }
+}
+```
 
 ## When it fires
 
@@ -98,6 +164,12 @@ Permission level 2.
 
 State is kept in `config/fiw_bosses/data/schedules.json`.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> A schedule with both `intervalMinutes` and `times`, or with neither, is disabled with a log warning, and so is one with no `locations`. After editing, read the log or run `/boss reload`, which lists every problem.
 
-**See also:** [Spawn Limits](Spawn-Limits), [Variants](Variants), [Settings File](Settings-File), [Commands](Commands)
+> [!NOTE]
+> Make sure the area is loaded and has room. If the boss does not fit at the spot, nothing spawns and that turn counts as done.
+
+---
+
+**Works on:** every version and loader. **See also:** [Spawn Limits](Spawn-Limits) · [Variants](Variants) · [Settings File](Settings-File) · [Commands](Commands)

@@ -2,6 +2,13 @@ Raid rewards turn a boss into an MMO style raid. Everyone who really fought it r
 
 Add a `rewards` block to the boss file. Without it the boss keeps the classic behaviour: its [loot](Loot) drops once on the ground.
 
+> [!TIP]
+> Quickest start: add `"rewards": { "lootMode": "per_player" }` and leave everything else out. Every player who did at least 5 percent of the boss's health gets their own roll of the `loot` list.
+
+## Quick example
+
+A raid boss. Each fighter rolls diamonds, the top 3 can win golden apples, one lucky player gets the unique sword, and the top dealer gets a nether star. Everyone is locked out for 24 hours.
+
 ```json
 {
   "rewards": {
@@ -41,7 +48,73 @@ A complete boss is in [`examples/raid/raid_titan.json`](https://github.com/Fi3w0
 | `lockoutPerVariant` | `false` | `false`: one lockout for the boss, shared by all its variants. `true`: each variant has its own. |
 | `lockoutMessage` | `&7You looted {boss}&7 recently. No rewards for another {time}.` | Sent to a locked-out player. Placeholders: `{boss}`, `{time}` (such as `1h 05m` or `12m 30s`). Empty means no message. |
 
+### minDamagePercent
+
+The bar to count as a real fighter. At `5.0`, a 1000 HP boss needs 50 damage from you. Raise it to `10` or more to stop players who tag along for one hit. Set `0` for small bosses where everyone in the fight record should be paid.
+
+### damageLuck and maxChance
+
+With `damageLuck` `0` every eligible player has the same odds, which is friendly to support players. With `1` odds follow damage: someone who dealt twice the average gets twice the `chance`. Values like `0.5` blend the two. `maxChance` stops the boost from reaching 100 percent. Example: an entry with `chance` `0.3`, `damageLuck` `1` and `maxChance` `0.9` can give the top dealer up to 90 percent, never more.
+
+### lockoutHours
+
+Use it to make the boss a daily or weekly event: `24` for daily, `168` for weekly. It counts real time and uses the player's id, so a rename does not reset it.
+
 The three command lists use the placeholders below. The `minDamagePercent` check uses the boss's final health, after its variant and affixes.
+
+## Examples
+
+**Everyone gets a roll.** The simplest raid setup. Every fighter gets their own roll for each entry.
+
+```json
+{
+  "rewards": { "lootMode": "per_player" },
+  "loot": [ { "item": "minecraft:diamond", "minCount": 2, "maxCount": 6 } ]
+}
+```
+
+**Reward effort.** Higher damage means better odds, and the top 3 get a bonus drop. A player must deal 10 percent to qualify.
+
+```json
+{
+  "rewards": { "lootMode": "per_player", "minDamagePercent": 10.0, "damageLuck": 0.7, "maxChance": 0.95 },
+  "loot": [
+    { "item": "minecraft:diamond", "minCount": 3, "maxCount": 8 },
+    { "item": "minecraft:enchanted_golden_apple", "chance": 0.4, "topRanks": 3 }
+  ]
+}
+```
+
+**Weekly boss with a lockout.** The loot is per player, and a player who got rewards cannot get more for a week. The locked-out message tells them how long is left.
+
+```json
+{
+  "rewards": {
+    "lootMode": "per_player",
+    "lockoutHours": 168,
+    "lockoutMessage": "&7You already looted {boss}&7. Come back in {time}."
+  },
+  "loot": [ { "item": "minecraft:netherite_ingot", "chance": 0.5 } ]
+}
+```
+
+**Hard variant with its own lockout.** Normal and hard are separate runs, so a player can loot each once a day. The hard variant also pays commands for the MVP.
+
+```json
+{
+  "rewards": {
+    "lootMode": "per_player",
+    "lockoutHours": 24,
+    "lockoutPerVariant": true,
+    "participantCommands": ["xp add {player} 10 levels"],
+    "mvpCommands": ["say {mvp} led the raid on {boss} with {percent}% of the damage!"]
+  },
+  "variants": {
+    "hard": { "healthMultiplier": 2.0, "lootMultiplier": 2.0 }
+  },
+  "loot": [ { "item": "minecraft:diamond", "minCount": 4, "maxCount": 10 } ]
+}
+```
 
 ## Who is eligible
 
@@ -84,7 +157,10 @@ Commands run as the server, with their output hidden. A leading `/` is allowed a
 
 With `lockoutHours` above `0`, every eligible player who is not already locked gets locked for that many hours as soon as the boss dies. A player who is still locked is removed from the roll: no loot, no commands, and they are not counted in `{participants}`. They still appear in the [Fight Summary](Fight-Summary) and are told how long is left.
 
-Lockouts are saved in `config/fiw_bosses/data/lockouts.json` and survive restarts. A lockout cannot stop the classic ground drop, since anyone can pick that up. Use `per_player` loot together with `lockoutHours`.
+Lockouts are saved in `config/fiw_bosses/data/lockouts.json` and survive restarts.
+
+> [!WARNING]
+> A lockout cannot stop the classic ground drop, since anyone can pick that up. Always use `"lootMode": "per_player"` together with `lockoutHours`.
 
 ## Cases that earn nothing
 
@@ -96,6 +172,9 @@ Lockouts are saved in `config/fiw_bosses/data/lockouts.json` and survive restart
 
 The damage record is saved with the boss, so rewards survive a restart in the middle of a fight.
 
-**Works on:** every version and loader.
+> [!NOTE]
+> Reward commands run as the server and skip silently when a placeholder is empty. Test them on a throwaway boss, since a command with a typo shows no error in game.
 
-**See also:** [Loot](Loot), [Fight Summary](Fight-Summary), [Kill Records](Kill-Records), [Variants](Variants)
+---
+
+**Works on:** every version and loader. **See also:** [Loot](Loot) · [Fight Summary](Fight-Summary) · [Kill Records](Kill-Records) · [Variants](Variants)

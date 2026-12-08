@@ -1,5 +1,22 @@
 Dialogue lets a boss talk. Before the fight it can wait, passive, until a player right-clicks it and then deliver a speech. When it is about to die it can say its last words first. Both are optional and independent.
 
+> [!TIP]
+> Put the boss's name in every line, as in the examples: dialogue lines go out as plain chat and the mod does not add a speaker name.
+
+## Quick example
+
+A boss that waits for a right-click, speaks, fights, and says a last line before dying:
+
+```json
+{
+  "id": "hermit",
+  "displayName": "&7Hermit",
+  "preFightDialogue": [ "&7[Hermit] &fWho disturbs my rest?" ],
+  "preDeathDialogue": [ "&7[Hermit] &fAt last, peace." ],
+  "phases": [ {} ]
+}
+```
+
 ## Pre-fight dialogue
 
 ```json
@@ -33,6 +50,13 @@ Lines go to every player within 80 blocks, as plain chat text. The boss's name i
 
 If the server restarts while a boss is waiting or in the middle of its speech, it goes back to waiting for a right-click. A boss that is still waiting does not idle-despawn, see [Idle](Idle).
 
+### Writing good lines
+
+- Keep each line short: a long line is hard to read before the next one arrives.
+- With the default `dialogueLineDelay` of `60`, every line stays on screen for 3 s. Use `80` to `100` for longer lines.
+- The last line is the best place for the threat that starts the fight. The boss attacks one delay after it.
+- Use colour to separate voices: `&6` for the boss, `&7` for narration.
+
 ## Pre-death dialogue
 
 ```json
@@ -61,6 +85,41 @@ How it plays:
 
 It happens once per boss. A hit from an admin kill (`/kill`, `/boss kill`) skips the speech. If the server restarts during the speech the boss comes back active at 1 HP and the next hit kills it. Lines go to players within 80 blocks.
 
-**Works on:** every version and loader.
+## Examples
 
-**See also:** [Boss Fields](Boss-Fields), [Text and Boss Bar](Text-and-Boss-Bar), [Idle](Idle), [Phases](Phases)
+**One line intro.** The shortest useful speech.
+
+```json
+{ "preFightDialogue": [ "&c[Warden] &fLeave." ] }
+```
+
+**Slow, dramatic intro.** Longer delay, one line at a time.
+
+```json
+{
+  "preFightDialogue": [
+    "&8[Lich] &7A thousand years I slept...",
+    "&8[Lich] &7And you wake me for this?",
+    "&4[Lich] &cThen join the dead."
+  ],
+  "dialogueLineDelay": 100
+}
+```
+
+**Boss that taunts in defeat.** Short lines, quick delay.
+
+```json
+{
+  "preDeathDialogue": [ "&6[Pirate] &fArgh!", "&6[Pirate] &fThe sea... takes me." ],
+  "preDeathDialogueDelay": 30
+}
+```
+
+**Both together.** The first example on this page, a hermit with both.
+
+> [!WARNING]
+> A boss with `preFightDialogue` is passive, immortal and silent until someone right-clicks it. If you test damage or abilities on it and "nothing works", this is why, see [Troubleshooting](Troubleshooting#the-boss-stands-still-or-is-stuck).
+
+---
+
+**Works on:** every version and loader. **See also:** [Boss Fields](Boss-Fields) · [Text and Boss Bar](Text-and-Boss-Bar) · [Idle](Idle) · [Phases](Phases)

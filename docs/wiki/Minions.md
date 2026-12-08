@@ -1,10 +1,16 @@
 A minion is a small mob a boss calls in to help during the fight. You define each one in its own file in `config/fiw_bosses/minions/`, then list it in a boss phase and give that boss the `summon_minions` ability.
 
+<!-- diagram: circle radius=6.5 label="summon spread" -->
+![Spawn spread](images/Minions-area.svg)
+
+> [!TIP]
+> Quickest start: copy the Quick example below into `config/fiw_bosses/minions/`, run `/boss reload`, then test it alone with `/boss minion spawn shadow_guard 3` before you wire it into a boss.
+
 There are two kinds. A **custom minion** (`baseEntity` `"custom"`, the default) uses the FIW body, so it can have abilities, a skin or disguise, smart movement, protection and factions. A **vanilla-base minion** is a real mob such as a zombie with new stats, name and gear, but it keeps its normal AI and few of the other settings work on it.
 
-## Minion file
+## Quick example
 
-One JSON object per file. Files must sit directly in `minions/` (subfolders are ignored) and end in `.json`. `/boss reload` re-reads them.
+A skeleton-looking guard with a sword, armor and a slash. It drops iron nuggets half the time. One JSON object per file. Files must sit directly in `minions/` (subfolders are ignored) and end in `.json`. `/boss reload` re-reads them.
 
 ```json
 {
@@ -31,9 +37,9 @@ One JSON object per file. Files must sit directly in `minions/` (subfolders are 
 }
 ```
 
-### Fields
+## Fields
 
-"Custom only" means the field is ignored for a vanilla-base minion.
+"Custom only" means the field is ignored for a vanilla-base minion. The sections after the table explain the settings that need more than a cell.
 
 | Field | Default | What it does |
 |-------|---------|--------------|
@@ -43,11 +49,11 @@ One JSON object per file. Files must sit directly in `minions/` (subfolders are 
 | `renderEntity` | none | Custom only. A mob id the minion looks like. The hitbox follows that mob. |
 | `scale` | `1.0` | Custom only. Size of model and hitbox, from `0.0625` to `16`. Values outside are clamped (a warning is logged). |
 | `reach` | `0.0` | Custom only. Extra melee reach in blocks, `0` to `16`. Negative means `0`. |
-| `health` | `40.0` | Max HP. A value of `0` or less logs a warning and the minion may die at once. |
+| `health` | `40.0` | Max HP. `20` dies fast to a diamond sword, `100` is a mini-boss. A value of `0` or less logs a warning and the minion may die at once. |
 | `armor` | `0.0` | Armor points. |
-| `speed` | `0.3` | Movement speed. A walking player is about `0.1`, sprinting about `0.13`. |
-| `attackDamage` | `6.0` | Base melee damage. |
-| `knockbackResistance` | `0.0` | `0.0` takes full knockback, `1.0` takes none. |
+| `speed` | `0.3` | Movement speed. A walking player is about `0.1`, sprinting about `0.13`. Higher values catch players and make kiting impossible, lower values (`0.2`) make slow brutes. |
+| `attackDamage` | `6.0` | Base melee damage per hit, reduced by player armor. Phase and variant multipliers of the owner boss do not apply to minions. |
+| `knockbackResistance` | `0.0` | `0.0` takes full knockback, `1.0` takes none. Use `1.0` for tanks that must not be pushed off a choke point. |
 | `movement` | `"normal"` | Custom only. See Movement below. An unknown value logs a warning and uses `"normal"`. |
 | `skin` | Steve | Custom only. `{ "type": "player" or "file", "value": name or file, "slim": false }`. Same as a boss skin, see [Looks](Looks). |
 | `equipment` | none | Slots `mainHand`, `offHand`, `head`, `chest`, `legs`, `feet`, each `{ "item", "nbt", "toolId" }`. Works for both kinds. `toolId` is described in [Fiw Custom Items](Fiw-Custom-Items). |
@@ -63,7 +69,11 @@ One JSON object per file. Files must sit directly in `minions/` (subfolders are 
 | `teleportWhenStuck` | `true` | Custom only. See Stuck minions below. |
 | `stuckSeconds` | `5` | Custom only. Seconds without progress before a stuck minion teleports. Minimum `1`. |
 
-### What a vanilla-base minion uses
+### Custom or vanilla-base
+
+Pick custom when you want abilities, loot, factions or a skin. Pick vanilla-base when you only want a tougher zombie with a name and gear, and the normal mob AI is fine.
+
+#### What a vanilla-base minion uses
 
 Only these fields: `baseEntity`, `displayName`, `health`, `armor`, `speed`, `attackDamage`, `knockbackResistance` and `equipment`. Everything else is ignored, including `loot`. A vanilla-base minion drops the normal loot of that mob, not the `loot` list. It also keeps its native AI (zombies break doors, skeletons shoot arrows) and is not part of the boss's own group, so `damageOwnGroup` and arena resets do not apply to it.
 
@@ -136,6 +146,65 @@ A minion only appears when its boss uses the `summon_minions` ability ([summon_m
 
 An entry with neither `minionId` nor `entityType` is reported by `/boss validate`.
 
+## Examples
+
+**Plain reinforcement.** A named vanilla zombie, no abilities. The easiest minion you can make: it is the `armored_zombie` file above, summoned like this.
+
+```json
+{
+  "hpThresholdPercent": 0.7,
+  "abilities": [ { "type": "summon_minions", "cooldownTicks": 300 } ],
+  "minions": [ { "minionId": "armored_zombie", "count": 2, "maxAlive": 4 } ]
+}
+```
+
+**Bodyguards that stay close.** `follow_boss` walks them back to the boss when no target is alive, and `knockbackResistance` keeps them in place. They hit hard but have to be killed first.
+
+```json
+{
+  "id": "royal_guard",
+  "displayName": "&6Royal Guard",
+  "baseEntity": "custom",
+  "renderEntity": "minecraft:wither_skeleton",
+  "health": 70,
+  "armor": 8,
+  "speed": 0.26,
+  "knockbackResistance": 0.8,
+  "movement": "follow_boss",
+  "equipment": { "mainHand": { "item": "minecraft:iron_sword" } },
+  "abilities": [
+    { "type": "melee_slash", "cooldownTicks": 50, "params": { "damage": 7, "range": 3 } }
+  ],
+  "loot": [ { "item": "minecraft:gold_nugget", "minCount": 2, "maxCount": 6 } ]
+}
+```
+
+**Static sentry.** It never wanders and only attacks with its ability, so players learn to kill it from cover.
+
+```json
+{
+  "id": "storm_turret",
+  "displayName": "&bStorm Turret",
+  "baseEntity": "custom",
+  "renderEntity": "minecraft:iron_golem",
+  "health": 30,
+  "movement": "static",
+  "abilities": [
+    { "type": "chain_lightning", "cooldownTicks": 120, "params": { "damage": 5 } }
+  ]
+}
+```
+
+**Swarm in the last phase.** Many cheap minions with `"pathfinding": "shared"` set in their file so the server does not plan a route for each one. `count` of `4` and `maxAlive` of `10` refill the swarm as players kill it.
+
+```json
+{
+  "hpThresholdPercent": 0.3,
+  "abilities": [ { "type": "summon_minions", "cooldownTicks": 160, "params": { "taunt": "&2Swarm!" } } ],
+  "minions": [ { "minionId": "swarm_bug", "count": 4, "maxAlive": 10, "spawnRadius": 7.0 } ]
+}
+```
+
 ## Rules while they live
 
 - A custom minion never attacks its owner boss or sibling minions from the same boss, unless that minion sets `damageOwnGroup`.
@@ -163,6 +232,12 @@ All need permission level 2.
 
 `spawn` places the minion at the command source's position. A minion made by command has no owner boss. `kill` still lets a custom minion drop its `loot`.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> A `baseEntity` id that does not exist spawns nothing and says nothing in game. Run `/boss validate` after every new minion file, and check that the file sits directly in `minions/` (subfolders are ignored).
 
-**See also:** [summon_minions](summon_minions), [Phases](Phases), [Factions](Factions), [Loot](Loot)
+> [!NOTE]
+> Minions stay after their boss dies. Players can farm a minion's `loot`, so keep it modest and put the good drops on the boss.
+
+---
+
+**Works on:** every version and loader. **See also:** [summon_minions](summon_minions) · [Phases](Phases) · [Factions](Factions) · [Loot](Loot)

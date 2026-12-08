@@ -1,14 +1,14 @@
 A phase is one stage of the fight. Each phase has its own abilities, speed, damage and look, and takes over when the boss's health falls to its threshold. Use phases to make a boss get faster, summon helpers or change weapons as it gets hurt.
 
-## How phases work
+<!-- diagram: hpbar thresholds=100,66,33 -->
+![Phases](images/Phases-area.svg)
 
-The boss starts in the first phase and moves on as it loses health. For each phase, `hpThresholdPercent` is the share of max HP at which it starts: `1.0` is 100%, `0.5` is 50%.
+> [!TIP]
+> The quickest way to a good fight: give the boss 3 phases at `1.0`, `0.66` and `0.33`, and let each one change **one** thing players can see, such as a new ability, more speed or a new weapon. Test each with `/boss phase <targets> set 2`.
 
-- **List phases from the highest threshold to the lowest.** The boss picks the last phase in the list whose threshold is at or above its current HP. A list in the wrong order gives odd results.
-- **Phases only go forward.** If the boss heals back above a threshold it stays in the later phase.
-- **A big hit can skip a phase.** If a hit takes the boss from 80% straight to 20%, it goes directly to the phase for 20% and the skipped phase's message and effects never play.
-- **Each phase has its own ability list.** Abilities do not carry over: if you want `melee_slash` in phase 2 too, list it there as well.
-- **The current phase is saved**, so it survives a server restart. An arena or stuck reset sends the boss back to the first phase, see [Arena Leash](Arena-Leash).
+## Quick example
+
+Two phases. At 50% HP the boss is faster, hits harder, gains a ground smash, takes less melee damage and announces itself.
 
 ```json
 {
@@ -39,7 +39,18 @@ The boss starts in the first phase and moves on as it loses health. For each pha
 }
 ```
 
-## Phase fields
+## How phases work
+
+The boss starts in the first phase and moves on as it loses health. For each phase, `hpThresholdPercent` is the share of max HP at which it starts: `1.0` is 100%, `0.5` is 50%.
+
+- **List phases from the highest threshold to the lowest.** The boss picks the last phase in the list whose threshold is at or above its current HP. A list in the wrong order gives odd results.
+- **Phases only go forward.** If the boss heals back above a threshold it stays in the later phase.
+- **A big hit can skip a phase.** If a hit takes the boss from 80% straight to 20%, it goes directly to the phase for 20% and the skipped phase's message and effects never play.
+- **Each phase has its own ability list.** Abilities do not carry over: if you want `melee_slash` in phase 2 too, list it there as well.
+- **The current phase is saved**, so it survives a server restart. An arena or stuck reset sends the boss back to the first phase, see [Arena Leash](Arena-Leash).
+
+
+## Settings
 
 | Field | Default | What it does |
 |-------|---------|--------------|
@@ -56,6 +67,25 @@ The boss starts in the first phase and moves on as it loses health. For each pha
 | `transitionMessage` | none | Chat message sent to players within 64 blocks when the phase starts. `&` colour codes work. |
 | `transitionSound` | none | Sound id played from the boss at volume 2.0. An id that does not exist is ignored. |
 | `transitionParticle` | none | Any non-empty text plays an explosion burst at the boss. The id itself is not read. |
+
+### Thresholds, in numbers
+
+`hpThresholdPercent` is a fraction of max HP, so the HP where a phase starts is `health` times the threshold.
+
+| `health` | Threshold | Phase starts at |
+|----------|-----------|-----------------|
+| `300` | `0.5` | 150 HP |
+| `1000` | `0.66` | 660 HP |
+| `1000` | `0.33` | 330 HP |
+| `60000` | `0.25` | 15,000 HP |
+
+### Multipliers
+
+The three multipliers stack. In a phase with `damageMultiplier` `1.5` and `meleeDamageMultiplier` `2.0`, the plain melee hit is `1.5 x 2.0 = 3x` its normal damage, while ability damage is `1.5x` (and `abilityDamageMultiplier` would multiply that further). For a gentle ramp, step `damageMultiplier` by `0.2` to `0.3` per phase. Raise `speedMultiplier` with care: a boss at the default `speed` `0.3` already walks more than twice as fast as a sprinting player (`0.13`), see [Movement](Movement#speed).
+
+### Transition effects
+
+`transitionMessage`, `transitionSound` and `transitionParticle` are the announcement of a new phase. Use at least a message: it tells players the fight changed. A sound such as `minecraft:entity.wither.spawn` or `minecraft:entity.ender_dragon.growl` makes it feel like an event.
 
 The transition message, sound and particle do not play for the first phase when the boss spawns, nor when a saved boss loads back in.
 
@@ -82,6 +112,65 @@ The transition message, sound and particle do not play for the first phase when 
 | `count` | `1` | How many to spawn each time. |
 | `maxAlive` | `4` | Cap on living minions from the ability. See [summon_minions](summon_minions). |
 | `spawnRadius` | `5.0` | How far from the boss they appear. |
+
+## Examples
+
+**Speed up at half health.** The simplest useful second phase, with no new abilities.
+
+```json
+{ "hpThresholdPercent": 0.5, "speedMultiplier": 1.25, "transitionMessage": "&cIt moves faster!" }
+```
+
+**Three stage fight.** New attack each stage, and extra damage in the last.
+
+```json
+{
+  "id": "three_stage",
+  "displayName": "&5Three Stage",
+  "health": 900,
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [ { "type": "melee_slash", "cooldownTicks": 40 } ]
+    },
+    {
+      "hpThresholdPercent": 0.66,
+      "abilities": [
+        { "type": "melee_slash", "cooldownTicks": 40 },
+        { "type": "aoe_smash", "cooldownTicks": 120 }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.33,
+      "damageMultiplier": 1.4,
+      "abilities": [
+        { "type": "aoe_smash", "cooldownTicks": 80, "params": { "radius": 6 } }
+      ]
+    }
+  ]
+}
+```
+
+**Armor swap with a message.** A boss that puts on a helmet and shrugs off arrows in its second phase. Equipment is covered on [Equipment](Equipment#equipment-per-phase).
+
+```json
+{
+  "hpThresholdPercent": 0.5,
+  "equipment": { "head": { "item": "minecraft:iron_helmet" } },
+  "protection": { "projectile": 0.3 },
+  "transitionMessage": "&7The boss raises its guard."
+}
+```
+
+**Summon a guard at 60%.** Spawns two minions each time it uses the ability.
+
+```json
+{
+  "hpThresholdPercent": 0.6,
+  "minions": [ { "minionId": "skeleton_guard", "count": 2, "maxAlive": 4 } ],
+  "abilities": [ { "type": "summon_minions", "cooldownTicks": 200 } ]
+}
+```
 
 ## Shield phase (pylons)
 
@@ -126,6 +215,9 @@ Vanilla caps the max health attribute at 1024. Bosses and custom minions ignore 
 
 Minions whose `baseEntity` is a vanilla mob (such as `minecraft:zombie`) are real vanilla mobs and stay capped. A `health` above about 10,000,000 is warned about, because the value is a float and very small hits can stop registering.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> Abilities do not carry over between phases, and a phase list in the wrong order gives odd results. If an attack "disappears" in phase 2, you forgot to list it there. If phases trigger at the wrong HP, check that thresholds go from `1.0` downwards.
 
-**See also:** [Boss Fields](Boss-Fields), [Abilities](Abilities), [Rages and Enrage](Rages-and-Enrage), [Minions](Minions)
+---
+
+**Works on:** every version and loader. **See also:** [Boss Fields](Boss-Fields) · [Abilities](Abilities) · [Rages and Enrage](Rages-and-Enrage) · [Minions](Minions)

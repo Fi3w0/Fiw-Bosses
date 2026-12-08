@@ -1,5 +1,12 @@
 Movement decides how the boss behaves around its target: charging in, circling, backing off, teleporting or hovering. You pick a style with the `movement` field and set the walking pace with `speed`.
 
+> [!TIP]
+> If you are unsure, leave `movement` out. `side` suits most melee bosses. Pick `sniper` for archers, `hover` for flyers and `guard_point` for a boss that defends a room.
+
+## Quick example
+
+A fast duelist that strikes and backs away: it closes in, hits, retreats about 8 blocks, then comes back.
+
 ```json
 {
   "id": "duelist",
@@ -11,6 +18,8 @@ Movement decides how the boss behaves around its target: charging in, circling, 
 ```
 
 ## Movement modes
+
+Choose by what you want the fight to feel like. The table says exactly what each one does.
 
 If `movement` is missing it is `"side"`. An unknown name also falls back to `"side"` and `/boss validate` warns about it. The names are not case sensitive.
 
@@ -34,6 +43,45 @@ Things that apply to every mode:
 - Movement never adds damage. A boss with `attackDamage` `0` stays harmless in melee.
 - In water, `side`, `vanilla`, `berserk`, `phase_walk` and `hit_and_run` (while not retreating) can swim straight at the target when the boss has `fluid.canSwim`, see [Water and Lava](Water-and-Lava).
 
+## Examples
+
+**The default brawler.** No `movement` at all: it chases and circles sideways at close range.
+
+```json
+{ "id": "brawler", "displayName": "&cBrawler", "phases": [ {} ] }
+```
+
+**Room guard.** Fights near where it found you and walks back if you run away.
+
+```json
+{ "id": "gatekeeper", "displayName": "&8Gatekeeper", "movement": "guard_point", "speed": 0.25, "phases": [ {} ] }
+```
+
+**Archer that keeps its distance.** Backs off under 10 blocks, so pair it with a ranged ability from [Abilities](Abilities).
+
+```json
+{
+  "id": "marksman",
+  "displayName": "&aMarksman",
+  "movement": "sniper",
+  "phases": [
+    { "abilities": [ { "type": "ranged_projectile", "cooldownTicks": 30 } ] }
+  ]
+}
+```
+
+**Teleporting assassin.** Circles you, then blinks to a point 3 to 6.5 blocks from you every 4 to 7 s.
+
+```json
+{ "id": "shade", "displayName": "&8Shade", "movement": "phase_walk", "speed": 0.3, "phases": [ {} ] }
+```
+
+**Enraged at low health.** `berserk` behaves like `side` until 35% health, then charges.
+
+```json
+{ "id": "madman", "displayName": "&4Madman", "movement": "berserk", "speed": 0.28, "phases": [ {} ] }
+```
+
 ## Speed
 
 `speed` is the base walking speed. `speedMultiplier` in a [phase](Phases) multiplies it.
@@ -47,10 +95,15 @@ Things that apply to every mode:
 
 `berserk` below 35% health chases faster than the `speed` number alone suggests.
 
+A phase `speedMultiplier` is the usual way to make the last stage feel frantic without touching the base `speed`.
+
 ## Path finding
 
 How a boss finds a route to its target is a separate setting, `pathfinding`. See [Path Finding](Path-Finding).
 
-**Works on:** every version and loader.
+> [!WARNING]
+> A movement mode never adds attacks. A `sniper` with no ranged ability just paces around at a distance and does nothing, and a `hover` boss keeps between about 4.5 and 8 blocks away, so give it ranged abilities too.
 
-**See also:** [Boss Fields](Boss-Fields), [Phases](Phases), [Water and Lava](Water-and-Lava), [Troubleshooting](Troubleshooting)
+---
+
+**Works on:** every version and loader. **See also:** [Boss Fields](Boss-Fields) · [Phases](Phases) · [Water and Lava](Water-and-Lava) · [Troubleshooting](Troubleshooting)

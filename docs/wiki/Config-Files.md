@@ -1,4 +1,30 @@
-Everything FIW Bosses reads lives in one folder, `config/fiw_bosses/`, inside the server (or your game folder on a single player world). This page explains what each file and folder is, what `/boss reload` does, and how to check your files with `/boss validate`.
+Everything FIW Bosses reads lives in one folder, `config/fiw_bosses/`, inside the server (or your game folder on a single player world). This page explains what each file and folder is, what `/boss reload` does, and how to check your files with `/boss validate`. If you ever wonder "where does this go?" or "why did my change not show up?", the answer is on this page.
+
+> [!TIP]
+> The quickest loop is: edit the file, run `/boss validate`, run `/boss reload`, then `/boss kill <id>` and `/boss spawn <id>`. Validate changes nothing, so it is always safe to run.
+
+## Quick example
+
+This is what a working config folder looks like after you made one boss and one minion:
+
+```text
+config/fiw_bosses/
+  settings.json
+  bosses/
+    first_boss.json
+    titan.json
+  minions/
+    skeleton_guard.json
+  skins/
+    my_boss_skin.png
+  data/
+    spawns.json
+    lockouts.json
+    records.json
+    schedules.json
+```
+
+You write `bosses/`, `minions/` and `skins/`. The mod writes `settings.json` (with defaults, then you may edit it) and everything in `data/`.
 
 ## Folders and files
 
@@ -13,6 +39,9 @@ Everything FIW Bosses reads lives in one folder, `config/fiw_bosses/`, inside th
 The mod creates `bosses/`, `minions/`, `skins/` and `settings.json` the first time it starts. When it creates `bosses/` it also adds an `example_boss.json`. The [`examples/`](https://github.com/Fi3w0/Fiw-Bosses/tree/main/examples) folder in the repository has more ready made files to copy.
 
 ### Rules for boss and minion files
+
+These rules are the cause of most "my boss does not exist" problems. Each one is silent: the mod skips the file and does not complain, until you run `/boss validate` or look at `/boss list`.
+
 
 - A file must end in exactly `.json` (lowercase). Other names, such as `boss.json.txt` (a common mistake when your editor hides extensions), are ignored without any message.
 - Files must sit **directly** in `bosses/` or `minions/`. Subfolders are ignored, so you cannot organise bosses into folders.
@@ -32,6 +61,16 @@ The mod creates `bosses/`, `minions/`, `skins/` and `settings.json` the first ti
 | `schedules.json` | When each scheduled spawn last ran (see [Schedules](Schedules)). |
 
 Back up the whole `data/` folder together with your world. If you delete it, summon cooldowns, lockouts, kill records and schedule history start from zero.
+
+## Examples
+
+**Splitting a server into test and live bosses.** Subfolders are ignored, so keep unfinished bosses out of `bosses/` entirely. Keep a `drafts/` folder next to `config/` and move a file into `bosses/` when it is ready.
+
+**A safe edit routine.** Run `/boss validate`, read every line, fix, repeat until it says `No config problems found.`, then `/boss reload`. If reload prints `N config problem(s) found`, a file was dropped. Use `/boss list` to see which boss is missing.
+
+**Changing a boss that players are fighting right now.** Do not. The live boss keeps its old settings and a reload only affects new spawns. Edit the file, reload, and spawn a fresh boss after the fight ends. If you must update at once, `/boss kill <id>` then `/boss spawn <id>`.
+
+**Moving to a new server.** Copy the whole `config/fiw_bosses/` folder. Include `data/` if you want summon cooldowns, lockouts and kill records to come with it, and leave it out for a clean start.
 
 ## What reload changes
 
@@ -54,6 +93,9 @@ What does **not** change:
 - **A file that now has an error** is dropped from the loaded list: after the reload that boss cannot be spawned until you fix the file.
 
 Reload never restarts anything and never kills a boss.
+
+> [!WARNING]
+> Do not change the `id` of a boss that is alive on a live server. When its chunk next loads the mod cannot find the definition and removes the boss.
 
 ## Validate
 
@@ -81,10 +123,12 @@ Each line shows the file, the field and the problem. Errors (red) mean the file 
 
 Chat shows at most 20 lines. If there are more, the last line says `... and N more in the server log`. The full list is always written to the server log with the prefix `Config:`, and every `/boss reload` writes the same lines to the log.
 
-`phases[0].abilities[1]` counts from 0: it is the second ability of the first phase.
+### Reading a validate line
+
+Each line is `file → field: problem`. The field is a path: `phases[0].abilities[1].params.damage` means the second ability of the first phase, its `damage` setting. Counting starts at 0. A line ending in `; ignored` or `; skipped` tells you what the mod did about it, and `(did you mean '...'?)` is a spelling suggestion you can usually copy.
 
 Validate cannot catch everything. It does not know whether an item or entity id exists in your modpack, or whether a numeric value makes sense for your fight. A clean validate means the files are well formed, not that the boss is balanced.
 
-**Works on:** every version and loader. Folder names and commands are the same everywhere.
+---
 
-**See also:** [Commands](Commands), [Troubleshooting](Troubleshooting), [Settings File](Settings-File)
+**Works on:** every version and loader. Folder names and commands are the same everywhere. **See also:** [Commands](Commands) · [Troubleshooting](Troubleshooting) · [Settings File](Settings-File)

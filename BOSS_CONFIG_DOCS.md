@@ -24,66 +24,66 @@
 - [Idle](#idle-1)
 - [Abilities](#abilities)
   - [`melee_slash`](#melee_slash)
-  - [`dodge`](#dodge)
-  - [`flames`](#flames)
-  - [`random_message`](#random_message)
-  - [`aoe_smash`](#aoe_smash)
-  - [`teleport`](#teleport)
-  - [`shield`](#shield)
-  - [`heal`](#heal-1)
-  - [`charge`](#charge)
-  - [`pull`](#pull)
-  - [`swap`](#swap)
-  - [`summon_minions`](#summon_minions)
+  - [`arc_slash`](#arc_slash)
   - [`ranged_projectile`](#ranged_projectile)
   - [`meteor`](#meteor)
-  - [`slam`](#slam)
-  - [`shockwave`](#shockwave)
   - [`beam`](#beam)
   - [`chain_lightning`](#chain_lightning)
-  - [`sonic_boom`](#sonic_boom)
   - [`slash_wave`](#slash_wave)
-  - [`freeze`](#freeze)
-  - [`arc_slash`](#arc_slash)
-  - [`particle_tornado`](#particle_tornado)
-  - [`orbital`](#orbital)
   - [`fire_arrow`](#fire_arrow)
-  - [`ice_crystal`](#ice_crystal)
-  - [`ground_spike`](#ground_spike)
-  - [`lightning_radial`](#lightning_radial)
   - [`arrow_rain`](#arrow_rain)
   - [`crimson_slash`](#crimson_slash)
   - [`orb_throw`](#orb_throw)
   - [`tracking_orb`](#tracking_orb)
-  - [`detect_mark`](#detect_mark)
-  - [`judgment_mark`](#judgment_mark)
-  - [`divine_execution`](#divine_execution)
   - [`essence_absorption`](#essence_absorption)
-  - [`guardian_shield`](#guardian_shield)
-  - [`moving_tornado`](#moving_tornado)
-  - [`phantom_dash`](#phantom_dash)
-  - [`potion_field`](#potion_field)
   - [`singularity_cannon`](#singularity_cannon)
-  - [`domain`](#domain)
+  - [`wither_crown`](#wither_crown)
+  - [`aoe_smash`](#aoe_smash)
+  - [`slam`](#slam)
+  - [`shockwave`](#shockwave)
+  - [`sonic_boom`](#sonic_boom)
+  - [`particle_tornado`](#particle_tornado)
+  - [`orbital`](#orbital)
+  - [`ground_spike`](#ground_spike)
+  - [`lightning_radial`](#lightning_radial)
+  - [`moving_tornado`](#moving_tornado)
+  - [`potion_field`](#potion_field)
   - [`rift_cleave`](#rift_cleave)
   - [`fear_burst`](#fear_burst)
-  - [`mirror_image`](#mirror_image)
-  - [`sacrifice_minion`](#sacrifice_minion)
   - [`last_breath`](#last_breath)
-  - [`wither_crown`](#wither_crown)
+  - [`earthquake`](#earthquake)
+  - [`dodge`](#dodge)
+  - [`teleport`](#teleport)
+  - [`charge`](#charge)
+  - [`swap`](#swap)
+  - [`phantom_dash`](#phantom_dash)
+  - [`blink_strike`](#blink_strike)
+  - [`wind_charge`](#wind_charge)
+  - [`pull`](#pull)
+  - [`freeze`](#freeze)
+  - [`ice_crystal`](#ice_crystal)
+  - [`gravity_well`](#gravity_well)
+  - [`soul_tether`](#soul_tether)
+  - [`bone_cage`](#bone_cage)
+  - [`shield`](#shield)
+  - [`heal`](#heal-1)
+  - [`guardian_shield`](#guardian_shield)
+  - [`mirror_image`](#mirror_image)
   - [`cleanse`](#cleanse)
   - [`second_wind`](#second_wind)
   - [`adaptation`](#adaptation)
   - [`rewind`](#rewind)
-  - [`gravity_well`](#gravity_well)
+  - [`summon_minions`](#summon_minions)
+  - [`sacrifice_minion`](#sacrifice_minion)
   - [`shadow_clone`](#shadow_clone)
-  - [`blink_strike`](#blink_strike)
+  - [`detect_mark`](#detect_mark)
+  - [`judgment_mark`](#judgment_mark)
   - [`curse_bomb`](#curse_bomb)
-  - [`soul_tether`](#soul_tether)
-  - [`wind_charge`](#wind_charge)
-  - [`earthquake`](#earthquake)
   - [`doom_mark`](#doom_mark)
-  - [`bone_cage`](#bone_cage)
+  - [`flames`](#flames)
+  - [`random_message`](#random_message)
+  - [`divine_execution`](#divine_execution)
+  - [`domain`](#domain)
 - [Loot](#loot)
 - [Raid Rewards](#raid-rewards)
 - [Fight Summary](#fight-summary-1)
@@ -104,9 +104,29 @@
 
 ## Home
 
-FIW Bosses turns JSON files into custom boss fights. You write a boss file, reload, and the boss can be spawned straight away, with phases, abilities, minions, loot, dialogue and more, and no coding.
+![Modrinth](https://img.shields.io/modrinth/dt/fiw-bosses?logo=modrinth&label=downloads&style=flat-square) ![version](https://img.shields.io/modrinth/v/fiw-bosses?label=latest&style=flat-square) ![loaders](https://img.shields.io/badge/loaders-Fabric%20%7C%20NeoForge%20%7C%20Forge-6e7781?style=flat-square)
 
-It is a framework, not one fixed boss: everything below is configured from files in `config/fiw_bosses/`.
+FIW Bosses turns JSON files into custom boss fights. You write a boss file, reload, and the boss can be spawned straight away, with phases, abilities, minions, loot, dialogue and more, and no coding. It is a framework, not one fixed boss: a skeleton king with a shield of pylons, a river monster that chases players into the water and a silent warden that teleports behind you are all the same kind of file, built from the same pieces. Everything is configured from files in `config/fiw_bosses/`, and `/boss validate` tells you what is wrong with them.
+
+> [!TIP]
+> New here? Do [Your First Boss](#your-first-boss). It takes about ten minutes and builds one boss from a 5 line file to a full fight.
+
+### Pick your path
+
+| I want to... | Go to |
+|--------------|-------|
+| Make my first boss | [Your First Boss](#your-first-boss) |
+| Know where every file goes and what reload does | [Config Files](#config-files) |
+| Look up a `/boss` command | [Commands](#commands) |
+| Find out why something does not work | [Troubleshooting](#troubleshooting) |
+| See every field of a boss file | [Boss Fields](#boss-fields) |
+| Add stages, shields and gear swaps to a fight | [Phases](#phases) and [Equipment](#equipment) |
+| Give a boss attacks and tricks | [Abilities](#abilities) |
+| Change how it looks, moves and sounds | [Looks](#looks-1), [Movement](#movement), [Text and Boss Bar](#text-and-boss-bar) |
+| Make it talk before and after the fight | [Dialogue](#dialogue) |
+| Control what it drops and who gets it | [Loot](#loot) and [Raid Rewards](#raid-rewards) |
+| Let players summon it or spawn it on a timer | [Summoning and Altars](#summoning-and-altars) and [Schedules](#schedules) |
+| Set server wide options | [Settings File](#settings-file) |
 
 ### Install
 
@@ -130,6 +150,9 @@ It is a framework, not one fixed boss: everything below is configured from files
 3. Put the matching FIW Bosses jar in `mods/` on the server **and** on every client. The mod is needed on both sides: on Fabric, a client without it is kicked by Fabric API's registry sync when it joins.
 4. Start the server once. It creates `config/fiw_bosses/` for you.
 
+> [!NOTE]
+> On a single player world you are the server and the client at once, so one copy in your own `mods/` folder is enough. On a multiplayer server, every player needs the jar too, in the same version as the server.
+
 [Fiw Custom Items](https://modrinth.com/mod/fiw-custom-items) is optional. When it is installed, equipment and loot can use its items by `toolId`. Without it, those entries are skipped.
 
 ### Quick start
@@ -140,10 +163,20 @@ It is a framework, not one fixed boss: everything below is configured from files
 4. **Spawn.** Run `/boss spawn <id>`, using the `id` from your file.
 5. **Tune.** Fight it, then change health, damage, cooldowns and phases. Reload and spawn a new one to see the change (a boss that is already alive keeps its old settings, see [Config Files](#what-reload-changes)).
 
+If you only want the smallest thing that works, this is a whole boss:
+
+```json
+{
+  "id": "first_boss",
+  "displayName": "&6&lFirst Boss",
+  "phases": [ {} ]
+}
+```
+
 ### Where to go next
 
 **Start**
-- [Your First Boss](#your-first-boss): the smallest working file, line by line.
+- [Your First Boss](#your-first-boss): one boss, built step by step, from the smallest file to a full fight.
 - [Config Files](#config-files): folders, reload and validate.
 - [Commands](#commands): every `/boss` command.
 - [Troubleshooting](#troubleshooting): the boss will not spawn, an ability never fires, no loot.
@@ -161,13 +194,16 @@ It is a framework, not one fixed boss: everything below is configured from files
 
 Found a security problem? Use GitHub's [private reporting](https://github.com/Fi3w0/Fiw-Bosses/security/advisories/new) instead of a public issue. Other bugs go to the [issue tracker](https://github.com/Fi3w0/Fiw-Bosses/issues).
 
-**Works on:** every version and loader in the table above.
+---
 
-**See also:** [Your First Boss](#your-first-boss), [Commands](#commands), [Troubleshooting](#troubleshooting)
+**Works on:** every version and loader in the table above. **See also:** [Your First Boss](#your-first-boss) · [Commands](#commands) · [Troubleshooting](#troubleshooting)
 
 ## Your First Boss
 
-This page builds one boss from scratch: first the smallest file that works, then the same boss with a phase tuned and one ability. Follow it once and you know the shape of every boss file.
+This page builds one boss from scratch, in six steps. You start with the smallest file that works and finish with a full fight: two phases, abilities, a skin, loot and a short speech. Every step shows the **whole file**, so you can copy it and test it before moving on.
+
+> [!TIP]
+> After each step, run `/boss reload`, then `/boss validate`, then `/boss kill first_boss` and `/boss spawn first_boss`. Killing the old one matters: a boss that is alive keeps the settings it spawned with.
 
 ### Where the file goes
 
@@ -179,7 +215,9 @@ config/fiw_bosses/bosses/first_boss.json
 
 The file name does not matter, only the `id` inside it does. Put the file directly in `bosses/`: subfolders are ignored. The file must end in `.json`. If `bosses/` does not exist yet, the mod creates it with an `example_boss.json` the first time it starts.
 
-### The smallest working boss
+### Quick example
+
+This is the whole boss for step 1. It is five lines and it already works:
 
 ```json
 {
@@ -188,6 +226,8 @@ The file name does not matter, only the `id` inside it does. Put the file direct
   "phases": [ {} ]
 }
 ```
+
+### Step 1: the smallest working boss
 
 Run `/boss reload`, then `/boss spawn first_boss`. You get a 200 HP boss that looks like a player (Steve), chases the nearest player and hits for 10 with its normal melee.
 
@@ -199,14 +239,47 @@ Run `/boss reload`, then `/boss spawn first_boss`. You get a 200 HP boss that lo
 
 Everything else uses a default: 200 HP, speed `0.3`, 10 melee damage, no armor, no loot. All defaults are in [Boss Fields](#boss-fields).
 
-### The same boss with a phase and an ability
+### Step 2: give it a body
+
+Now set the numbers that make it feel like a boss and not a zombie with a name tag.
 
 ```json
 {
   "id": "first_boss",
   "displayName": "&6&lFirst Boss",
   "health": 300,
+  "armor": 6,
   "attackDamage": 8,
+  "knockbackResistance": 0.8,
+  "speed": 0.28,
+  "bossBar": { "color": "PURPLE", "overlay": "NOTCHED_10" },
+  "phases": [ {} ]
+}
+```
+
+| Line | What it does |
+|------|--------------|
+| `"health": 300` | Maximum HP. Any value works. |
+| `"armor": 6` | Armor points. An iron chestplate is about 8, so `6` is light but noticeable. |
+| `"attackDamage": 8` | Damage of the plain melee hit. |
+| `"knockbackResistance": 0.8` | `0` takes full knockback, `1` takes none. At `0.8` players cannot easily push the boss around. |
+| `"speed": 0.28` | Walking pace. A sprinting player is about `0.13`, so the boss is much faster than a player on foot. See [Movement](#movement). |
+| `"bossBar"` | Purple bar with 10 notches. See [Text and Boss Bar](#boss-bar). |
+
+### Step 3: add an ability
+
+An ability is an attack or trick the boss uses on its own. Add one to the phase.
+
+```json
+{
+  "id": "first_boss",
+  "displayName": "&6&lFirst Boss",
+  "health": 300,
+  "armor": 6,
+  "attackDamage": 8,
+  "knockbackResistance": 0.8,
+  "speed": 0.28,
+  "bossBar": { "color": "PURPLE", "overlay": "NOTCHED_10" },
   "phases": [
     {
       "hpThresholdPercent": 1.0,
@@ -218,6 +291,98 @@ Everything else uses a default: 200 HP, speed `0.3`, 10 melee damage, no armor, 
         }
       ]
     }
+  ]
+}
+```
+
+| Line | What it does |
+|------|--------------|
+| `"hpThresholdPercent": 1.0` | This phase is active from 100% HP down. A second phase with `0.5` would take over at 50% HP, see step 4. |
+| `"abilities": [ ... ]` | The list of abilities the boss may use in this phase. |
+| `"type": "melee_slash"` | Which ability. A misspelled type is skipped and `/boss validate` suggests the right name. All types are on the [Abilities](#abilities) page. |
+| `"cooldownTicks": 40` | Rest time after the ability ends before it can start again. `40` is about 4 s. If you leave it out it is `60`, about 6 s. |
+| `"params": { ... }` | The ability's own settings. Each ability page lists them. Here: [melee_slash](#melee_slash). Every setting has a default, so `"params": {}` is valid. |
+| `"taunt"` | A chat line sent to players near the boss. `&c` colours it red. |
+
+### Step 4: a second phase
+
+Phases make a fight change as the boss gets hurt. Add a second phase that starts at 50% HP: faster, harder, with a new attack and a warning message.
+
+```json
+{
+  "id": "first_boss",
+  "displayName": "&6&lFirst Boss",
+  "health": 300,
+  "armor": 6,
+  "attackDamage": 8,
+  "knockbackResistance": 0.8,
+  "speed": 0.28,
+  "bossBar": { "color": "PURPLE", "overlay": "NOTCHED_10" },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        {
+          "type": "melee_slash",
+          "cooldownTicks": 40,
+          "params": { "range": 4, "arc": 90, "damage": 8, "taunt": "&cFeel my blade!" }
+        }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.5,
+      "speedMultiplier": 1.2,
+      "damageMultiplier": 1.3,
+      "transitionMessage": "&c&lThe First Boss roars!",
+      "transitionSound": "minecraft:entity.wither.spawn",
+      "abilities": [
+        { "type": "melee_slash", "cooldownTicks": 30, "params": { "range": 4, "damage": 8 } },
+        { "type": "aoe_smash", "cooldownTicks": 100, "params": { "radius": 5, "damage": 14 } }
+      ]
+    }
+  ]
+}
+```
+
+Abilities do not carry over between phases, which is why `melee_slash` is listed again. The full rules are on [Phases](#phases).
+
+### Step 5: skin and loot
+
+Give the boss a face and something to drop.
+
+```json
+{
+  "id": "first_boss",
+  "displayName": "&6&lFirst Boss",
+  "health": 300,
+  "armor": 6,
+  "attackDamage": 8,
+  "knockbackResistance": 0.8,
+  "speed": 0.28,
+  "bossBar": { "color": "PURPLE", "overlay": "NOTCHED_10" },
+  "skin": { "type": "player", "value": "Notch" },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        {
+          "type": "melee_slash",
+          "cooldownTicks": 40,
+          "params": { "range": 4, "arc": 90, "damage": 8, "taunt": "&cFeel my blade!" }
+        }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.5,
+      "speedMultiplier": 1.2,
+      "damageMultiplier": 1.3,
+      "transitionMessage": "&c&lThe First Boss roars!",
+      "transitionSound": "minecraft:entity.wither.spawn",
+      "abilities": [
+        { "type": "melee_slash", "cooldownTicks": 30, "params": { "range": 4, "damage": 8 } },
+        { "type": "aoe_smash", "cooldownTicks": 100, "params": { "radius": 5, "damage": 14 } }
+      ]
+    }
   ],
   "loot": [
     { "item": "minecraft:diamond", "count": 3 }
@@ -225,34 +390,105 @@ Everything else uses a default: 200 HP, speed `0.3`, 10 melee damage, no armor, 
 }
 ```
 
-| Line | What it does |
-|------|--------------|
-| `"health": 300` | Maximum HP. Any value works. |
-| `"attackDamage": 8` | Damage of the boss's plain melee hit. |
-| `"hpThresholdPercent": 1.0` | This phase is active from 100% HP down. A second phase with `0.5` would take over at 50% HP, see [Phases](#phases). |
-| `"abilities": [ ... ]` | The list of abilities the boss may use in this phase. |
-| `"type": "melee_slash"` | Which ability. A misspelled type is skipped and `/boss validate` suggests the right name. All types are on the [Abilities](#abilities) page. |
-| `"cooldownTicks": 40` | Rest time after the ability ends before it can start again. `40` is about 4 s. If you leave it out it is `60`, about 6 s. |
-| `"params": { ... }` | The ability's own settings. Each ability page lists them. Here: [melee_slash](#melee_slash). Every setting has a default, so `"params": {}` is valid. |
-| `"taunt"` | A chat line sent to players near the boss. `&c` colours it red. |
-| `"loot"` | What drops when the boss dies. See [Loot](#loot). |
+`"skin"` asks Mojang for that account's skin when the server loads (see [Looks](#skin)). `"loot"` is what drops on death, see [Loot](#loot).
+
+### Step 6: a speech before the fight
+
+Last, make the boss wait for the player. With `preFightDialogue` it spawns passive and starts the fight only after a right-click and a short speech. This is the full fight.
+
+```json
+{
+  "id": "first_boss",
+  "displayName": "&6&lFirst Boss",
+  "health": 300,
+  "armor": 6,
+  "attackDamage": 8,
+  "knockbackResistance": 0.8,
+  "speed": 0.28,
+  "bossBar": { "color": "PURPLE", "overlay": "NOTCHED_10" },
+  "skin": { "type": "player", "value": "Notch" },
+  "preFightDialogue": [
+    "&6[First Boss] &fSo you came to fight me.",
+    "&6[First Boss] &cThen draw your sword!"
+  ],
+  "dialogueLineDelay": 60,
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        {
+          "type": "melee_slash",
+          "cooldownTicks": 40,
+          "params": { "range": 4, "arc": 90, "damage": 8, "taunt": "&cFeel my blade!" }
+        }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.5,
+      "speedMultiplier": 1.2,
+      "damageMultiplier": 1.3,
+      "transitionMessage": "&c&lThe First Boss roars!",
+      "transitionSound": "minecraft:entity.wither.spawn",
+      "abilities": [
+        { "type": "melee_slash", "cooldownTicks": 30, "params": { "range": 4, "damage": 8 } },
+        { "type": "aoe_smash", "cooldownTicks": 100, "params": { "radius": 5, "damage": 14 } }
+      ]
+    }
+  ],
+  "loot": [
+    { "item": "minecraft:diamond", "count": 3 }
+  ]
+}
+```
+
+Spawn it, walk up and right-click. The lines play 3 s apart, then the boss bar appears and the fight begins. Details on [Dialogue](#dialogue).
 
 ### Test it
 
 1. `/boss reload` (needs permission level 3, see [Commands](#commands)).
 2. `/boss validate`. You want `No config problems found.`
 3. `/boss spawn first_boss` and fight it. Use survival mode: creative players are not targeted.
-4. Change a value, reload, then spawn a new boss. Bosses that were already alive keep their old values, see [Config Files](#what-reload-changes).
+4. To see phase 2 without wearing the boss down, run `/boss phase @e[type=fiw_bosses:boss,limit=1,sort=nearest] set 2`.
+5. Change a value, reload, then spawn a new boss. Bosses that were already alive keep their old values, see [Config Files](#what-reload-changes).
+
+> [!NOTE]
+> The pre-fight speech makes the boss immortal until it ends, so you cannot test damage while it waits. Remove `preFightDialogue` while you tune, and add it back last.
 
 If something does not work, see [Troubleshooting](#troubleshooting).
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Boss Fields](#boss-fields), [Phases](#phases), [Config Files](#config-files), [Abilities](#abilities)
+**Works on:** every version and loader. **See also:** [Boss Fields](#boss-fields) · [Phases](#phases) · [Config Files](#config-files) · [Abilities](#abilities)
 
 ## Config Files
 
-Everything FIW Bosses reads lives in one folder, `config/fiw_bosses/`, inside the server (or your game folder on a single player world). This page explains what each file and folder is, what `/boss reload` does, and how to check your files with `/boss validate`.
+Everything FIW Bosses reads lives in one folder, `config/fiw_bosses/`, inside the server (or your game folder on a single player world). This page explains what each file and folder is, what `/boss reload` does, and how to check your files with `/boss validate`. If you ever wonder "where does this go?" or "why did my change not show up?", the answer is on this page.
+
+> [!TIP]
+> The quickest loop is: edit the file, run `/boss validate`, run `/boss reload`, then `/boss kill <id>` and `/boss spawn <id>`. Validate changes nothing, so it is always safe to run.
+
+### Quick example
+
+This is what a working config folder looks like after you made one boss and one minion:
+
+```text
+config/fiw_bosses/
+  settings.json
+  bosses/
+    first_boss.json
+    titan.json
+  minions/
+    skeleton_guard.json
+  skins/
+    my_boss_skin.png
+  data/
+    spawns.json
+    lockouts.json
+    records.json
+    schedules.json
+```
+
+You write `bosses/`, `minions/` and `skins/`. The mod writes `settings.json` (with defaults, then you may edit it) and everything in `data/`.
 
 ### Folders and files
 
@@ -267,6 +503,9 @@ Everything FIW Bosses reads lives in one folder, `config/fiw_bosses/`, inside th
 The mod creates `bosses/`, `minions/`, `skins/` and `settings.json` the first time it starts. When it creates `bosses/` it also adds an `example_boss.json`. The [`examples/`](https://github.com/Fi3w0/Fiw-Bosses/tree/main/examples) folder in the repository has more ready made files to copy.
 
 #### Rules for boss and minion files
+
+These rules are the cause of most "my boss does not exist" problems. Each one is silent: the mod skips the file and does not complain, until you run `/boss validate` or look at `/boss list`.
+
 
 - A file must end in exactly `.json` (lowercase). Other names, such as `boss.json.txt` (a common mistake when your editor hides extensions), are ignored without any message.
 - Files must sit **directly** in `bosses/` or `minions/`. Subfolders are ignored, so you cannot organise bosses into folders.
@@ -286,6 +525,16 @@ The mod creates `bosses/`, `minions/`, `skins/` and `settings.json` the first ti
 | `schedules.json` | When each scheduled spawn last ran (see [Schedules](#schedules)). |
 
 Back up the whole `data/` folder together with your world. If you delete it, summon cooldowns, lockouts, kill records and schedule history start from zero.
+
+### Examples
+
+**Splitting a server into test and live bosses.** Subfolders are ignored, so keep unfinished bosses out of `bosses/` entirely. Keep a `drafts/` folder next to `config/` and move a file into `bosses/` when it is ready.
+
+**A safe edit routine.** Run `/boss validate`, read every line, fix, repeat until it says `No config problems found.`, then `/boss reload`. If reload prints `N config problem(s) found`, a file was dropped. Use `/boss list` to see which boss is missing.
+
+**Changing a boss that players are fighting right now.** Do not. The live boss keeps its old settings and a reload only affects new spawns. Edit the file, reload, and spawn a fresh boss after the fight ends. If you must update at once, `/boss kill <id>` then `/boss spawn <id>`.
+
+**Moving to a new server.** Copy the whole `config/fiw_bosses/` folder. Include `data/` if you want summon cooldowns, lockouts and kill records to come with it, and leave it out for a clean start.
 
 ### What reload changes
 
@@ -308,6 +557,9 @@ What does **not** change:
 - **A file that now has an error** is dropped from the loaded list: after the reload that boss cannot be spawned until you fix the file.
 
 Reload never restarts anything and never kills a boss.
+
+> [!WARNING]
+> Do not change the `id` of a boss that is alive on a live server. When its chunk next loads the mod cannot find the definition and removes the boss.
 
 ### Validate
 
@@ -335,17 +587,35 @@ Each line shows the file, the field and the problem. Errors (red) mean the file 
 
 Chat shows at most 20 lines. If there are more, the last line says `... and N more in the server log`. The full list is always written to the server log with the prefix `Config:`, and every `/boss reload` writes the same lines to the log.
 
-`phases[0].abilities[1]` counts from 0: it is the second ability of the first phase.
+#### Reading a validate line
+
+Each line is `file → field: problem`. The field is a path: `phases[0].abilities[1].params.damage` means the second ability of the first phase, its `damage` setting. Counting starts at 0. A line ending in `; ignored` or `; skipped` tells you what the mod did about it, and `(did you mean '...'?)` is a spelling suggestion you can usually copy.
 
 Validate cannot catch everything. It does not know whether an item or entity id exists in your modpack, or whether a numeric value makes sense for your fight. A clean validate means the files are well formed, not that the boss is balanced.
 
-**Works on:** every version and loader. Folder names and commands are the same everywhere.
+---
 
-**See also:** [Commands](#commands), [Troubleshooting](#troubleshooting), [Settings File](#settings-file)
+**Works on:** every version and loader. Folder names and commands are the same everywhere. **See also:** [Commands](#commands) · [Troubleshooting](#troubleshooting) · [Settings File](#settings-file)
 
 ## Commands
 
-Every FIW Bosses command starts with `/boss`. You need permission level 2 (game master) to use any of them, and level 3 (admin) for `reload` and `validate`. The console and operators with a high enough level can use all of them. Boss ids and minion ids are suggested as you type.
+Every FIW Bosses command starts with `/boss`. You need permission level 2 (game master) to use any of them, and level 3 (admin) for `reload` and `validate`. The console and operators with a high enough level can use all of them. Boss ids and minion ids are suggested as you type. Run them in game or from the server console. If you are new, the five you will use every day are `validate`, `reload`, `spawn`, `kill` and `phase`.
+
+> [!TIP]
+> Type `/boss spawn ` and press Tab: boss ids from your files are suggested as you type, so you never have to remember them.
+
+### Quick example
+
+The test loop for any edit, in order:
+
+```text
+/boss validate
+/boss reload
+/boss kill first_boss
+/boss spawn first_boss
+```
+
+`validate` finds mistakes without changing anything. `reload` reads the files again. `kill` removes the old boss, which still has the old settings, and `spawn` makes a fresh one with the new file.
 
 ### All commands
 
@@ -378,7 +648,7 @@ Every FIW Bosses command starts with `/boss`. You need permission level 2 (game 
 | `/boss summary top <n>` | 2 | Set how many players the ranking lists (1 to 10). |
 | `/boss summary show <section> <true/false>` | 2 | Show or hide one section. |
 
-`<targets>` is a normal entity selector, for example `@e[type=fiw_bosses:boss,limit=1,sort=nearest]`.
+`<targets>` is a normal entity selector, for example `@e[type=fiw_bosses:boss,limit=1,sort=nearest]`. That one means "the single closest boss to me". Use `@e[type=fiw_bosses:boss]` for every boss, or add `,distance=..30` to only pick bosses within 30 blocks.
 
 ### Spawning
 
@@ -420,6 +690,43 @@ These move a boss without touching its HP. Targets must be bosses whose fight ha
 /boss phase @e[type=fiw_bosses:boss,limit=1,sort=nearest] next
 /boss rage @e[type=fiw_bosses:boss,limit=1,sort=nearest] start fury
 /boss rage @e[type=fiw_bosses:boss,limit=1,sort=nearest] end
+```
+
+### Examples
+
+**Test phase 2 without grinding.** Spawn the boss, then jump straight to its second phase. The transition message and sound play as normal.
+
+```text
+/boss spawn first_boss
+/boss phase @e[type=fiw_bosses:boss,limit=1,sort=nearest] set 2
+```
+
+**Fix a summon that is stuck.** A boss died in an odd way and the summon item says it is still alive. Look first, then clear it.
+
+```text
+/boss limits first_boss
+/boss limits first_boss reset
+```
+
+**Test a rage.** The boss needs a `rages` block with a rage called `fury`, see [Rages and Enrage](#rages-and-enrage). Start it, watch it, end it.
+
+```text
+/boss rage @e[type=fiw_bosses:boss,limit=1,sort=nearest] start fury
+/boss rage @e[type=fiw_bosses:boss,limit=1,sort=nearest] end
+```
+
+**Clean up after a test session.** Remove every boss and every minion in loaded chunks.
+
+```text
+/boss kill all
+/boss minion kill all
+```
+
+**Quieten the chat after a kill.** Show only the top 3 players and hide the deaths section.
+
+```text
+/boss summary top 3
+/boss summary show deaths false
 ```
 
 ### Reload and validate
@@ -466,31 +773,55 @@ The summary is the chat message after a kill, see [Fight Summary](#fight-summary
 /boss summary show deaths false
 ```
 
-**Works on:** every version and loader. The permission levels are the same everywhere.
+> [!WARNING]
+> `/boss kill` is an admin kill: no raid rewards, no reward commands, no fight summary and no kill record. Do not use it to "finish" a real fight if players expect their rewards.
 
-**See also:** [Config Files](#config-files), [Troubleshooting](#troubleshooting), [Phases](#phases)
+---
+
+**Works on:** every version and loader. The permission levels are the same everywhere. **See also:** [Config Files](#config-files) · [Troubleshooting](#troubleshooting) · [Phases](#phases)
 
 ## Troubleshooting
 
-The common problems, with the quickest way to find the cause. Start with `/boss validate`: most mistakes show up there with the file and field. The server log (`logs/latest.log`) has the same list, with the prefix `Config:`.
+The common problems, each as a symptom, its cause and the fix. Start with `/boss validate`: most mistakes show up there with the file and field. The server log (`logs/latest.log`) has the same list, with the prefix `Config:`.
+
+> [!TIP]
+> Before anything else, run the three-step check below. It finds the cause of about nine problems out of ten.
+
+### Quick example
+
+You edited a boss and nothing seems to happen. Run these in order and read the answers:
+
+```text
+/boss validate
+/boss list
+/boss kill first_boss
+/boss reload
+/boss spawn first_boss
+```
+
+1. `validate` shows red or yellow lines? Fix those first. A red line means the file is not loaded at all.
+2. `list` does not show your boss? The file is not being read. See "The boss will not spawn".
+3. The boss shows up but behaves as before? You were looking at an old boss. The `kill` then `reload` then `spawn` order above gives you a fresh one.
 
 ### The boss will not spawn
 
-| What you see | Cause and fix |
-|--------------|---------------|
-| `Unknown boss: x` | The id is wrong or the file did not load. Run `/boss list`. Use the `id` written inside the file, not the file name. Ids are case sensitive. |
-| The boss is missing from `/boss list` | The file is not being read. It must end in `.json` (not `.json.txt`), sit directly in `config/fiw_bosses/bosses/` (subfolders are ignored) and you must have run `/boss reload` after adding it. |
-| The boss is missing and `/boss validate` shows a red line | The file is invalid JSON (a missing comma, a trailing comma, a comment, a missing quote) or has no `id`. An error means the whole file is skipped. |
-| `Not enough room for boss 'x' here` | The hitbox does not fit. The boss is lifted up to 3 blocks to find space. Spawn in an open area, or lower `scale`. Renderers like `minecraft:iron_golem` or `minecraft:warden` are bigger than a player, see [Looks](#size-and-hitbox). |
-| It spawns from a summon item or altar but not as expected | Check [Spawn Limits](#spawn-limits). A boss that died without being tracked can keep blocking: run `/boss limits <id>` and then `/boss limits <id> reset`. |
-| It spawned, then vanished after a restart | Its file was deleted, renamed or its `id` changed. The mod logs `Boss definition '<id>' not found, entity will be removed` and removes it when it loads. |
-| It vanishes when you walk away | `idleTimeout` is set with `"idleAction": "despawn"`, see [Idle](#idle-1). |
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| `Unknown boss: x` | The id is wrong or the file did not load. Ids are case sensitive and come from the `id` inside the file, not the file name. | Run `/boss list` and copy the id from there. |
+| The boss is missing from `/boss list` | The file is not being read. It must end in `.json` (not `.json.txt`), sit directly in `config/fiw_bosses/bosses/` (subfolders are ignored), and you must have run `/boss reload` after adding it. | Rename or move the file, then `/boss reload`. |
+| Missing from the list and `/boss validate` shows a red line | The file is invalid JSON (a missing comma, a trailing comma, a comment, a missing quote) or has no `id`. An error means the whole file is skipped. | Fix the line named by validate. A JSON checker in your editor shows the exact spot. |
+| `Not enough room for boss 'x' here` | The hitbox does not fit. The boss is lifted up to 3 blocks to find space. Renderers like `minecraft:iron_golem` or `minecraft:warden` are bigger than a player, see [Looks](#size-and-hitbox). | Spawn in an open area, or lower `scale`. |
+| It spawns from a summon item or altar but not as expected | [Spawn Limits](#spawn-limits) may be blocking it. A boss that died without being tracked can keep blocking. | `/boss limits <id>`, then `/boss limits <id> reset`. |
+| It spawned, then vanished after a restart | Its file was deleted, renamed or its `id` changed. The mod logs `Boss definition '<id>' not found, entity will be removed` and removes it when it loads. | Restore the file or the old `id`. Never rename the `id` of a living boss. |
+| It vanishes when you walk away | `idleTimeout` is set with `"idleAction": "despawn"`, see [Idle](#idle-1). | Remove `idleTimeout`, or use `"idleAction": "heal"`. |
 
 ### A change does nothing after reload
 
-Bosses that are already alive keep the settings they spawned with. `/boss reload` only affects new spawns. Kill the old one (`/boss kill <id>`) and spawn a fresh one. Details on [Config Files](#what-reload-changes).
+**Symptom:** you changed health, damage, a phase or a skin, reloaded, and the boss is the same.
 
-Other causes:
+**Cause:** bosses that are already alive keep the settings they spawned with. `/boss reload` only affects new spawns. Details on [Config Files](#what-reload-changes).
+
+**Fix:** `/boss kill <id>` and spawn a fresh one. If that does not help, one of these is the cause:
 
 - The reload printed `N config problem(s) found`. A file with an error is dropped, so the boss runs on nothing new or cannot spawn. Run `/boss validate`.
 - You edited a different copy of the file (another server folder, or a backup).
@@ -499,66 +830,74 @@ Other causes:
 
 ### An ability never fires
 
-Work down this list.
+Work down this list. Each item is a cause, with its fix.
 
-1. **The type is misspelled.** An unknown type is skipped without stopping the boss. `/boss validate` prints `unknown ability 'melee_slahs'; ability skipped (did you mean 'melee_slash'?)`. The names are on the [Abilities](#abilities) page.
+1. **The type is misspelled.** An unknown type is skipped without stopping the boss. `/boss validate` prints `unknown ability 'melee_slahs'; ability skipped (did you mean 'melee_slash'?)`. Use the exact name from the [Abilities](#abilities) page.
 2. **It is in the wrong phase.** Only the abilities of the boss's current phase are active. An ability in phase 2 does nothing until HP drops to that phase's threshold (check `hpThresholdPercent`, see [Phases](#phases)). To test, use `/boss phase <targets> set 2`.
-3. **The cooldown is longer than you think.** `cooldownTicks` counts every second game tick, so `600` is about 60 s, not 30 s. It starts when the ability ends, and if you leave it out it is `60` (about 6 s). Some abilities also wait before the first use (see the ability page).
-4. **The target is out of range or missing.** Each ability has a "Starts when" condition, such as target within `range` blocks, or between a minimum and maximum distance. Many abilities need a target. Players in creative or spectator mode are never targeted. Test in survival.
+3. **The cooldown is longer than you think.** `cooldownTicks` counts every second game tick, so `600` is about 60 s, not 30 s. It starts when the ability ends, and if you leave it out it is `60` (about 6 s). Some abilities also wait before the first use (see the ability page). Lower the number to test.
+4. **The target is out of range or missing.** Each ability has a "Starts when" condition, such as target within `range` blocks, or between a minimum and maximum distance. Many abilities need a target. Players in creative or spectator mode are never targeted, so test in survival.
 5. **Another ability is running.** Abilities are checked in list order, and an ability that locks the boss in place (most attacks do) holds back others that also lock it. An earlier entry can interrupt a later one. Put the ability you care about first, and do not stack many abilities with the same short cooldown. Only the first 5 entries get their own priority, all later ones share the last.
-6. **A health condition is not met.** Some abilities only start below a health level (for example [shield](#shield) and [heal](#heal-1)).
+6. **A health condition is not met.** Some abilities only start below a health level (for example [shield](#shield) and [heal](#heal-1)). Lower the boss's HP or raise the threshold.
 7. **The boss is not in the fight yet.** A boss with `preFightDialogue` is passive until someone right-clicks it, see [Dialogue](#dialogue).
-8. **You are waiting for the taunt.** Taunts are chat lines, and many abilities only send one some of the time (for example 30% of hits). A missing taunt does not mean the ability did not run.
+8. **You are waiting for the taunt.** Taunts are chat lines, and many abilities only send one some of the time (for example 30% of hits). A missing taunt does not mean the ability did not run. Watch the boss, not the chat.
 
 ### The boss stands still or is stuck
 
-- **No phases.** The boss gets its movement and melee from its phase. A file with `"phases": []` or no `phases` at all makes a boss that does not chase or attack. Add at least one phase, `{}` is enough. `/boss validate` warns `no phases`.
-- **It is waiting for a right-click.** With `preFightDialogue` the boss starts passive and immortal, with no boss bar. Right-click it. See [Dialogue](#dialogue).
-- **There is no valid target.** It only targets survival and adventure players within about 64 blocks. Creative and spectator players are ignored.
-- **A movement mode is holding it.** `guard_point` stays near the spot where it first found a target and gives up if you go far away. `hover` floats. `sniper` keeps its distance. See [Movement](#movement).
-- **Water.** By default a boss will not path into water and waits on the shore. Add `"fluid": { "canSwim": true }`, see [Water and Lava](#water-and-lava).
-- **It is a minion with `static` movement.** That holds position by design.
-- **It is wedged in terrain or held in place by a player.** Turn on stuck detection in [Anti-Cheese](#anti-cheese) and an [Arena Leash](#arena-leash).
-- **The boss is huge.** A boss with a large `scale` cannot path through narrow gaps. Test it in an open arena.
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| It does not chase or attack at all | No phases. The boss gets its movement and melee from its phase. `"phases": []` or no `phases` gives a boss that stands there. `/boss validate` warns `no phases`. | Add at least one phase. `{}` is enough. |
+| It stands still and has no boss bar | It is waiting for a right-click. With `preFightDialogue` the boss starts passive and immortal. | Right-click it, see [Dialogue](#dialogue). |
+| It ignores you | There is no valid target. It only targets survival and adventure players within about 64 blocks. | Switch out of creative or spectator and stand closer. |
+| It keeps its distance or hovers | A movement mode is holding it. `guard_point` stays near the spot where it first found a target and gives up if you go far away. `hover` floats. `sniper` keeps its distance. | Check `movement`, see [Movement](#movement). |
+| It waits on the shore | By default a boss will not path into water. | Add `"fluid": { "canSwim": true }`, see [Water and Lava](#water-and-lava). |
+| A minion does not move | It is a minion with `static` movement. That holds position by design. | Use another movement mode in the minion file. |
+| It is wedged in terrain or held in place by a player | Cheese or bad terrain. | Turn on stuck detection in [Anti-Cheese](#anti-cheese) and an [Arena Leash](#arena-leash). |
+| A huge boss never reaches you | A boss with a large `scale` cannot path through narrow gaps. | Test it in an open arena. |
 
 ### The boss takes no damage
 
-- It is passive: `preFightDialogue` not yet triggered, or the pre-death lines are playing. Both make it immortal.
-- A phase with a `shield` makes it immune until its pylons are destroyed, see [Phases](#shield-phase-pylons).
-- `protection` is set to `0` for that weapon or damage type, see [Damage Protection](#damage-protection).
-- It is in the same faction as the attacker, see [Factions](#factions).
+| Cause | Fix |
+|-------|-----|
+| It is passive: `preFightDialogue` not yet triggered, or the pre-death lines are playing. Both make it immortal. | Right-click it and wait for the speech to end. |
+| A phase with a `shield` makes it immune until its pylons are destroyed, see [Phases](#shield-phase-pylons). | Destroy the pylons. |
+| `protection` is set to `0` for that weapon or damage type, see [Damage Protection](#damage-protection). | Raise the value, or hit it with something else. |
+| It is in the same faction as the attacker, see [Factions](#factions). | Change the faction or `damageFactionAllies`. |
 
 ### No loot
 
-- **No `loot` array**, or every entry has a low `chance`. An entry with neither `item` nor `toolId` is skipped (validate warns).
-- **Wrong item id.** `minecraft:diamond` is right. A misspelt id logs `Unknown item in loot: ...`, and an id with capitals or spaces logs `Invalid item id in loot: ...`.
-- **`toolId` without Fiw Custom Items.** Those entries are skipped when the mod is missing, see [Fiw Custom Items](#fiw-custom-items-1).
-- **Per player loot.** With `"rewards": { "lootMode": "per_player" }` only players who dealt enough damage (5% of the boss's health by default) get a roll, straight into their inventory instead of on the ground, and `/boss kill` pays nothing. See [Raid Rewards](#raid-rewards).
-- **Lockouts.** With `lockoutHours` set in `rewards`, a player who looted the boss recently gets nothing for that long, see [Raid Rewards](#raid-rewards).
-- **You used `/boss kill`.** It is an admin kill: shared loot still drops, but rewards, commands, the summary and kill records are skipped.
+| Cause | Fix |
+|-------|-----|
+| No `loot` array, or every entry has a low `chance`. An entry with neither `item` nor `toolId` is skipped (validate warns). | Add entries, see [Loot](#loot). |
+| Wrong item id. `minecraft:diamond` is right. A misspelt id logs `Unknown item in loot: ...`, and an id with capitals or spaces logs `Invalid item id in loot: ...`. | Use lowercase ids with a namespace. Check the log. |
+| `toolId` without Fiw Custom Items. Those entries are skipped when the mod is missing. | Install the mod, see [Fiw Custom Items](#fiw-custom-items-1). |
+| Per player loot. With `"rewards": { "lootMode": "per_player" }` only players who dealt enough damage (5% of the boss's health by default) get a roll, straight into their inventory instead of on the ground. | Check the damage threshold, see [Raid Rewards](#raid-rewards). |
+| Lockouts. With `lockoutHours` set in `rewards`, a player who looted the boss recently gets nothing for that long. | Wait, or lower `lockoutHours`. |
+| You used `/boss kill`. It is an admin kill: shared loot still drops, but per player loot, rewards, commands, the summary and kill records are skipped. | Kill it by fighting it. |
 
 ### The name shows `&` codes
 
 Colour codes in names, messages and dialogue use `&` followed by a code, such as `&6&lGold Bold`. If you see the raw `&6`:
 
-- The code letter is not valid. Valid codes are `0-9`, `a-f`, `k`, `l`, `m`, `n`, `o` and `r`. Anything else, including hex colours like `&#ff0000`, is shown as plain text.
-- You wrote a space, for example `& 6`.
-- The text is shown by a different mod or plugin that does not read FIW codes.
+- The code letter is not valid. Valid codes are `0-9`, `a-f`, `k`, `l`, `m`, `n`, `o` and `r`. Anything else, including hex colours like `&#ff0000`, is shown as plain text. Fix: use a valid code.
+- You wrote a space, for example `& 6`. Fix: remove the space.
+- The text is shown by a different mod or plugin that does not read FIW codes. Fix: set the text in a FIW field instead.
 
 Also watch the order: a colour code clears styles written before it, so write `&6&l` (gold then bold), not `&l&6`. See [Text and Boss Bar](#text-and-boss-bar).
 
 ### The skin is Steve, or the wrong size
 
-- `"type": "player"` asks Mojang for the skin when the server loads or reloads. It needs internet access and a real account name. A name that does not exist, or no connection, leaves the default skin. The log says `Could not find UUID for player`.
-- `"type": "file"` reads `config/fiw_bosses/skins/<name>.png`. If the file is not there the log says `Skin file not found`. See [Looks](#skin).
-- Thin arms look wrong: for a file skin add `"slim": true`.
-- A `renderEntity` replaces the skin completely.
-- The mod must be on the client too.
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| Steve instead of the skin you asked for | `"type": "player"` asks Mojang for the skin when the server loads or reloads. It needs internet access and a real account name. The log says `Could not find UUID for player`. | Check the name and the connection, then `/boss reload` and spawn a new boss. |
+| Steve with a file skin | `"type": "file"` reads `config/fiw_bosses/skins/<name>.png`. If the file is not there the log says `Skin file not found`. See [Looks](#skin). | Fix the file name or move the file. |
+| Thin arms look wrong | A file skin with Alex arms. | Add `"slim": true`. |
+| The skin never shows | A `renderEntity` replaces the skin completely. | Remove the `renderEntity`. |
+| The look or size is wrong for some players | The mod must be on the client too, in the same version. | Install the same jar on every client. |
 
 ### Minions do not appear
 
-- `/boss validate` reports `no minion 'x' in minions/; nothing spawns` when the `minionId` does not match a file.
-- The `summon_minions` ability needs a target and a free slot under `maxAlive`, see [summon_minions](#summon_minions) and [Minions](#minions-2).
+- **Cause:** `/boss validate` reports `no minion 'x' in minions/; nothing spawns`. The `minionId` does not match a file. **Fix:** match the minion file's `id`.
+- **Cause:** the `summon_minions` ability needs a target and a free slot under `maxAlive`. **Fix:** raise `maxAlive`, or make sure a player is in range. See [summon_minions](#summon_minions) and [Minions](#minions-2).
 
 ### Differences on 1.20.1
 
@@ -567,15 +906,42 @@ Also watch the order: a colour code clears styles written before it, so write `&
 - **`wind_charge`** uses other particles and a different sound, because 1.20.1 has no Gust.
 - Java 17 is enough. Everything else in a boss file works the same.
 
-**Works on:** every version and loader, with the 1.20.1 differences above.
+> [!NOTE]
+> If a problem is not here, `logs/latest.log` is the next place to look. Search for `Config:` first, then for the boss id.
 
-**See also:** [Config Files](#config-files), [Commands](#commands), [Boss Fields](#boss-fields), [Abilities](#abilities)
+---
+
+**Works on:** every version and loader, with the 1.20.1 differences above. **See also:** [Config Files](#config-files) · [Commands](#commands) · [Boss Fields](#boss-fields)
 
 ## Boss Fields
 
 Every field you can put at the top level of a boss file, with its default and a link to the page that explains it. Only `id` is required to be loaded, but a boss with no `phases` stands still, so see [Your First Boss](#your-first-boss).
 
 Times written in "ticks" in this table are real game ticks: `20` is 1 second. Ability timings follow a different rule, explained on [Abilities](#abilities). Unknown keys do not break anything, they are ignored, and `/boss validate` points them out with a "did you mean" hint.
+
+> [!TIP]
+> You do not need to learn every field. Start from [Your First Boss](#your-first-boss), then come back here when you want to change one thing and need to know what it is called.
+
+### Quick example
+
+A boss that sets one field from each group below, and leaves the rest at their defaults:
+
+```json
+{
+  "id": "stone_warden",
+  "displayName": "&8&lStone Warden",
+  "health": 500,
+  "armor": 10,
+  "scale": 1.5,
+  "renderEntity": "minecraft:iron_golem",
+  "movement": "guard_point",
+  "phases": [ { "hpThresholdPercent": 1.0 } ],
+  "loot": [ { "item": "minecraft:iron_ingot", "count": 16 } ],
+  "idleTimeout": 6000
+}
+```
+
+It is a 500 HP iron golem look-alike, one and a half times normal size, that guards the spot where it found you, drops iron, and despawns after 5 minutes with nobody near.
 
 ### Identity and body
 
@@ -650,6 +1016,81 @@ Times written in "ticks" in this table are real game ticks: `20` is 1 second. Ab
 | `idleHealAmount` | number | `2.0` | HP per heal step when healing. |
 | `idleHealInterval` | whole number | `40` | Ticks between heal steps, `40` is 2 s. |
 
+### Field notes
+
+A few fields work in ways the table cannot say in one line.
+
+- **`health` and `armor`** are separate dials. Health is how long the fight lasts, armor is how much each hit is worth. Raise `health` first, then add `armor` or [Damage Protection](#damage-protection) for specific weapons.
+- **`attackDamage` and `speed`** set the pressure of the plain melee. Abilities add on top. A boss that is mostly abilities can use a low `attackDamage` (or `0`) so its basic hit never feels like the real attack.
+- **`knockbackResistance`** at `1` means a boss that cannot be pushed, which also takes away the "knock it into a corner" counterplay. `0.5` (the default) is a good middle.
+- **`pathfinding`** is how the boss finds a route to its target. Leave it empty to use the server wide default, see [Path Finding](#path-finding-1).
+- **The `damage...` and `target...` flags** are only read from the attacker, see [Factions](#factions).
+- **Fields in other groups** (`summon`, `schedule`, `variants`, `affixes`, `rewards`) are covered on their own pages and are all optional.
+
+### Examples
+
+**Tank.** Huge HP, hard to push, slow, hits hard but rarely.
+
+```json
+{
+  "id": "tank",
+  "displayName": "&7Tank",
+  "health": 1200,
+  "armor": 12,
+  "attackDamage": 16,
+  "knockbackResistance": 1.0,
+  "speed": 0.2,
+  "phases": [ {} ]
+}
+```
+
+**Glass cannon.** Low HP, fast, deadly. Pair it with a long phase list so it stays interesting.
+
+```json
+{
+  "id": "glass_cannon",
+  "displayName": "&bGlass Cannon",
+  "health": 150,
+  "armor": 0,
+  "attackDamage": 14,
+  "knockbackResistance": 0.0,
+  "speed": 0.36,
+  "movement": "hit_and_run",
+  "phases": [ {} ]
+}
+```
+
+**Disguised boss with its own bar.** Looks like a zombie, twice the size, with a green notched bar.
+
+```json
+{
+  "id": "giant_zombie",
+  "displayName": "&2Giant Zombie",
+  "renderEntity": "minecraft:zombie",
+  "scale": 2.0,
+  "bossBar": { "color": "GREEN", "overlay": "NOTCHED_12" },
+  "phases": [ {} ]
+}
+```
+
+**Talkative boss that heals when ignored.** Speaks first, and heals if players leave.
+
+```json
+{
+  "id": "old_wizard",
+  "displayName": "&dOld Wizard",
+  "preFightDialogue": [ "&d[Old Wizard] &fYou should not have come." ],
+  "idleTimeout": 1200,
+  "idleAction": "heal",
+  "idleHealAmount": 5.0,
+  "idleHealInterval": 20,
+  "phases": [ {} ]
+}
+```
+
+> [!WARNING]
+> A key that is not in this page is ignored without breaking the boss. If a setting does nothing, check its spelling: `/boss validate` points out unknown keys with a "did you mean" hint.
+
 ### Minimal template
 
 ```json
@@ -672,23 +1113,22 @@ Times written in "ticks" in this table are real game ticks: `20` is 1 second. Ab
 
 Minion files use many of the same fields, see [Minions](#minions-2).
 
-**Works on:** every version and loader. `scale` is built on a synced value on 1.20.1 and a vanilla attribute on newer versions, with the same result.
+---
 
-**See also:** [Your First Boss](#your-first-boss), [Phases](#phases), [Config Files](#config-files), [Troubleshooting](#troubleshooting)
+**Works on:** every version and loader. `scale` is built on a synced value on 1.20.1 and a vanilla attribute on newer versions, with the same result. **See also:** [Your First Boss](#your-first-boss) · [Phases](#phases) · [Config Files](#config-files) · [Troubleshooting](#troubleshooting)
 
 ## Phases
 
 A phase is one stage of the fight. Each phase has its own abilities, speed, damage and look, and takes over when the boss's health falls to its threshold. Use phases to make a boss get faster, summon helpers or change weapons as it gets hurt.
 
-### How phases work
+![Phases](docs/wiki/images/Phases-area.svg)
 
-The boss starts in the first phase and moves on as it loses health. For each phase, `hpThresholdPercent` is the share of max HP at which it starts: `1.0` is 100%, `0.5` is 50%.
+> [!TIP]
+> The quickest way to a good fight: give the boss 3 phases at `1.0`, `0.66` and `0.33`, and let each one change **one** thing players can see, such as a new ability, more speed or a new weapon. Test each with `/boss phase <targets> set 2`.
 
-- **List phases from the highest threshold to the lowest.** The boss picks the last phase in the list whose threshold is at or above its current HP. A list in the wrong order gives odd results.
-- **Phases only go forward.** If the boss heals back above a threshold it stays in the later phase.
-- **A big hit can skip a phase.** If a hit takes the boss from 80% straight to 20%, it goes directly to the phase for 20% and the skipped phase's message and effects never play.
-- **Each phase has its own ability list.** Abilities do not carry over: if you want `melee_slash` in phase 2 too, list it there as well.
-- **The current phase is saved**, so it survives a server restart. An arena or stuck reset sends the boss back to the first phase, see [Arena Leash](#arena-leash).
+### Quick example
+
+Two phases. At 50% HP the boss is faster, hits harder, gains a ground smash, takes less melee damage and announces itself.
 
 ```json
 {
@@ -719,7 +1159,18 @@ The boss starts in the first phase and moves on as it loses health. For each pha
 }
 ```
 
-### Phase fields
+### How phases work
+
+The boss starts in the first phase and moves on as it loses health. For each phase, `hpThresholdPercent` is the share of max HP at which it starts: `1.0` is 100%, `0.5` is 50%.
+
+- **List phases from the highest threshold to the lowest.** The boss picks the last phase in the list whose threshold is at or above its current HP. A list in the wrong order gives odd results.
+- **Phases only go forward.** If the boss heals back above a threshold it stays in the later phase.
+- **A big hit can skip a phase.** If a hit takes the boss from 80% straight to 20%, it goes directly to the phase for 20% and the skipped phase's message and effects never play.
+- **Each phase has its own ability list.** Abilities do not carry over: if you want `melee_slash` in phase 2 too, list it there as well.
+- **The current phase is saved**, so it survives a server restart. An arena or stuck reset sends the boss back to the first phase, see [Arena Leash](#arena-leash).
+
+
+### Settings
 
 | Field | Default | What it does |
 |-------|---------|--------------|
@@ -736,6 +1187,25 @@ The boss starts in the first phase and moves on as it loses health. For each pha
 | `transitionMessage` | none | Chat message sent to players within 64 blocks when the phase starts. `&` colour codes work. |
 | `transitionSound` | none | Sound id played from the boss at volume 2.0. An id that does not exist is ignored. |
 | `transitionParticle` | none | Any non-empty text plays an explosion burst at the boss. The id itself is not read. |
+
+#### Thresholds, in numbers
+
+`hpThresholdPercent` is a fraction of max HP, so the HP where a phase starts is `health` times the threshold.
+
+| `health` | Threshold | Phase starts at |
+|----------|-----------|-----------------|
+| `300` | `0.5` | 150 HP |
+| `1000` | `0.66` | 660 HP |
+| `1000` | `0.33` | 330 HP |
+| `60000` | `0.25` | 15,000 HP |
+
+#### Multipliers
+
+The three multipliers stack. In a phase with `damageMultiplier` `1.5` and `meleeDamageMultiplier` `2.0`, the plain melee hit is `1.5 x 2.0 = 3x` its normal damage, while ability damage is `1.5x` (and `abilityDamageMultiplier` would multiply that further). For a gentle ramp, step `damageMultiplier` by `0.2` to `0.3` per phase. Raise `speedMultiplier` with care: a boss at the default `speed` `0.3` already walks more than twice as fast as a sprinting player (`0.13`), see [Movement](#speed).
+
+#### Transition effects
+
+`transitionMessage`, `transitionSound` and `transitionParticle` are the announcement of a new phase. Use at least a message: it tells players the fight changed. A sound such as `minecraft:entity.wither.spawn` or `minecraft:entity.ender_dragon.growl` makes it feel like an event.
 
 The transition message, sound and particle do not play for the first phase when the boss spawns, nor when a saved boss loads back in.
 
@@ -762,6 +1232,65 @@ The transition message, sound and particle do not play for the first phase when 
 | `count` | `1` | How many to spawn each time. |
 | `maxAlive` | `4` | Cap on living minions from the ability. See [summon_minions](#summon_minions). |
 | `spawnRadius` | `5.0` | How far from the boss they appear. |
+
+### Examples
+
+**Speed up at half health.** The simplest useful second phase, with no new abilities.
+
+```json
+{ "hpThresholdPercent": 0.5, "speedMultiplier": 1.25, "transitionMessage": "&cIt moves faster!" }
+```
+
+**Three stage fight.** New attack each stage, and extra damage in the last.
+
+```json
+{
+  "id": "three_stage",
+  "displayName": "&5Three Stage",
+  "health": 900,
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [ { "type": "melee_slash", "cooldownTicks": 40 } ]
+    },
+    {
+      "hpThresholdPercent": 0.66,
+      "abilities": [
+        { "type": "melee_slash", "cooldownTicks": 40 },
+        { "type": "aoe_smash", "cooldownTicks": 120 }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.33,
+      "damageMultiplier": 1.4,
+      "abilities": [
+        { "type": "aoe_smash", "cooldownTicks": 80, "params": { "radius": 6 } }
+      ]
+    }
+  ]
+}
+```
+
+**Armor swap with a message.** A boss that puts on a helmet and shrugs off arrows in its second phase. Equipment is covered on [Equipment](#equipment-per-phase).
+
+```json
+{
+  "hpThresholdPercent": 0.5,
+  "equipment": { "head": { "item": "minecraft:iron_helmet" } },
+  "protection": { "projectile": 0.3 },
+  "transitionMessage": "&7The boss raises its guard."
+}
+```
+
+**Summon a guard at 60%.** Spawns two minions each time it uses the ability.
+
+```json
+{
+  "hpThresholdPercent": 0.6,
+  "minions": [ { "minionId": "skeleton_guard", "count": 2, "maxAlive": 4 } ],
+  "abilities": [ { "type": "summon_minions", "cooldownTicks": 200 } ]
+}
+```
 
 ### Shield phase (pylons)
 
@@ -806,13 +1335,23 @@ Vanilla caps the max health attribute at 1024. Bosses and custom minions ignore 
 
 Minions whose `baseEntity` is a vanilla mob (such as `minecraft:zombie`) are real vanilla mobs and stay capped. A `health` above about 10,000,000 is warned about, because the value is a float and very small hits can stop registering.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> Abilities do not carry over between phases, and a phase list in the wrong order gives odd results. If an attack "disappears" in phase 2, you forgot to list it there. If phases trigger at the wrong HP, check that thresholds go from `1.0` downwards.
 
-**See also:** [Boss Fields](#boss-fields), [Abilities](#abilities), [Rages and Enrage](#rages-and-enrage), [Minions](#minions-2)
+---
+
+**Works on:** every version and loader. **See also:** [Boss Fields](#boss-fields) · [Abilities](#abilities) · [Rages and Enrage](#rages-and-enrage) · [Minions](#minions-2)
 
 ## Movement
 
 Movement decides how the boss behaves around its target: charging in, circling, backing off, teleporting or hovering. You pick a style with the `movement` field and set the walking pace with `speed`.
+
+> [!TIP]
+> If you are unsure, leave `movement` out. `side` suits most melee bosses. Pick `sniper` for archers, `hover` for flyers and `guard_point` for a boss that defends a room.
+
+### Quick example
+
+A fast duelist that strikes and backs away: it closes in, hits, retreats about 8 blocks, then comes back.
 
 ```json
 {
@@ -825,6 +1364,8 @@ Movement decides how the boss behaves around its target: charging in, circling, 
 ```
 
 ### Movement modes
+
+Choose by what you want the fight to feel like. The table says exactly what each one does.
 
 If `movement` is missing it is `"side"`. An unknown name also falls back to `"side"` and `/boss validate` warns about it. The names are not case sensitive.
 
@@ -848,6 +1389,45 @@ Things that apply to every mode:
 - Movement never adds damage. A boss with `attackDamage` `0` stays harmless in melee.
 - In water, `side`, `vanilla`, `berserk`, `phase_walk` and `hit_and_run` (while not retreating) can swim straight at the target when the boss has `fluid.canSwim`, see [Water and Lava](#water-and-lava).
 
+### Examples
+
+**The default brawler.** No `movement` at all: it chases and circles sideways at close range.
+
+```json
+{ "id": "brawler", "displayName": "&cBrawler", "phases": [ {} ] }
+```
+
+**Room guard.** Fights near where it found you and walks back if you run away.
+
+```json
+{ "id": "gatekeeper", "displayName": "&8Gatekeeper", "movement": "guard_point", "speed": 0.25, "phases": [ {} ] }
+```
+
+**Archer that keeps its distance.** Backs off under 10 blocks, so pair it with a ranged ability from [Abilities](#abilities).
+
+```json
+{
+  "id": "marksman",
+  "displayName": "&aMarksman",
+  "movement": "sniper",
+  "phases": [
+    { "abilities": [ { "type": "ranged_projectile", "cooldownTicks": 30 } ] }
+  ]
+}
+```
+
+**Teleporting assassin.** Circles you, then blinks to a point 3 to 6.5 blocks from you every 4 to 7 s.
+
+```json
+{ "id": "shade", "displayName": "&8Shade", "movement": "phase_walk", "speed": 0.3, "phases": [ {} ] }
+```
+
+**Enraged at low health.** `berserk` behaves like `side` until 35% health, then charges.
+
+```json
+{ "id": "madman", "displayName": "&4Madman", "movement": "berserk", "speed": 0.28, "phases": [ {} ] }
+```
+
 ### Speed
 
 `speed` is the base walking speed. `speedMultiplier` in a [phase](#phases) multiplies it.
@@ -861,17 +1441,42 @@ Things that apply to every mode:
 
 `berserk` below 35% health chases faster than the `speed` number alone suggests.
 
+A phase `speedMultiplier` is the usual way to make the last stage feel frantic without touching the base `speed`.
+
 ### Path finding
 
 How a boss finds a route to its target is a separate setting, `pathfinding`. See [Path Finding](#path-finding-1).
 
-**Works on:** every version and loader.
+> [!WARNING]
+> A movement mode never adds attacks. A `sniper` with no ranged ability just paces around at a distance and does nothing, and a `hover` boss keeps between about 4.5 and 8 blocks away, so give it ranged abilities too.
 
-**See also:** [Boss Fields](#boss-fields), [Phases](#phases), [Water and Lava](#water-and-lava), [Troubleshooting](#troubleshooting)
+---
+
+**Works on:** every version and loader. **See also:** [Boss Fields](#boss-fields) · [Phases](#phases) · [Water and Lava](#water-and-lava) · [Troubleshooting](#troubleshooting)
 
 ## Looks
 
 Looks cover what the boss looks like and how big it is: a player skin, a disguise as another mob, its size and its hitbox. Every boss is the same FIW boss entity underneath, which is what gives it phases, abilities, a boss bar and saved state. The look is only the outside.
+
+> [!TIP]
+> Quickest start: set `"renderEntity": "minecraft:zombie"` (or any mob id) to look like that mob, or `"skin": { "type": "player", "value": "SomeName" }` for a player look. You do not need a skin file to start.
+
+### Quick example
+
+A boss that looks like a skeleton, is half as big again and has a longer reach:
+
+```json
+{
+  "id": "bone_giant",
+  "displayName": "&fBone Giant",
+  "renderEntity": "minecraft:skeleton",
+  "scale": 1.5,
+  "reach": 1.0,
+  "phases": [ {} ]
+}
+```
+
+Each part is explained below: the disguise in [renderEntity and baseEntity](#renderentity-and-baseentity), the size in [Size and hitbox](#size-and-hitbox).
 
 ### Skin
 
@@ -914,6 +1519,16 @@ The server asks Mojang for the skin of that account when the server starts and o
 The file is read at server start and on `/boss reload`. If it is missing, the log says `Skin file not found: ...` and the boss keeps the default skin.
 
 A `renderEntity` or `baseEntity` disguise (below) replaces the skin completely.
+
+### Settings at a glance
+
+| Field | Default | Use it to |
+|-------|---------|-----------|
+| `skin` | player `Steve` | Give the boss a player look. |
+| `renderEntity` | none | Disguise it as another mob. Wins over `baseEntity` and over `skin`. |
+| `baseEntity` | `"custom"` | Same disguise, older style. Leave as `"custom"` for bosses. |
+| `scale` | `1.0` | Make it bigger or smaller, hitbox included. |
+| `reach` | `0.0` | Give it extra melee reach. |
 
 ### renderEntity and baseEntity
 
@@ -971,13 +1586,85 @@ The hitbox follows the look. A boss with a `renderEntity` gets that mob's hitbox
 - `scale` and `reach` also work on custom minions (`"baseEntity": "custom"`). Shadow clones copy them. Difficulty [variants](#variants) keep the boss's size.
 - Both the server and the clients must run the same mod version for sizes to show correctly.
 
-**Works on:** every version and loader. On 1.20.1, which has no scale attribute, the size is synced by the mod itself, with the same result.
+### Examples
 
-**See also:** [Boss Fields](#boss-fields), [Equipment](#equipment), [Minions](#minions-2), [Troubleshooting](#the-skin-is-steve-or-the-wrong-size)
+**Player skin from a name.** The simplest look change.
+
+```json
+{ "id": "notch_double", "displayName": "&bNotch Double", "skin": { "type": "player", "value": "Notch" }, "phases": [ {} ] }
+```
+
+**Custom skin file.** Put `ghoul.png` in `config/fiw_bosses/skins/` first.
+
+```json
+{
+  "id": "ghoul",
+  "displayName": "&2Ghoul",
+  "skin": { "type": "file", "value": "ghoul", "slim": false },
+  "phases": [ {} ]
+}
+```
+
+**Mob disguise that keeps FIW abilities.** A warden look with teleporting movement and its own size.
+
+```json
+{
+  "id": "warden_cultist",
+  "displayName": "&3Warden Cultist",
+  "renderEntity": "minecraft:warden",
+  "movement": "phase_walk",
+  "phases": [ {} ]
+}
+```
+
+**Tiny, quick boss.** Half size, so it hits from closer and is harder to hit.
+
+```json
+{ "id": "imp", "displayName": "&cImp", "scale": 0.5, "speed": 0.38, "reach": 0.5, "phases": [ {} ] }
+```
+
+**Colossus.** Twice the size, with its abilities tuned for it. Remember that ability `radius` and `range` do not grow with `scale`.
+
+```json
+{
+  "id": "colossus",
+  "displayName": "&8Colossus",
+  "renderEntity": "minecraft:iron_golem",
+  "scale": 2.0,
+  "phases": [
+    { "abilities": [ { "type": "aoe_smash", "cooldownTicks": 80, "params": { "radius": 8 } } ] }
+  ]
+}
+```
+
+> [!WARNING]
+> A boss with a `renderEntity` ignores `skin` completely. If your skin never shows, check that no `renderEntity` or mob id in `baseEntity` is set.
+
+---
+
+**Works on:** every version and loader. On 1.20.1, which has no scale attribute, the size is synced by the mod itself, with the same result. **See also:** [Boss Fields](#boss-fields) · [Equipment](#equipment) · [Minions](#minions-2) · [Troubleshooting](#the-skin-is-steve-or-the-wrong-size)
 
 ## Text and Boss Bar
 
 Text in a boss file (names, messages, dialogue) can be coloured with `&` codes, and every boss shows a boss bar at the top of the screen. This page lists the codes and the bar's settings.
+
+> [!TIP]
+> A good name is `&` colour first, then a style: `&c&lFire Lord`. Match the boss bar `color` to the name colour and the boss feels like one thing.
+
+### Quick example
+
+```json
+{
+  "id": "fire_lord",
+  "displayName": "&c&lFire Lord",
+  "bossBar": { "color": "RED", "overlay": "NOTCHED_10", "showHealth": true },
+  "phases": [
+    { "transitionMessage": "&6The &c&lFire Lord &6ignites!" }
+  ]
+}
+```
+
+A bold red name, a red bar with 10 notches that also shows the real HP, and a coloured message when a phase starts.
 
 ### Colour codes
 
@@ -1016,6 +1703,32 @@ The codes work in `displayName`, phase `transitionMessage`, ability `taunt` and 
 
 If the codes show up as text in the game, see [Troubleshooting](#the-name-shows--codes).
 
+### Examples
+
+**A name with two colours.** Reset with `&r` to change colour and drop the styles.
+
+```json
+{ "displayName": "&6&lSkeleton &r&7King" }
+```
+
+**Dialogue line with the speaker's name.** The dialogue system does not add the name for you, see [Dialogue](#dialogue).
+
+```json
+{ "preFightDialogue": [ "&6[Skeleton King] &fKneel." ] }
+```
+
+**Phase warning in red and bold.** `&c&l` is red then bold.
+
+```json
+{ "transitionMessage": "&c&lThe floor trembles!" }
+```
+
+**Obfuscated flavour text.** `&k` scrambles letters, handy for a mysterious name. End it with `&r` so the rest stays readable.
+
+```json
+{ "displayName": "&5&kXX&r &5&lThe Unknown &r&5&kXX" }
+```
+
 ### Boss bar
 
 Players within 64 blocks see the bar while the fight is active. It shows `displayName` as its title and the boss's health as the fill. It is hidden while a boss waits for its pre-fight dialogue, see [Dialogue](#dialogue).
@@ -1033,7 +1746,7 @@ Players within 64 blocks see the bar while the fight is active. It shows `displa
 |---------|---------|--------------|
 | `color` | `"RED"` | `PINK`, `BLUE`, `RED`, `GREEN`, `YELLOW`, `PURPLE` or `WHITE`. Not case sensitive. |
 | `overlay` | `"PROGRESS"` | `PROGRESS` (smooth) or the notched styles `NOTCHED_6`, `NOTCHED_10`, `NOTCHED_12`, `NOTCHED_20`. |
-| `showHealth` | the `showBossBarHealth` value in [settings.json](#settings-file), which is `false` | `true` adds the real HP to the title, for example `Raid Titan  1,500/1,500 ❤`. `false` hides it. |
+| `showHealth` | the `showBossBarHealth` value in [settings.json](#settings-file), which is `false` | `true` adds the real HP to the title, for example `Raid Titan  1,500/1,500` followed by a heart symbol. `false` hides it. |
 
 A colour or overlay that does not exist is ignored: the bar keeps its default and the server log says `Invalid boss bar color`. `/boss validate` does not check these two fields, so look at the log.
 
@@ -1041,13 +1754,44 @@ A colour or overlay that does not exist is ignored: the bar keeps its default an
 
 [Rages](#rages-and-enrage) can change the bar colour for as long as they last.
 
-**Works on:** every version and loader.
+#### Picking a style
 
-**See also:** [Boss Fields](#boss-fields), [Dialogue](#dialogue), [Settings File](#settings-file)
+| You want | Use |
+|----------|-----|
+| A clean look | `PROGRESS`, the default. |
+| Players to see how close the next phase is | `NOTCHED_10` or `NOTCHED_20` for a boss with a few phases, `NOTCHED_6` for 3 phases at thirds. |
+| A calm or magical boss | `PURPLE`, `BLUE` or `PINK`. |
+| A dangerous boss | `RED` or `YELLOW`. |
+
+> [!WARNING]
+> `/boss validate` does not check `color` or `overlay`. A typo is ignored silently and the bar stays at its default, so check the log for `Invalid boss bar color`.
+
+---
+
+**Works on:** every version and loader. **See also:** [Boss Fields](#boss-fields) · [Dialogue](#dialogue) · [Settings File](#settings-file)
 
 ## Equipment
 
 Equipment is what the boss holds and wears: weapon, shield and armor. It shows on the boss and lets you give it enchanted or custom items. You can also swap the gear when a new phase starts.
+
+> [!TIP]
+> Start with `item` only: `{ "item": "minecraft:diamond_sword" }` in `mainHand`. Add `nbt` for enchants and names later, and `equipment` in a phase to swap gear mid fight.
+
+### Quick example
+
+```json
+{
+  "id": "guard_captain",
+  "displayName": "&7Guard Captain",
+  "equipment": {
+    "mainHand": { "item": "minecraft:iron_sword" },
+    "chest": { "item": "minecraft:iron_chestplate" }
+  },
+  "phases": [ {} ]
+}
+```
+
+An iron sword in hand and an iron chestplate on. Every other slot stays empty.
 
 ### Slots
 
@@ -1080,6 +1824,42 @@ The slots are `mainHand`, `offHand`, `head`, `chest`, `legs` and `feet`. Each ho
 The mod does not change how worn items behave. As on any mob, armor and weapons can add their usual bonuses on top of the boss's own `armor` and `attackDamage`, so check the real numbers in a test fight. A boss holding `minecraft:mace` also gets the vanilla mace smash attack, the same as any mob that holds one. To tame it, use `"minecraft:mace"` in [Damage Protection](#damage-protection).
 
 A boss with a `renderEntity` disguise still gets its equipment, shown on the disguised mob where the model supports it.
+
+### Examples
+
+**Armed and armored.** A full diamond set for a knight. The first snippet in [Slots](#slots) shows it.
+
+**Bow archer.** A boss that visibly holds a bow, with a ranged ability to match.
+
+```json
+{
+  "id": "forest_archer",
+  "displayName": "&2Forest Archer",
+  "equipment": { "mainHand": { "item": "minecraft:bow" }, "head": { "item": "minecraft:leather_helmet" } },
+  "movement": "sniper",
+  "phases": [
+    { "abilities": [ { "type": "ranged_projectile", "cooldownTicks": 30 } ] }
+  ]
+}
+```
+
+**Named weapon.** A sharpness V sword. The NBT section below explains each part and how to add a name.
+
+```json
+{
+  "id": "blademaster",
+  "displayName": "&cBlademaster",
+  "equipment": {
+    "mainHand": {
+      "item": "minecraft:diamond_sword",
+      "nbt": "{Enchantments:[{id:\"minecraft:sharpness\",lvl:5}]}"
+    }
+  },
+  "phases": [ {} ]
+}
+```
+
+**Gear that changes per phase.** Starts with iron and finishes in netherite, see [Equipment per phase](#equipment-per-phase).
 
 ### NBT and custom items
 
@@ -1154,13 +1934,34 @@ A slot cannot be cleared by a phase: leaving it out keeps the old item. To show 
 
 Minions have the same `equipment` block, see [Minions](#minions-2).
 
-**Works on:** every version and loader. Only the `nbt` format differs on 1.20.1, see above.
+> [!WARNING]
+> Equipment is only a look and a hand item. It does not make the boss stronger by itself: a boss with a diamond sword still hits for its own `attackDamage` plus whatever the item adds, so test the real numbers. A boss holding `minecraft:mace` also uses the vanilla mace smash.
 
-**See also:** [Boss Fields](#boss-fields), [Phases](#phases), [Looks](#looks-1), [Fiw Custom Items](#fiw-custom-items-1)
+---
+
+**Works on:** every version and loader. Only the `nbt` format differs on 1.20.1, see above. **See also:** [Boss Fields](#boss-fields) · [Phases](#phases) · [Looks](#looks-1) · [Fiw Custom Items](#fiw-custom-items-1)
 
 ## Damage Protection
 
 Damage protection scales or blocks the damage a boss takes, depending on the weapon or the type of damage. Use it to tame over-tuned weapons such as the mace or spear, or custom weapons from other mods, or to give a boss immunities.
+
+> [!TIP]
+> Start with one key. If players cheese the boss with one weapon, set that weapon's item id to `0.3` and test again. Add more keys only when you see a real problem.
+
+### Quick example
+
+The mace is the usual culprit, so this boss takes 20% from it and is also resistant to magic:
+
+```json
+{
+  "id": "mace_proof",
+  "displayName": "&8Mace Proof",
+  "protection": { "minecraft:mace": 0.2, "magic": 0.5 },
+  "phases": [ {} ]
+}
+```
+
+A fuller version with every kind of key:
 
 ```json
 {
@@ -1212,6 +2013,34 @@ There are three kinds of key. The first that matches wins.
 
 Damage that matches no key is taken in full. Because the item key is checked first, a player holding a mace with `"minecraft:mace": 0.2` set deals 20% damage with every hit, including a potion thrown while the mace is still in their main hand.
 
+### Examples
+
+**Immune to fall damage.** Players cannot kill it by dropping it from a height. `0` means the hit is cancelled.
+
+```json
+{ "protection": { "fall": 0 } }
+```
+
+**Fire boss.** Fire and lava do nothing, explosions only a little, water and cold are normal.
+
+```json
+{ "protection": { "fire": 0, "explosion": 0.5 } }
+```
+
+**Archer killer.** Arrows and other projectiles do 20%, so players must go into melee.
+
+```json
+{ "protection": { "projectile": 0.2 } }
+```
+
+**Weak to one weapon.** A boss that takes triple damage from a trident and half from everything a player holds in melee.
+
+```json
+{ "protection": { "minecraft:trident": 3.0, "melee": 0.5 } }
+```
+
+Check order matters here: the item key matches first, so a trident hit uses `3.0`, not the `melee` value.
+
 ### Per phase
 
 A [phase](#phases) can have its own `protection` map. It is merged over the boss's map **key by key**: a key in the phase map replaces the boss value for that key, and keys the phase does not mention keep the boss's value.
@@ -1255,13 +2084,34 @@ Where a damage type is missing, use the item id instead: `"minecraft:mace": 0.2`
 
 `protection` also works on custom minions (`"baseEntity": "custom"`), at the top level of the minion file. Minions with a vanilla `baseEntity` are not affected, see [Minions](#minions-2).
 
-**Works on:** every version and loader, with the damage type differences above.
+> [!WARNING]
+> `0` means full immunity, not "no protection". The hit is cancelled with no hurt animation, which looks like a bug to players. A multiplier of `1.0` is the neutral value.
 
-**See also:** [Boss Fields](#boss-fields), [Phases](#phases), [Factions](#factions), [Equipment](#equipment)
+---
+
+**Works on:** every version and loader, with the damage type differences above. **See also:** [Boss Fields](#boss-fields) · [Phases](#phases) · [Factions](#factions) · [Equipment](#equipment)
 
 ## Factions
 
 A faction is a shared name that makes bosses and custom minions allies. Allies do not fight back against each other and their abilities cannot hurt each other. Use it for a boss with its own army, or two bosses that should fight on the same side.
+
+> [!TIP]
+> For a boss with an army you usually need no faction at all: a boss and the minions it summons are already one group. Use a faction when you want **two different bosses**, or minions from different files, to stand together.
+
+### Quick example
+
+Set the same `faction` on every boss or minion that should be friends. Nothing else is needed:
+
+```json
+{
+  "id": "bone_lord",
+  "displayName": "&7Bone Lord",
+  "faction": "undead",
+  "phases": [ {} ]
+}
+```
+
+All the options spelled out, with their default values:
 
 ```json
 {
@@ -1286,6 +2136,14 @@ A faction is a shared name that makes bosses and custom minions allies. Allies d
 
 All three flags go in the boss file, or in a minion file (see [Minions](#minions-2)). They are read from the **attacker**: a boss with `damageFactionAllies: true` can hurt its allies even if those allies keep the default `false`.
 
+#### What each flag does
+
+| Flag | Turn it on to get |
+|------|-------------------|
+| `damageFactionAllies` | A boss whose area attacks also hurt its allies. Good for a reckless boss that does not care who is in the way. |
+| `targetFactionAllies` | A boss that can pick allies as targets or hit back at them. Good for a civil war between two bosses of the same faction. |
+| `damageOwnGroup` | Friendly fire inside the boss and its own summoned minions. Good when minions are meant to be expendable. |
+
 ### How it works
 
 - A boss and the minions it summoned are always one group, even with no faction. Set `damageOwnGroup: true` to allow friendly fire inside the group.
@@ -1294,7 +2152,35 @@ All three flags go in the boss file, or in a minion file (see [Minions](#minions
 - Allies never choose each other as a retaliation target unless `targetFactionAllies` is `true`.
 - Ability damage follows the same rules: an area ability skips allies unless the flags allow hitting them.
 
-### Example: two bosses, one side
+### Examples
+
+**Two bosses, one side.** See the longer version below.
+
+**Boss with a ruthless area attack.** Its slam also hurts its own minions.
+
+```json
+{
+  "id": "reckless_giant",
+  "displayName": "&6Reckless Giant",
+  "damageOwnGroup": true,
+  "phases": [
+    {
+      "abilities": [ { "type": "aoe_smash", "cooldownTicks": 80 } ],
+      "minions": [ { "minionId": "goblin", "count": 3 } ]
+    }
+  ]
+}
+```
+
+**Civil war.** Two bosses in the same faction that can still fight each other.
+
+```json
+{ "id": "rebel_a", "faction": "empire", "targetFactionAllies": true, "damageFactionAllies": true, "phases": [ {} ] }
+```
+
+**Rival bosses.** Give two bosses no faction at all, or different ones, and they can hurt each other with no setup.
+
+### Two bosses, one side
 
 ```json
 {
@@ -1307,13 +2193,34 @@ All three flags go in the boss file, or in a minion file (see [Minions](#minions
 
 A second boss file with `"faction": "ember_court"` will not be hurt by the Ember Knight's slash. Change the second boss's faction (or leave it out) and the two can hurt each other.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> The flags are read from the **attacker**. Setting `damageFactionAllies: true` on a boss lets *it* hurt its allies, not the other way round. Set the flag on every boss that should have friendly fire.
 
-**See also:** [Boss Fields](#boss-fields), [Minions](#minions-2), [Damage Protection](#damage-protection)
+---
+
+**Works on:** every version and loader. **See also:** [Boss Fields](#boss-fields) · [Minions](#minions-2) · [Damage Protection](#damage-protection)
 
 ## Water and Lava
 
 By default a boss acts like a vanilla land mob: it floats up to the surface, can drown, burns in lava and will not path into water. A player can cheese it from a river. The optional `fluid` block changes this for one boss.
+
+> [!TIP]
+> Most water bosses need only two lines: `"canSwim": true` so it follows you in, and `"drownImmune": true` so it does not drown. Add the rest only when you want a special behavior.
+
+### Quick example
+
+```json
+{
+  "id": "lake_lurker",
+  "displayName": "&3Lake Lurker",
+  "fluid": { "canSwim": true, "drownImmune": true },
+  "phases": [ {} ]
+}
+```
+
+It follows players into the water and never runs out of air. Everything else stays vanilla.
+
+The same idea with every setting written out:
 
 ```json
 {
@@ -1353,39 +2260,53 @@ When the boss can see its target and its movement mode closes in, it swims strai
 
 Without `canSwim`, `swimSpeed` only scales the vanilla swimming push: below `1.0` it slows the sideways movement, above `1.0` it adds a small push. Vanilla mobs swim slowly, so use `canSwim` for real speed.
 
-### Presets
+### Examples
 
-River hunter, chases players into rivers:
+**River hunter.** Chases players into rivers and swims faster than a player.
 
 ```json
 { "canSwim": true, "drownImmune": true, "swimSpeed": 1.5 }
 ```
 
-Deep-sea boss, waits underwater and is not moved by currents:
+**Deep-sea boss.** Waits underwater and is not moved by currents.
 
 ```json
 { "canSwim": true, "drownImmune": true, "floats": false, "pushedByFluids": false }
 ```
 
-Lava fiend, walks through lava without burning:
+**Lava fiend.** Walks through lava without burning.
 
 ```json
 { "fireImmune": true, "pushedByFluids": false }
 ```
 
-**Works on:** every version and loader.
+**Shore guard.** Still waits on the shore like a vanilla mob, but never runs out of air if it ends up in the water anyway.
 
-**See also:** [Movement](#movement), [Boss Fields](#boss-fields), [Anti-Cheese](#anti-cheese), [Troubleshooting](#troubleshooting)
+```json
+{ "drownImmune": true }
+```
+
+> [!WARNING]
+> `canSwim` does not path into lava. Use `fireImmune` for a boss that should stand in it. A boss with `floats: false` sinks and waits on the bottom, so pair it with `drownImmune`.
+
+---
+
+**Works on:** every version and loader. **See also:** [Movement](#movement) · [Boss Fields](#boss-fields) · [Anti-Cheese](#anti-cheese) · [Troubleshooting](#troubleshooting)
 
 ## Minions
 
 A minion is a small mob a boss calls in to help during the fight. You define each one in its own file in `config/fiw_bosses/minions/`, then list it in a boss phase and give that boss the `summon_minions` ability.
 
+![Spawn spread](docs/wiki/images/Minions-area.svg)
+
+> [!TIP]
+> Quickest start: copy the Quick example below into `config/fiw_bosses/minions/`, run `/boss reload`, then test it alone with `/boss minion spawn shadow_guard 3` before you wire it into a boss.
+
 There are two kinds. A **custom minion** (`baseEntity` `"custom"`, the default) uses the FIW body, so it can have abilities, a skin or disguise, smart movement, protection and factions. A **vanilla-base minion** is a real mob such as a zombie with new stats, name and gear, but it keeps its normal AI and few of the other settings work on it.
 
-### Minion file
+### Quick example
 
-One JSON object per file. Files must sit directly in `minions/` (subfolders are ignored) and end in `.json`. `/boss reload` re-reads them.
+A skeleton-looking guard with a sword, armor and a slash. It drops iron nuggets half the time. One JSON object per file. Files must sit directly in `minions/` (subfolders are ignored) and end in `.json`. `/boss reload` re-reads them.
 
 ```json
 {
@@ -1412,9 +2333,9 @@ One JSON object per file. Files must sit directly in `minions/` (subfolders are 
 }
 ```
 
-#### Fields
+### Fields
 
-"Custom only" means the field is ignored for a vanilla-base minion.
+"Custom only" means the field is ignored for a vanilla-base minion. The sections after the table explain the settings that need more than a cell.
 
 | Field | Default | What it does |
 |-------|---------|--------------|
@@ -1424,11 +2345,11 @@ One JSON object per file. Files must sit directly in `minions/` (subfolders are 
 | `renderEntity` | none | Custom only. A mob id the minion looks like. The hitbox follows that mob. |
 | `scale` | `1.0` | Custom only. Size of model and hitbox, from `0.0625` to `16`. Values outside are clamped (a warning is logged). |
 | `reach` | `0.0` | Custom only. Extra melee reach in blocks, `0` to `16`. Negative means `0`. |
-| `health` | `40.0` | Max HP. A value of `0` or less logs a warning and the minion may die at once. |
+| `health` | `40.0` | Max HP. `20` dies fast to a diamond sword, `100` is a mini-boss. A value of `0` or less logs a warning and the minion may die at once. |
 | `armor` | `0.0` | Armor points. |
-| `speed` | `0.3` | Movement speed. A walking player is about `0.1`, sprinting about `0.13`. |
-| `attackDamage` | `6.0` | Base melee damage. |
-| `knockbackResistance` | `0.0` | `0.0` takes full knockback, `1.0` takes none. |
+| `speed` | `0.3` | Movement speed. A walking player is about `0.1`, sprinting about `0.13`. Higher values catch players and make kiting impossible, lower values (`0.2`) make slow brutes. |
+| `attackDamage` | `6.0` | Base melee damage per hit, reduced by player armor. Phase and variant multipliers of the owner boss do not apply to minions. |
+| `knockbackResistance` | `0.0` | `0.0` takes full knockback, `1.0` takes none. Use `1.0` for tanks that must not be pushed off a choke point. |
 | `movement` | `"normal"` | Custom only. See Movement below. An unknown value logs a warning and uses `"normal"`. |
 | `skin` | Steve | Custom only. `{ "type": "player" or "file", "value": name or file, "slim": false }`. Same as a boss skin, see [Looks](#looks-1). |
 | `equipment` | none | Slots `mainHand`, `offHand`, `head`, `chest`, `legs`, `feet`, each `{ "item", "nbt", "toolId" }`. Works for both kinds. `toolId` is described in [Fiw Custom Items](#fiw-custom-items-1). |
@@ -1444,7 +2365,11 @@ One JSON object per file. Files must sit directly in `minions/` (subfolders are 
 | `teleportWhenStuck` | `true` | Custom only. See Stuck minions below. |
 | `stuckSeconds` | `5` | Custom only. Seconds without progress before a stuck minion teleports. Minimum `1`. |
 
-#### What a vanilla-base minion uses
+#### Custom or vanilla-base
+
+Pick custom when you want abilities, loot, factions or a skin. Pick vanilla-base when you only want a tougher zombie with a name and gear, and the normal mob AI is fine.
+
+##### What a vanilla-base minion uses
 
 Only these fields: `baseEntity`, `displayName`, `health`, `armor`, `speed`, `attackDamage`, `knockbackResistance` and `equipment`. Everything else is ignored, including `loot`. A vanilla-base minion drops the normal loot of that mob, not the `loot` list. It also keeps its native AI (zombies break doors, skeletons shoot arrows) and is not part of the boss's own group, so `damageOwnGroup` and arena resets do not apply to it.
 
@@ -1517,6 +2442,65 @@ A minion only appears when its boss uses the `summon_minions` ability ([summon_m
 
 An entry with neither `minionId` nor `entityType` is reported by `/boss validate`.
 
+### Examples
+
+**Plain reinforcement.** A named vanilla zombie, no abilities. The easiest minion you can make: it is the `armored_zombie` file above, summoned like this.
+
+```json
+{
+  "hpThresholdPercent": 0.7,
+  "abilities": [ { "type": "summon_minions", "cooldownTicks": 300 } ],
+  "minions": [ { "minionId": "armored_zombie", "count": 2, "maxAlive": 4 } ]
+}
+```
+
+**Bodyguards that stay close.** `follow_boss` walks them back to the boss when no target is alive, and `knockbackResistance` keeps them in place. They hit hard but have to be killed first.
+
+```json
+{
+  "id": "royal_guard",
+  "displayName": "&6Royal Guard",
+  "baseEntity": "custom",
+  "renderEntity": "minecraft:wither_skeleton",
+  "health": 70,
+  "armor": 8,
+  "speed": 0.26,
+  "knockbackResistance": 0.8,
+  "movement": "follow_boss",
+  "equipment": { "mainHand": { "item": "minecraft:iron_sword" } },
+  "abilities": [
+    { "type": "melee_slash", "cooldownTicks": 50, "params": { "damage": 7, "range": 3 } }
+  ],
+  "loot": [ { "item": "minecraft:gold_nugget", "minCount": 2, "maxCount": 6 } ]
+}
+```
+
+**Static sentry.** It never wanders and only attacks with its ability, so players learn to kill it from cover.
+
+```json
+{
+  "id": "storm_turret",
+  "displayName": "&bStorm Turret",
+  "baseEntity": "custom",
+  "renderEntity": "minecraft:iron_golem",
+  "health": 30,
+  "movement": "static",
+  "abilities": [
+    { "type": "chain_lightning", "cooldownTicks": 120, "params": { "damage": 5 } }
+  ]
+}
+```
+
+**Swarm in the last phase.** Many cheap minions with `"pathfinding": "shared"` set in their file so the server does not plan a route for each one. `count` of `4` and `maxAlive` of `10` refill the swarm as players kill it.
+
+```json
+{
+  "hpThresholdPercent": 0.3,
+  "abilities": [ { "type": "summon_minions", "cooldownTicks": 160, "params": { "taunt": "&2Swarm!" } } ],
+  "minions": [ { "minionId": "swarm_bug", "count": 4, "maxAlive": 10, "spawnRadius": 7.0 } ]
+}
+```
+
 ### Rules while they live
 
 - A custom minion never attacks its owner boss or sibling minions from the same boss, unless that minion sets `damageOwnGroup`.
@@ -1544,13 +2528,36 @@ All need permission level 2.
 
 `spawn` places the minion at the command source's position. A minion made by command has no owner boss. `kill` still lets a custom minion drop its `loot`.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> A `baseEntity` id that does not exist spawns nothing and says nothing in game. Run `/boss validate` after every new minion file, and check that the file sits directly in `minions/` (subfolders are ignored).
 
-**See also:** [summon_minions](#summon_minions), [Phases](#phases), [Factions](#factions), [Loot](#loot)
+> [!NOTE]
+> Minions stay after their boss dies. Players can farm a minion's `loot`, so keep it modest and put the good drops on the boss.
+
+---
+
+**Works on:** every version and loader. **See also:** [summon_minions](#summon_minions) · [Phases](#phases) · [Factions](#factions) · [Loot](#loot)
 
 ## Dialogue
 
 Dialogue lets a boss talk. Before the fight it can wait, passive, until a player right-clicks it and then deliver a speech. When it is about to die it can say its last words first. Both are optional and independent.
+
+> [!TIP]
+> Put the boss's name in every line, as in the examples: dialogue lines go out as plain chat and the mod does not add a speaker name.
+
+### Quick example
+
+A boss that waits for a right-click, speaks, fights, and says a last line before dying:
+
+```json
+{
+  "id": "hermit",
+  "displayName": "&7Hermit",
+  "preFightDialogue": [ "&7[Hermit] &fWho disturbs my rest?" ],
+  "preDeathDialogue": [ "&7[Hermit] &fAt last, peace." ],
+  "phases": [ {} ]
+}
+```
 
 ### Pre-fight dialogue
 
@@ -1585,6 +2592,13 @@ Lines go to every player within 80 blocks, as plain chat text. The boss's name i
 
 If the server restarts while a boss is waiting or in the middle of its speech, it goes back to waiting for a right-click. A boss that is still waiting does not idle-despawn, see [Idle](#idle-1).
 
+#### Writing good lines
+
+- Keep each line short: a long line is hard to read before the next one arrives.
+- With the default `dialogueLineDelay` of `60`, every line stays on screen for 3 s. Use `80` to `100` for longer lines.
+- The last line is the best place for the threat that starts the fight. The boss attacks one delay after it.
+- Use colour to separate voices: `&6` for the boss, `&7` for narration.
+
 ### Pre-death dialogue
 
 ```json
@@ -1613,13 +2627,70 @@ How it plays:
 
 It happens once per boss. A hit from an admin kill (`/kill`, `/boss kill`) skips the speech. If the server restarts during the speech the boss comes back active at 1 HP and the next hit kills it. Lines go to players within 80 blocks.
 
-**Works on:** every version and loader.
+### Examples
 
-**See also:** [Boss Fields](#boss-fields), [Text and Boss Bar](#text-and-boss-bar), [Idle](#idle-1), [Phases](#phases)
+**One line intro.** The shortest useful speech.
+
+```json
+{ "preFightDialogue": [ "&c[Warden] &fLeave." ] }
+```
+
+**Slow, dramatic intro.** Longer delay, one line at a time.
+
+```json
+{
+  "preFightDialogue": [
+    "&8[Lich] &7A thousand years I slept...",
+    "&8[Lich] &7And you wake me for this?",
+    "&4[Lich] &cThen join the dead."
+  ],
+  "dialogueLineDelay": 100
+}
+```
+
+**Boss that taunts in defeat.** Short lines, quick delay.
+
+```json
+{
+  "preDeathDialogue": [ "&6[Pirate] &fArgh!", "&6[Pirate] &fThe sea... takes me." ],
+  "preDeathDialogueDelay": 30
+}
+```
+
+**Both together.** The first example on this page, a hermit with both.
+
+> [!WARNING]
+> A boss with `preFightDialogue` is passive, immortal and silent until someone right-clicks it. If you test damage or abilities on it and "nothing works", this is why, see [Troubleshooting](#the-boss-stands-still-or-is-stuck).
+
+---
+
+**Works on:** every version and loader. **See also:** [Boss Fields](#boss-fields) · [Text and Boss Bar](#text-and-boss-bar) · [Idle](#idle-1) · [Phases](#phases)
 
 ## Idle
 
 The idle system decides what a boss does when nobody is around. By default a boss stays for ever and never heals by itself. With idle settings it can despawn after a while, or slowly heal back to full so players cannot chip it down over several visits.
+
+
+![Idle radius](docs/wiki/images/Idle-area.svg)
+
+> [!TIP]
+> To stop players chipping a boss down over several visits, use `"idleAction": "heal"`. To keep the world tidy when nobody comes, use `"idleAction": "despawn"`.
+
+### Quick example
+
+The boss heals itself back to full after 3 minutes with nobody within 64 blocks:
+
+```json
+{
+  "id": "stubborn_boss",
+  "displayName": "&cStubborn Boss",
+  "idleTimeout": 3600,
+  "idleAction": "heal",
+  "phases": [ {} ]
+}
+```
+
+It heals 2 HP every 2 s by default, because `idleHealAmount` is `2.0` and `idleHealInterval` is `40`.
 
 ### When a boss counts as idle
 
@@ -1673,58 +2744,111 @@ After `idleTimeout` ticks of waiting (3600 is 3 minutes), the boss restores `idl
 
 All values are real game ticks, 20 per second: `600` is 30 s, `1200` is 1 minute, `6000` is 5 minutes.
 
+#### Choosing a timeout
+
+| You want | `idleTimeout` |
+|----------|---------------|
+| A boss that gives up quickly (a roaming mini boss) | `1200`, 1 minute |
+| A short break before it resets | `3600`, 3 minutes |
+| A boss that waits at its altar for a while | `12000`, 10 minutes |
+| Nothing at all | leave it out, or `-1` |
+
+#### Choosing a heal speed
+
+The time to heal from empty to full is `health / idleHealAmount x idleHealInterval / 20` seconds. A 600 HP boss with `idleHealAmount` `3.0` and `idleHealInterval` `40` needs `600 / 3 x 2 = 400 s`, a bit over 6 minutes. For a boss that resets fast, use `10.0` every `20` ticks.
+
+### Examples
+
+**Mini boss that leaves.** Despawns after 1 minute with nobody near.
+
+```json
+{ "idleTimeout": 1200, "idleAction": "despawn" }
+```
+
+**Slow regen.** Heals only after 5 minutes, and then slowly, so a determined group can still make progress between visits.
+
+```json
+{ "idleTimeout": 6000, "idleAction": "heal", "idleHealAmount": 1.0, "idleHealInterval": 40 }
+```
+
+**Fast reset.** Heals 10 HP every second after 30 s away. A boss with 600 HP is full again in a minute.
+
+```json
+{ "idleTimeout": 600, "idleAction": "heal", "idleHealAmount": 10.0, "idleHealInterval": 20 }
+```
+
+> [!WARNING]
+> `idleTimeout` does nothing by default, and `"idleAction"` with any value other than `"despawn"` or `"heal"` does nothing even after the timeout. A despawned boss drops nothing.
+
 Idle only looks at players. To pull back a boss that was dragged far from its arena, or got stuck, use [Arena Leash](#arena-leash) and [Anti-Cheese](#anti-cheese).
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Boss Fields](#boss-fields), [Arena Leash](#arena-leash), [Dialogue](#dialogue)
+**Works on:** every version and loader. **See also:** [Boss Fields](#boss-fields) · [Arena Leash](#arena-leash) · [Dialogue](#dialogue)
 
 ## Abilities
 
-Abilities are the special attacks and tricks a boss uses on top of its normal melee hit. Each
-[phase](#phases) has its own `abilities` list, so a boss can learn new moves as it loses health.
-There are 61 abilities; each one has its own page, listed at the bottom.
+![abilities: 61](https://img.shields.io/badge/abilities-61-e5534b?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-### Adding an ability
+Abilities are the special attacks and tricks a boss uses on top of its normal melee hit. Each [phase](#phases) has its own `abilities` list, so a boss can learn new moves as it loses health. Every ability has its own page with a diagram, settings, examples and a timeline; they are all listed at the bottom, grouped by role.
 
-Put an entry in a phase's `abilities` list:
+> [!TIP]
+> New to abilities? Start a boss with one readable attack ([earthquake](#earthquake), [aoe_smash](#aoe_smash) or [beam](#beam)), test it, then add a second one in a later phase.
+
+### Quick example
+
+A two-phase boss: a slam at full health, then a crack and a cage once it drops below half.
 
 ```json
-{ "type": "earthquake", "cooldownTicks": 160, "params": { "length": 20, "damage": 9 } }
+{
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        { "type": "slam", "cooldownTicks": 120 }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.5,
+      "transitionMessage": "&cThe ground answers to me!",
+      "abilities": [
+        { "type": "bone_cage", "cooldownTicks": 220 },
+        { "type": "earthquake", "cooldownTicks": 160, "params": { "damage": 10 } }
+      ]
+    }
+  ]
+}
 ```
+
+### Adding an ability
 
 | Key | Default | What it does |
 |-----|---------|--------------|
 | `type` | required | The ability id, for example `earthquake`. A typo is reported by `/boss validate` and the ability is skipped. |
-| `cooldownTicks` | `60` | Wait after the ability ends before it can be used again. Counted every 2nd game tick, so `60` is about 6 s. A few abilities use it differently; their pages say so. |
-| `params` | `{}` | The ability's own settings. Anything you leave out uses the default from its page. Unknown keys are ignored, so check the spelling. |
+| `cooldownTicks` | `60` | Wait after the ability ends before it can be used again. Counted every 2nd game tick, so `60` is about 6 s and `200` about 20 s. A few abilities use it differently; their pages say so. |
+| `params` | `{}` | The ability's own settings. Anything you leave out uses the default from its page. |
 
-Most abilities also take a `taunt` param: a chat line sent as `[Boss] text` to players within 48
-blocks, with `&` colour codes. Each page says when its taunt is sent.
+Most abilities also take a `taunt` param: a chat line sent as `[Boss] text` to players within 48 blocks, with `&` colour codes. Each page says when its taunt is sent.
+
+> [!WARNING]
+> Unknown keys inside `params` are ignored without a warning. If a change does nothing, check the spelling against the ability's settings table.
 
 ### Timing
 
-Minecraft runs mob AI every 2nd game tick, and most abilities count their time in those steps.
-For every ability except [earthquake](#earthquake), [doom_mark](#doom_mark) and
-[bone_cage](#bone_cage), a value written in ticks lasts about twice as long as the number suggests:
-`duration: 100` is about 10 s, and a speed in "blocks per tick" moves at half that per game tick.
-Those three count real ticks (`20` = 1 s). Potion effect durations (Slowness, Glowing and so on)
-are always real ticks. Each ability page gives the real time in seconds at the defaults.
+Minecraft runs mob AI every 2nd game tick, and most abilities count their time in those steps of 0.1 s. For every ability except [earthquake](#earthquake), [doom_mark](#doom_mark) and [bone_cage](#bone_cage), a value written in ticks lasts about twice as long as the number suggests: `duration: 100` is about 10 s, and a speed in "blocks per tick" moves at half that per game tick. Those three count real ticks (`20` = 1 s). Potion effect durations (Slowness, Glowing and so on) are always real ticks. Every ability page gives real seconds at the defaults, and its timeline shows the whole cast.
 
 ### Order and priority
 
-The order of the `abilities` list is the priority: the first entry wins when two abilities want
-to start together. An ability that holds the boss still or turns it toward a target can be cut
-off by an earlier one that also does. Abilities that do neither (such as [shield](#shield),
-[heal](#heal-1) or [summon_minions](#summon_minions)) run alongside everything else. The boss's normal
-melee hit never interrupts an ability.
+The order of the `abilities` list is the priority: the first entry wins when two abilities want to start together. An ability that holds the boss still or turns it toward a target can be cut off by an earlier one that also does. Abilities that do neither (such as [shield](#shield), [heal](#heal-1) or [summon_minions](#summon_minions)) run alongside everything else. The boss's normal melee hit never interrupts an ability.
+
+> [!NOTE]
+> Put long casts (domains, beams, channels) first in the list so a quick attack cannot cut them off.
 
 ### Who gets hit and how hard
 
-- Each page says whether the ability hits only players or any mob the boss may attack.
+- Each page's badges say whether the ability hits only players or players and mobs, and whether armor reduces the damage.
 - Allies are spared by the [faction](#factions) and friendly-fire settings.
-- Ability damage is multiplied by the phase's `damageMultiplier` and `abilityDamageMultiplier`,
-  and by the [variant](#variants) the boss spawned as.
+- Ability damage is multiplied by the phase's `damageMultiplier` and `abilityDamageMultiplier`, and by the [variant](#variants) the boss spawned as.
 - Players in creative or spectator mode are skipped by most abilities.
 
 ### All abilities
@@ -1839,1074 +2963,602 @@ melee hit never interrupts an ability.
 
 <!-- index:end -->
 
-**Works on:** every version and loader. Small visual differences on 1.20.1 are noted on each page.
+---
 
-**See also:** [Phases](#phases), [Minions](#minions-2), [Troubleshooting](#troubleshooting)
+**Works on:** every version and loader; small visual differences on 1.20.1 are noted on each page. **See also:** [Phases](#phases) · [Minions](#minions-2) · [Troubleshooting](#troubleshooting)
 
 ### `melee_slash`
 
-The boss stops, sparkles gather for a moment, then it swings a cone-shaped slash in front of it. Everything inside the cone takes damage and is pushed back. Use it as the boss's close-range bread and butter, with a short cooldown.
+![role: Melee](https://img.shields.io/badge/role-Melee-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Stay out of the cone (behind or to the side of the boss) or step out of range during the half-second windup.
+The boss stops, sparkles gather for a moment, then it **swings a cone-shaped slash** in front of it. Everything inside the cone takes damage and is pushed back. Use it as the boss's close-range bread and butter, with a short cooldown.
 
-| | |
-|---|---|
-| Hits | Any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still and keeps facing the target |
-| Starts when | Target within `range` blocks |
+![Hit area](docs/wiki/images/melee_slash-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay out of the cone (behind or to the side of the boss) or step out of range during the half-second windup.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `range` | `4.0` | Reach in blocks. The target must be this close to start, and only entities this close can be hit. No clamp. |
-| `arc` | `90.0` | Full width of the cone in degrees (half to each side of where the boss looks). `360` hits all around, `0` only hits things exactly in line. The cone is 3D, so it also limits how far above or below the boss you can be hit. |
-| `damage` | `10.0` | Damage per hit. Scaled by the phase and variant ability multipliers. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks. Only sent after the slash hit something, and then only 30% of the time. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `range` | `4.0` | 3 to 6 | Reach in blocks. The target must be this close to start, and only entities this close can be hit. Raise it for a boss with a long weapon. No clamp. |
+| `arc` | `90.0` | 60 to 150 | Full width of the cone in degrees (half to each side of where the boss looks). `360` hits all around, `0` only hits things exactly in line. The cone is 3D, so it also limits how far above or below the boss you can be hit. Wider means fewer safe spots. |
+| `damage` | `10.0` | 5 to 16 | Damage per hit, reduced by armor. Scaled by the phase and variant ability multipliers. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks. Only sent after the slash hit something, and then only 30% of the time. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
 
 ```json
-{ "type": "melee_slash", "cooldownTicks": 40, "params": { "range": 4.5, "arc": 120.0, "damage": 12.0, "taunt": "&7Feel my blade." } }
+{"type": "melee_slash", "cooldownTicks": 60, "params": {"taunt": "&7Feel my blade."}}
 ```
+
+**Early phase:** narrow, weak and slow to repeat.
+
+```json
+{
+  "type": "melee_slash",
+  "cooldownTicks": 80,
+  "params": {
+    "range": 3.5,
+    "arc": 70.0,
+    "damage": 6.0
+  }
+}
+```
+
+**Last phase:** wide, long and fast to repeat.
+
+```json
+{
+  "type": "melee_slash",
+  "cooldownTicks": 30,
+  "params": {
+    "range": 5.0,
+    "arc": 140.0,
+    "damage": 14.0
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/melee_slash-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 60` (the default when left out). The windup and the slash are counted in 0.1 s steps.
 
 #### Details
 
+- Hits any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions).
+- Starts when the target is within `range` blocks. While casting the boss stands still and keeps facing the target.
 - The whole move lasts 12 steps, about 1.2 s. Enchant sparks show for the first 4 steps, and the slash lands at step 5, about 0.5 s after it starts.
 - Knockback is fixed: a push of 0.7 away from the boss plus a small hop. There is no knockback setting.
 - The check uses where the boss is looking at the moment of the swing, not where it was looking when it started.
 - `cooldownTicks` (default `60` when left out) starts counting when the move ends. `40` is about 4 s.
 - Because it only locks movement and looking, a boss with this and a higher priority ability will let the other one interrupt it. See [Abilities](#abilities).
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [aoe_smash](#aoe_smash), [slam](#slam), [Phases](#phases)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [aoe_smash](#aoe_smash) · [slam](#slam) · [Phases](#phases)
 
-### `dodge`
+### `arc_slash`
 
-After the boss takes damage it has a chance to leap sideways with a smoke afterimage. It makes the boss harder to pin down in melee, and it breaks up a player's combo.
+![role: Melee](https://img.shields.io/badge/role-Melee-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** The dodge happens after the hit lands, so it does not avoid damage. Keep attacking, or use wide area hits and ranged abilities that still reach the boss after the hop.
+The boss stops, turns to face its target and shows a smoke arc for under a second. Then **a blade sweeps along that arc** from the boss's left to its right and hurts everything it passes through. Stack several with different `roll` values for a cross-slash combo.
 
-| | |
-|---|---|
-| Hits | Nothing, it only moves the boss |
-| Damage | None |
-| Boss while casting | Moves sideways in a single quick hop |
-| Starts when | The boss lost health since the last check, the cooldown is over, and a random roll under `chance` succeeds |
+![Hit area](docs/wiki/images/arc_slash-area.svg)
+
+> [!TIP]
+> **How players beat it:** watch the smoke preview and leave the arc, or get behind the boss. The arc is locked the moment the sweep begins, so moving out during the sweep works. You can also stand outside `radius` plus `hitRadius`.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `chance` | `0.3` | Chance to dodge after each health drop. Clamped to `0` to `1`. `0` never dodges, `1` always dodges when off cooldown. |
-| `distance` | `3.0` | Only used to pick a spot to test for solid ground, to the left or right of the boss. The hop itself is a fixed push, see Details. No clamp. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks, only when a dodge actually happens. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `arc` | `180.0` | 90 to 360 | Total sweep angle in degrees. `90` is a narrow cut, `360` is a full circle with no safe side. No clamp. |
+| `radius` | `4.5` | 3 to 8 | Distance of the arc from the boss, in blocks. Also sets the start distance (`radius` + 3). No clamp. |
+| `damage` | `12.0` | 6 to 20 | Damage per entity hit, reduced by armor. Multiplied by the boss's ability damage scale (phase and variant multipliers). |
+| `duration` | `8` | 6 to 14 | Length of the sweep in steps. `8` is about 0.8 s. Faster is harder to react to, slower gives players time to leave. At least `1`, lower values are raised to `1`. |
+| `points` | `28` | 20 to 40 | Number of sample points along the arc, `points + 1` in all. More points make a smoother arc and leave fewer gaps for targets to slip through. At least `1`, lower values are raised to `1`. |
+| `yOffset` | `1.1` | 0.5 to 1.5 | Height of the arc above the boss's feet, in blocks. |
+| `height` | `1.0` | 0 to 2 | How much the arc bulges upward at its middle, in blocks. |
+| `roll` | `0.0` | -45 to 45 | Tilts the arc in degrees. Positive raises the right end (the end of the sweep) and lowers the left start. Negative does the opposite. Use it to make a second slash cross the first. |
+| `hitRadius` | `1.2` | 0.8 to 2 | Hit box half-width around each sample point. The box is `hitRadius` wide to each side and `hitRadius` + 0.5 tall up and down. Bigger is more forgiving for the boss. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** A good first version to test in your arena.
 
 ```json
-{ "type": "dodge", "cooldownTicks": 25, "params": { "chance": 0.65, "distance": 3.5, "taunt": "&5Missed." } }
+{ "type": "arc_slash", "cooldownTicks": 80, "params": { "taunt": "&7...one strike." } }
 ```
+
+**Light cut** for an early phase: narrow and gentle.
+
+```json
+{
+  "type": "arc_slash",
+  "cooldownTicks": 100,
+  "params": { "arc": 120, "damage": 8.0, "duration": 12 }
+}
+```
+
+**Cross slash** for the last phase: wide, fast and tilted. Pair it with a second entry using `"roll": -30`.
+
+```json
+{
+  "type": "arc_slash",
+  "cooldownTicks": 50,
+  "params": { "arc": 200, "radius": 5.5, "damage": 14.0, "duration": 6, "roll": 30 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/arc_slash-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 80`. It counts every 2nd tick, so `80` is about 8 s, and it starts after the sweep ends.
 
 #### Details
 
-- Left or right is picked at random each time.
-- The hop is always the same: a sideways push of 0.9 and a small lift. `distance` does not change how far the boss goes. It only decides which block is checked for ground.
-- If there is no solid block under the checked spot (a ledge or a hole), the boss does not dodge and no taunt is sent, but the cooldown still starts.
-- Any health loss triggers the roll, from any source. Healing does not. It is checked every step while the ability is off cooldown.
-- `cooldownTicks` (default `60` when left out) counts every second tick, so `25` is about 2.5 s.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [teleport](#teleport), [charge](#charge)
-
-### `flames`
-
-Flame particles burst around the boss for a few seconds, like a mob spawner fire. It does no damage and does not set anything on fire. Use it for atmosphere, for example to show a phase is "hot".
-
-**How players beat it:** There is nothing to beat, it is cosmetic.
-
-| | |
-|---|---|
-| Hits | Nothing |
-| Damage | None |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a living target (any distance) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `3.0` | Half-width in blocks of the square the flames spread over, centred on the boss. `0` puts them all on the boss. No clamp. |
-| `duration` | `60` | How long it lasts: `60`, about 6 s. `0` or less makes it end at once (only the sound plays). |
-| `density` | `6` | Flame particles spawned per step (about 10 steps a second). `0` or less spawns none. |
-
-#### Example
-
-```json
-{ "type": "flames", "cooldownTicks": 80, "params": { "radius": 3.5, "duration": 60, "density": 8 } }
-```
-
-#### Details
-
-- Flames appear from the boss's feet up to 2 blocks high. Every 10 steps (about 1 s) a puff of smoke is added. A fire-charge sound plays when it starts.
-- It holds no movement or look locks, so it runs alongside any other ability.
-- There is no `taunt` setting. Use [random_message](#random_message) for chat lines.
-- `cooldownTicks` (default `60` when left out) starts when the effect ends. `80` is about 8 s.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [random_message](#random_message), [Looks](#looks-1)
-
-### `random_message`
-
-The boss picks one line from your list and sends it in chat to players nearby, as `[Boss name] line`. Use it for voice lines, hints and lore while a fight is on.
-
-**How players beat it:** It does nothing to you, it is only chat.
-
-| | |
-|---|---|
-| Hits | Nothing. Players within `radius` blocks get the message. |
-| Damage | None |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a living target and `messages` is not empty |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `messages` | none (required) | List of text lines. One is picked at random each time. `&` colour codes work. With no lines (or the setting missing) the ability never fires. |
-| `radius` | `32.0` | Players within this many blocks of the boss see the message. No clamp, `0` or less reaches nobody. |
-
-#### Example
-
-```json
-{ "type": "random_message", "cooldownTicks": 200, "params": { "messages": ["&cYou will fall!", "&4&lNone survive!", "&6Fear me, mortal!"], "radius": 40.0 } }
-```
-
-#### Details
-
-- The line looks like `[Boss name] text`. If the boss has no custom name it shows `[Boss]`.
-- It is instant and holds no locks, so it never interrupts anything.
-- The same line can come up twice in a row.
-- `cooldownTicks` (default `60` when left out) counts every second tick, so `200` is about 20 s.
-- This ability has no `taunt` setting, the `messages` list is its text. For dialogue tied to phases, see [Dialogue](#dialogue).
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Dialogue](#dialogue), [Text and Boss Bar](#text-and-boss-bar)
-
-### `aoe_smash`
-
-The boss stands still while a ring of smoke grows around it for about 2 s, then it slams the ground. Everyone in the circle takes damage and is thrown outward and up. Damage is lower toward the edge.
-
-**How players beat it:** Run out of the circle during the 2 s windup, or be far enough from the boss that the edge hits weakly.
-
-| | |
-|---|---|
-| Hits | Any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still (it can still turn) |
-| Starts when | Target within `radius` + 2 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `5.0` | Size of the circle in blocks. The target must be within this plus 2 blocks to start. No clamp. |
-| `damage` | `15.0` | Damage at the boss's feet. Falls off to 70% at the edge. Scaled by the phase and variant ability multipliers. |
-| `knockback` | `2.0` | Sideways push strength, away from the boss. `0` removes the sideways push (the upward launch stays). |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks. Only after the smash hit something, and then 40% of the time. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "aoe_smash", "cooldownTicks": 100, "params": { "radius": 6.0, "damage": 18.0, "knockback": 2.5, "taunt": "&7&lFeel the ground shake." } }
-```
-
-#### Details
-
-- Windup is a fixed 20 steps, about 2 s. The slam lands at the end of it. The boss then stays put for 5 more steps, about 0.5 s.
-- The distance is measured in 3D from the boss to each entity. Damage is `damage x (1 - 0.3 x distance / radius)`.
-- Upward launch is 0.8 at the boss's feet, down to 0.4 at the edge.
-- It can hit things on the way up too, but only entities whose position is within `radius`.
-- `cooldownTicks` (default `60` when left out) starts when the move ends. `100` is about 10 s.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [shockwave](#shockwave), [slam](#slam), [melee_slash](#melee_slash)
-
-### `teleport`
-
-When the target is far away, the boss vanishes in a purple burst and reappears right behind it, facing it. Use it to stop players from kiting a boss with a bow or from standing off at range.
-
-**How players beat it:** Expect it when you keep your distance, and be ready to turn around. It does no damage by itself, so pair it with an attack ability and watch for that follow-up.
-
-| | |
-|---|---|
-| Hits | Nothing, it only moves the boss |
-| Damage | None |
-| Boss while casting | Instant, no windup |
-| Starts when | Target at least `minDistance` blocks away (no upper limit) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `minDistance` | `8.0` | The boss only teleports when the target is at least this far away (measured in 3D). `0` or less means it can teleport at any range. |
-| `maxDistance` | `20.0` | Read from the config but not used. It changes nothing, the boss teleports from any distance above `minDistance`. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks. Only after a successful teleport, and then 40% of the time. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "teleport", "cooldownTicks": 120, "params": { "minDistance": 10.0, "taunt": "&5Behind you." } }
-```
-
-#### Details
-
-- The boss first tries a spot 2.5 blocks behind the target (the opposite way from where the target looks). If that spot is blocked it tries up to 10 random spots 2 to 5 blocks from the target.
-- A spot is valid when it has two free blocks of air, solid ground below, room for the boss's size, and is within 2 blocks below to 3 blocks above the target's feet.
-- If no spot works, the boss stays where it is. The cooldown still starts, so a failed try costs the full cooldown.
-- After a successful jump the boss looks at the target.
-- `cooldownTicks` (default `60` when left out) counts every second tick, so `120` is about 12 s.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [swap](#swap), [charge](#charge), [dodge](#dodge)
-
-### `shield`
-
-A glowing ring of end-rod sparks appears around the boss and most incoming damage is cut for a while. It only works once the boss is below 60% health, so it is a defence for the second half of a fight.
-
-**How players beat it:** Wait it out or switch to something else (minions, positioning) while the sparks are up, then spend your burst damage when the ring breaks.
-
-| | |
-|---|---|
-| Hits | Nothing, it only protects the boss |
-| Damage | None |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss is below 60% of its maximum health (fixed, not configurable) and the cooldown is over |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `durationTicks` | `60` | How long the shield lasts: `60`, about 6 s. `0` or less ends it right away. |
-| `damageReduction` | `0.8` | Share of damage removed, from `0` to `1` (values outside are clamped). `0.8` means players deal 20% of normal damage, `1` makes the boss take no damage. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the shield goes up. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "shield", "cooldownTicks": 200, "params": { "durationTicks": 80, "damageReduction": 0.7, "taunt": "&bYour blows are nothing!" } }
-```
-
-#### Details
-
-- The first shield is not instant: the cooldown starts at half of `cooldownTicks`. With `200` that is about 10 s into the fight (or after a phase change, which rebuilds the abilities).
-- After the shield ends, the full `cooldownTicks` counts before the next one (`200` is about 20 s). It only comes back if health is still under 60%.
-- The reduction is applied after damage protection and adaptation rules (see [Damage Protection](#damage-protection)) as one more multiplier, and applies to every damage source.
-- It is separate from the [Phases](#phases) shield phase with pylons.
-- It holds no locks, so it runs alongside other abilities.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [heal](#heal-1), [Damage Protection](#damage-protection), [Phases](#shield-phase-pylons)
-
-### `heal`
-
-The boss glows with hearts and green sparkles for about 3 s and regains health. It only starts once the boss is at or below a health percentage you set. Use it as a comeback mechanic that players can interrupt by dealing enough damage during the channel.
-
-**How players beat it:** Burst the boss down during the 3 s channel so the healing cannot catch up, or stagger your damage so it has to heal while you still outpace it.
-
-| | |
-|---|---|
-| Hits | Nothing, it only heals the boss |
-| Damage | None |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss is at or below `belowPercent` of its maximum health and the cooldown is over |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `amount` | `30.0` | Total health restored over the channel, in health points (2 per heart). Health stops at the boss's maximum. A negative value would hurt the boss, so keep it at `0` or above. |
-| `belowPercent` | `0.3` | Health fraction at or below which it can start, `0` to `1`. `0.3` means 30%. `1` or more means it can start at any health. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the channel starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "heal", "cooldownTicks": 400, "params": { "amount": 60.0, "belowPercent": 0.25, "taunt": "&aI will not fall!" } }
-```
-
-#### Details
-
-- The channel is fixed at 30 steps, about 3 s. `amount / 30` is restored every step.
-- The first heal cannot happen until a full `cooldownTicks` has passed since the fight (or phase) started: `400` is about 40 s. After a heal, the same full cooldown counts again. A phase change rebuilds the abilities, so the timer starts over.
-- The channel always completes, even if the boss goes back above `belowPercent` while healing.
-- Healing counts as normal healing for other abilities that watch health (for example [dodge](#dodge) ignores heals, and `cleanse` is separate).
-- It holds no locks, so it runs alongside other abilities.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [shield](#shield), [Phases](#phases)
-
-### `charge`
-
-The boss stops and roars for about 1 s, then dashes in a straight line toward where the target was and damages and launches everything it touches. Use it to punish players who stand at medium distance.
-
-**How players beat it:** Sidestep during the 1 s roar. The dash line is fixed when the roar starts, so moving out of the line makes the boss miss.
-
-| | |
-|---|---|
-| Hits | Any living entity the boss may hit that it touches (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still during the roar, then dashes. It cannot steer or look elsewhere. |
-| Starts when | Target between 5 and `distance` + 5 blocks away |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `speed` | `1.5` | Dash speed. Each step the boss is pushed at `speed x 0.5` blocks, and the dash is timed from it. Higher means a faster, shorter dash in time. `0` or less is not meaningful, keep it above 0. |
-| `damage` | `15.0` | Damage to each entity hit, once per charge. Scaled by the phase and variant ability multipliers. |
-| `distance` | `10.0` | About how far the dash goes. Also sets the start range: the target must be 5 to `distance` + 5 blocks away. Values under 0 mean it never starts. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the roar starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "charge", "cooldownTicks": 120, "params": { "speed": 1.8, "damage": 18.0, "distance": 12.0, "taunt": "&cRun!" } }
-```
-
-#### Details
-
-- Windup is a fixed 10 steps, about 1 s, where the boss is held in place. Then the dash lasts `distance / (speed x 0.5)` steps, limited to 5 to 30 steps (0.5 to 3 s). With the defaults that is 13 steps, about 1.3 s.
-- The direction is set at the start of the windup and never changes, even if the target moves. It aims in the horizontal plane of the target's position, not around obstacles.
-- The hit box is the boss's own box plus 0.8 blocks on every side. Each entity is hit once per charge.
-- Knockback is fixed: 1.5 away from the boss plus an upward 0.6.
-- When the dash ends the boss's sideways speed is cancelled.
-- `cooldownTicks` (default `60` when left out) starts after the dash. `120` is about 12 s.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [teleport](#teleport), [slam](#slam), [Movement](#movement)
-
-### `pull`
-
-Portal particles spiral inward and every player in range is dragged toward the boss, harder the farther out they are. It does no damage. Use it to force players into melee range or into another ability's area.
-
-**How players beat it:** Break line by moving or jumping away with speed, or use the pull deliberately to close in. Move toward the edge of the pull's radius early. The pull is strongest at the edge.
-
-| | |
-|---|---|
-| Hits | Players only (including creative mode), inside a sphere of `radius` blocks around the boss's feet |
-| Damage | None |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a living target (any distance) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `10.0` | Size of the pull sphere in blocks. No clamp. |
-| `strength` | `0.8` | Pull force at the very edge of the radius, applied every step. Closer players are pulled with `strength x distance / radius`, so half as hard at half the radius. A negative value pushes players away. |
-| `duration` | `20` | How long it lasts: `20`, about 2 s. `0` or less makes it end at once. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when it starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "pull", "cooldownTicks": 160, "params": { "radius": 12.0, "strength": 1.5, "duration": 30, "taunt": "&5&lCome here!" } }
-```
-
-#### Details
-
-- Players closer than 1.5 blocks to the boss are not pulled any more, so they do not get stuck inside it.
-- The pull has a small upward part (30% of the vertical direction to the boss's chest).
-- At the end, an implosion burst of portal particles and an Enderman sound play.
-- Other mobs are not pulled.
-- `cooldownTicks` (default `60` when left out) starts when the vortex ends. `160` is about 16 s.
-- It holds no locks, so it runs alongside other abilities, which is what makes it a good setup for [aoe_smash](#aoe_smash) or [melee_slash](#melee_slash).
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [swap](#swap), [aoe_smash](#aoe_smash), [shockwave](#shockwave)
-
-### `swap`
-
-The boss and its current target swap positions in a burst of portal particles. Use it to drag a player into the middle of the boss's area abilities, or to break up players who stay at range.
-
-**How players beat it:** Do not stand near an area attack's windup. The swap does no damage by itself, but you land where the boss was and the boss lands where you were.
-
-| | |
-|---|---|
-| Hits | Its current target (usually a player), by moving it. No damage. |
-| Damage | None |
-| Boss while casting | Instant, keeps moving and fighting afterwards |
-| Starts when | Target between `minDistance` and `maxDistance` blocks away |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `minDistance` | `3.0` | Does not swap if the target is closer than this (3D distance). `0` allows it at any close range. |
-| `maxDistance` | `20.0` | Does not swap if the target is farther than this. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when a swap happens. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "swap", "cooldownTicks": 90, "params": { "maxDistance": 20.0, "minDistance": 4.0, "taunt": "&5&lSurprise!" } }
-```
-
-#### Details
-
-- The swap is exact: the boss takes the target's position and the target takes the boss's old position. Nothing checks whether the boss's old spot is safe for the target.
-- If the boss would not fit at the target's spot (a large boss in a small gap), nothing happens, no taunt is sent, and the cooldown still starts.
-- Both spots get portal and smoke bursts and an Enderman sound at a lower and a higher pitch.
-- `cooldownTicks` (default `60` when left out) counts every second tick, so `90` is about 9 s.
-- It holds no locks, so it runs alongside other abilities and pairs well with a quick area attack.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [teleport](#teleport), [pull](#pull), [aoe_smash](#aoe_smash)
-
-### `summon_minions`
-
-The boss spawns the minions listed in its current phase, in a burst of soul fire, and they attack the boss's target. This ability has no minion settings of its own. The list, counts and caps live in the phase (see [Minions](#minions-2) and [Phases](#phases)).
-
-**How players beat it:** Kill the minions quickly before the next wave, or burst the boss while the cap keeps new ones from spawning.
-
-| | |
-|---|---|
-| Hits | Nothing, it spawns mobs |
-| Damage | None (the minions do their own) |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a target and the current phase has at least one entry in `minions` |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks. Only sent when at least one minion was spawned. `&` colour codes work. |
-
-Each entry in the phase's `minions` list has these fields:
-
-| Field | Default | What it does |
-|-------|---------|--------------|
-| `minionId` | none | Id of a minion file. Takes priority over `entityType`. |
-| `entityType` | none | Older form: a mob id such as `minecraft:skeleton`, used only when there is no `minionId`. |
-| `count` | `1` | How many to spawn per summon. |
-| `maxAlive` | `4` | Cap on living minions. See Details. |
-| `spawnRadius` | `5.0` | How far from the boss they appear. |
-
-#### Example
-
-```json
-{ "type": "summon_minions", "cooldownTicks": 200, "params": { "taunt": "&5&lRise, servants!" } }
-```
-
-Phase entry that goes with it:
-
-```json
-{ "minions": [ { "minionId": "shadow_guard", "count": 2, "maxAlive": 4, "spawnRadius": 5.0 } ] }
-```
-
-#### Details
-
-- Each minion appears 1.5 blocks away plus a random extra up to `spawnRadius`, in a random direction, at the boss's height.
-- `maxAlive` is a shared cap for this ability: it counts every living minion this ability has summoned, from all entries of the list together. If it is reached, an entry spawns nothing. Otherwise an entry spawns `count`, or fewer to stay at the cap. Minions from other sources are not counted.
-- The count is reset when the phase changes, because abilities are rebuilt.
-- The first summon waits half the cooldown, then each later one waits the full `cooldownTicks` (default `60` when left out, counting every second tick: `200` is about 20 s).
-- Minions are given the boss's current target. They are marked as the boss's minions and never attack it.
-- If a minion cannot be created (unknown id or mob type), it is skipped silently.
-- It holds no locks, so it runs alongside other abilities.
-
-**Works on:** every version and loader.
-
-**See also:** [Minions](#minions-2), [Phases](#phases), [Abilities](#abilities), [sacrifice_minion](#sacrifice_minion)
+- Hits any mob or player the boss may hit, each at most once per cast. Friendly-fire settings apply.
+- Starts when the target is within `radius` + 3 blocks.
+- The windup is a fixed 8 steps (about 0.8 s). The boss keeps turning to its target during it, and the smoke preview shows during most of it. The arc position and direction are locked when the sweep starts.
+- The sweep then takes `duration` steps. At the defaults the whole cast is about 1.6 s.
+- The boss stands still and looks at the target while casting (horizontal speed is zeroed).
+- The arc is centred on where the boss looked at the start, covering `arc` degrees. It runs from the boss's left side to its right side.
+- Targets hit are pushed away from the boss (0.8 horizontal, 0.4 up).
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the sweep ends.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [melee_slash](#melee_slash) · [slam](#slam)
 
 ### `ranged_projectile`
 
-The boss gathers sparks at its hand for about 0.8 s, then fires one or more projectiles at the target. Use it to give a boss something to do while players stay out of melee.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: vanilla](https://img.shields.io/badge/damage-vanilla%20projectile-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Strafe or break line of sight after the charge sparks start. Projectiles fly straight at where you stood when they were fired.
+The boss gathers sparks at its hand for about 0.8 s, then **fires one or more projectiles** at the target. Use it to give a boss something to do while players stay out of melee.
 
-| | |
-|---|---|
-| Hits | Whatever the projectile hits (players, mobs, blocks). Friendly-fire settings apply. |
-| Damage | The vanilla projectile's own damage. Not the ability damage multipliers. There is no damage setting. |
-| Boss while casting | Keeps moving, but keeps looking at the target |
-| Starts when | Target between 4 and 40 blocks away |
+![Hit area](docs/wiki/images/ranged_projectile-area.svg)
+
+> [!TIP]
+> **How players beat it:** strafe or break line of sight after the charge sparks start. Projectiles fly straight at where you stood when they were fired.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `projectile` | `"minecraft:small_fireball"` | `"minecraft:fireball"` fires a large exploding fireball, `"minecraft:arrow"` fires an arrow. Any other value fires a small fireball. |
-| `count` | `1` | Projectiles per volley. `0` or less fires none. |
-| `spread` | `5.0` | Random spread in degrees, only used when `count` is above 1. Arrows also use it as their aim inaccuracy even with a single shot. `0` is perfectly aimed. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks. Sent when the volley is fired, 25% of the time. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `projectile` | `"minecraft:small_fireball"` |  | `"minecraft:fireball"` fires a large exploding fireball, `"minecraft:arrow"` fires an arrow. Any other value fires a small fireball. |
+| `count` | `1` | 1 to 5 | Projectiles per volley. At least `1` (lower values are raised to 1). More projectiles are harder to dodge. |
+| `spread` | `5.0` | 0 to 15 | Random spread in degrees, only used when `count` is above 1. Arrows also use it as their aim inaccuracy even with a single shot. `0` is perfectly aimed. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks. Sent when the volley is fired, 25% of the time. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** One small fireball at a time.
 
 ```json
-{ "type": "ranged_projectile", "cooldownTicks": 60, "params": { "projectile": "minecraft:small_fireball", "count": 3, "spread": 10.0, "taunt": "&6Burn!" } }
+{"type": "ranged_projectile", "cooldownTicks": 60, "params": {"taunt": "&6Burn!"}}
 ```
+
+**Early phase:** a single, slow arrow.
+
+```json
+{
+  "type": "ranged_projectile",
+  "cooldownTicks": 100,
+  "params": {
+    "projectile": "minecraft:arrow"
+  }
+}
+```
+
+**Last phase:** a wide fan of small fireballs.
+
+```json
+{
+  "type": "ranged_projectile",
+  "cooldownTicks": 50,
+  "params": {
+    "count": 5,
+    "spread": 12.0,
+    "taunt": "&6&lBurn, all of you!"
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/ranged_projectile-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 60`, counted when the volley ends.
 
 #### Details
 
+- Hits whatever the projectile hits (players, mobs, blocks). Friendly-fire settings apply. Damage is the vanilla projectile's own, not the ability damage multipliers. There is no damage setting.
+- Starts when the target is between 4 and 40 blocks away. The boss keeps moving, but keeps looking at the target.
 - The charge is 8 steps (about 0.8 s) and the projectiles launch at the end. The ability then lasts 5 more steps, about 1.3 s in total.
 - The aim is taken at launch time at the target's middle height, so a moving target can dodge.
 - Fireball strength is the vanilla one (large fireball power 1). Arrows have base damage 2.5 and fly at speed 1.6, so a hit is around 4 damage before armor. Arrow damage and fire effects follow normal vanilla rules.
 - The charge sparks are flame and smoke if the id contains "fireball", and enchant sparks otherwise.
 - `cooldownTicks` (default `60` when left out) starts when the volley ends. `60` is about 6 s.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [meteor](#meteor), [beam](#beam), [slash_wave](#slash_wave)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [meteor](#meteor) · [beam](#beam) · [slash_wave](#slash_wave)
 
 ### `meteor`
 
-The boss looks at its target and calls down fireballs or wither skulls that fall from high above the target's spot. Use it to push players out of a standing spot and punish those who stay still.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: vanilla](https://img.shields.io/badge/damage-vanilla%20projectile-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Keep moving. The meteors appear above where you stand after about 2 s and fall straight down. A ring of lava particles marks each real impact column, so step out of any ring.
+The boss looks at its target and **calls down fireballs or wither skulls** that fall from high above the target's spot. Use it to push players out of a standing spot and punish those who stay still.
 
-| | |
-|---|---|
-| Hits | Whatever the projectiles hit, through vanilla explosions (players, mobs, blocks). Friendly-fire settings apply. |
-| Damage | The vanilla fireball or wither skull. Not the ability damage multipliers. There is no damage setting. |
-| Boss while casting | Keeps moving, but looks at the target |
-| Starts when | Target within 40 blocks |
+![Hit area](docs/wiki/images/meteor-area.svg)
+
+> [!TIP]
+> **How players beat it:** keep moving. The meteors appear above where you stand after about 2 s and fall straight down. A ring of lava particles marks each real impact column, so step out of any ring.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `count` | `3` | Meteors per cast. `0` or less drops none. |
-| `height` | `20.0` | How far above the target's feet the meteors appear. |
-| `type` | `"fireball"` | `"wither_skull"` drops wither skulls, with about 20% of them the blue, stronger kind. Any other value drops large fireballs. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `count` | `3` | 2 to 8 | Meteors per cast. At least `1` (lower values are raised to 1). |
+| `height` | `20.0` | 15 to 30 | How far above the target's feet the meteors appear. Higher means a longer fall, so more time to see them coming. |
+| `type` | `"fireball"` |  | `"wither_skull"` drops wither skulls, with about 20% of them the blue, stronger kind. Any other value drops large fireballs. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** Three fireballs.
 
 ```json
-{ "type": "meteor", "cooldownTicks": 200, "params": { "count": 5, "height": 25.0, "type": "wither_skull", "taunt": "&4&lFrom above!" } }
+{"type": "meteor", "cooldownTicks": 200, "params": {"taunt": "&4&lFrom above!"}}
 ```
+
+**Early phase:** a pair of fireballs, dropped from high up.
+
+```json
+{"type": "meteor", "cooldownTicks": 260, "params": {"count": 2, "height": 28.0}}
+```
+
+**Last phase:** a heavy rain of wither skulls.
+
+```json
+{
+  "type": "meteor",
+  "cooldownTicks": 160,
+  "params": {
+    "count": 7,
+    "height": 25.0,
+    "type": "wither_skull"
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/meteor-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 200`, counted when the cast ends.
 
 #### Details
 
+- Hits whatever the projectiles hit, through vanilla explosions (players, mobs, blocks). Friendly-fire settings apply. Damage is the vanilla fireball or wither skull, not the ability damage multipliers. There is no damage setting.
+- Starts when the target is within 40 blocks. The boss keeps moving, but looks at the target.
 - The windup is a fixed 20 steps, about 2 s. The meteors appear at the end of it, so the spot is chosen from where the target is at that moment, with no lead.
 - With `count` above 1, each meteor lands at a random spot up to 3 blocks (in each direction) from the target. With `count` 1 it is exactly on the target.
 - During the windup, smoke rings and flame particles show around the target, spread at random. They are only decoration. The lava ring drawn when the meteors appear is the one that marks the real columns.
 - The explosion size is the vanilla large fireball (power 1). Fire and block damage follow the usual vanilla rules, including the `mobGriefing` game rule.
 - `cooldownTicks` (default `60` when left out) starts when the cast ends. `200` is about 20 s.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> Wither skulls and fireballs can break blocks and start fires when `mobGriefing` is on. Test it in your arena first.
 
-**See also:** [Abilities](#abilities), [ranged_projectile](#ranged_projectile), [shockwave](#shockwave), [aoe_smash](#aoe_smash)
+---
 
-### `slam`
-
-The boss freezes while a dark vortex spirals inward. If the target is far away, the boss then steps right next to it and slams the ground, hitting everything around with damage and a strong launch. It is built as a heavy attack that is hard to outrun.
-
-**How players beat it:** Watch the shrinking vortex. Because the boss can jump to you at the end of the windup, distance does not save you, so leave the circle where the slam will land, around your spot, after the step.
-
-| | |
-|---|---|
-| Hits | Any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still and keeps facing the target |
-| Starts when | The boss has a living target (no range limit) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `5.0` | Size of the slam circle in blocks. No clamp. |
-| `damage` | `20.0` | Damage at the boss's feet, falling to 60% at the edge. Scaled by the phase and variant ability multipliers. |
-| `knockback` | `2.5` | Sideways push strength away from the boss. `0` removes the sideways push (the upward launch stays). |
-| `windupTicks` | `16` | Charge time before the slam: `16`, about 1.6 s. At least `1` (lower values are raised to 1). |
-| `teleportRange` | `6.0` | If the target is farther than this when the windup ends, the boss steps next to it first. Set it very high to never step. `0` makes it step whenever the target is not on the boss. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "slam", "cooldownTicks": 80, "params": { "radius": 5.0, "damage": 18.0, "knockback": 2.8, "windupTicks": 12, "teleportRange": 5.0, "taunt": "&4&lNowhere to run." } }
-```
-
-#### Details
-
-- After the windup the slam lands, then the boss stays frozen for 6 more steps, about 0.6 s of aftershock rings.
-- The shadow-step puts the boss 1.8 blocks in front of the target, on the near side, only if the boss fits there. If not, it slams where it stands.
-- Damage is `damage x (1 - 0.4 x distance / radius)`, with distance measured in 3D from the boss. The upward launch is 1.1 at the centre, down to 0.5 at the edge.
-- There is no random roll. It fires every time the cooldown is over.
-- `cooldownTicks` (default `60` when left out) starts when the aftershock ends. `80` is about 8 s.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [aoe_smash](#aoe_smash), [shockwave](#shockwave), [teleport](#teleport)
-
-### `shockwave`
-
-The boss stands still while smoke builds, then slams the ground and sends a number of rings spreading out from that spot. Each ring damages and shoves anyone it passes through, unless they are in the air.
-
-**How players beat it:** Jump as each ring reaches you. A ring misses you while you are rising and when you are more than 3 blocks above the ground at the slam point. Falling or standing on the floor does not save you, and you can be hit again by each new ring.
-
-| | |
-|---|---|
-| Hits | Any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still |
-| Starts when | The boss has a living target (no range limit) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `damage` | `8.0` | Damage per ring hit. Scaled by the phase and variant ability multipliers. |
-| `waves` | `3` | Number of rings. At least `1`. |
-| `maxRadius` | `14.0` | How far the rings travel before they vanish, in blocks. |
-| `waveSpeed` | `0.55` | How far a ring moves each step (blocks). At least `0.05`. About 5.5 blocks a second at the default. |
-| `knockback` | `0.5` | Sideways push away from the slam spot. `0` removes the sideways push (the small upward pop stays). |
-| `windupTicks` | `20` | Charge time before the slam: `20`, about 2 s. At least `1`. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "shockwave", "cooldownTicks": 160, "params": { "damage": 10.0, "waves": 3, "maxRadius": 14.0, "waveSpeed": 0.55, "knockback": 0.5, "windupTicks": 20, "taunt": "&6Jump!" } }
-```
-
-#### Details
-
-- All rings start from the spot where the boss stood when the cast began, even if it is knocked away afterwards.
-- Rings leave one after another. The gap between them is `maxRadius / waveSpeed / waves` steps, never less than 4 (about 0.4 s). With the defaults that is 8 steps, about 0.8 s.
-- A ring hits anything whose distance from the slam spot is between 1 block inside and 0.4 blocks outside the ring's edge. Each entity is hit at most once per ring, so three rings can hit three times.
-- It scans from 0.5 blocks below to 3 blocks above the slam spot. Anything higher is missed.
-- Each hit also pops the victim up a little (fixed 0.35).
-- The whole cast with the defaults lasts about 6 s (2 s windup plus the time for the last ring to reach 14 blocks).
-- `cooldownTicks` (default `60` when left out) starts when the last ring has gone. `160` is about 16 s.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [slam](#slam), [aoe_smash](#aoe_smash), [earthquake](#earthquake)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [ranged_projectile](#ranged_projectile) · [shockwave](#shockwave) · [aoe_smash](#aoe_smash)
 
 ### `beam`
 
-The boss freezes while sparks gather for about 2 s, then fires a particle laser at the spot where the target stood. The laser stays on for several seconds and hurts any player inside it, over and over. It never turns, so it punishes standing still.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Move out of the line before the laser appears. The aim is locked at the end of the 2 s gathering, and it does not follow you afterwards. You can also stand behind the point it was aimed at, since the beam ends there.
+The boss freezes while sparks gather for about 2 s, then **fires a particle laser** at the spot where the target stood. The laser stays on for several seconds and hurts any player inside it, over and over. It never turns, so it punishes standing still.
 
-| | |
-|---|---|
-| Hits | Players only, along the beam. No faction check. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still and faces the target |
-| Starts when | Target between 3 and 35 blocks away |
+![Hit area](docs/wiki/images/beam-area.svg)
+
+> [!TIP]
+> **How players beat it:** move out of the line before the laser appears. The aim is locked at the end of the 2 s gathering, and it does not follow you afterwards. You can also stand behind the point it was aimed at, since the beam ends there.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `damage` | `3.0` | Damage per hit while inside the beam. Scaled by the phase and variant ability multipliers. |
-| `width` | `0.9` | Half-width of the beam in blocks. A player is hit when the middle of their body is within this distance of the beam's centre line. |
-| `duration` | `50` | How long the beam stays on: `50`, about 5 s. Does not include the 2 s gathering. `0` or less skips the beam. |
-| `particle` | `"minecraft:electric_spark"` | Particle for the outer beam. An invalid or non-simple particle id falls back to the default. |
-| `coreParticle` | `"minecraft:end_rod"` | Particle for the core of the beam. Same fallback. |
-| `maxLength` | `40.0` | Longest the beam can be, in blocks. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `damage` | `3.0` | 2 to 6 | Damage per hit while inside the beam. Players can be hit about twice a second, so it adds up. Scaled by the phase and variant ability multipliers. |
+| `width` | `0.9` | 0.6 to 1.8 | Half-width of the beam in blocks. A player is hit when the middle of their body is within this distance of the beam's centre line. |
+| `duration` | `50` | 30 to 100 | How long the beam stays on: `50`, about 5 s. Does not include the 2 s gathering. At least `1` (lower values are raised to 1). |
+| `particle` | `"minecraft:electric_spark"` |  | Particle for the outer beam. An invalid or non-simple particle id falls back to the default. |
+| `coreParticle` | `"minecraft:end_rod"` |  | Particle for the core of the beam. Same fallback. |
+| `maxLength` | `40.0` | 20 to 50 | Longest the beam can be, in blocks. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
 
 ```json
-{ "type": "beam", "cooldownTicks": 150, "params": { "damage": 4.0, "width": 1.2, "duration": 50, "particle": "minecraft:electric_spark", "coreParticle": "minecraft:end_rod", "maxLength": 40.0, "taunt": "&3&lFocus beam, incoming!" } }
+{"type": "beam", "cooldownTicks": 150, "params": {"taunt": "&3&lFocus beam, incoming!"}}
 ```
+
+**Early phase:** thin and short.
+
+```json
+{
+  "type": "beam",
+  "cooldownTicks": 200,
+  "params": {
+    "damage": 2.0,
+    "width": 0.7,
+    "duration": 30
+  }
+}
+```
+
+**Last phase:** wide, long and strong.
+
+```json
+{
+  "type": "beam",
+  "cooldownTicks": 110,
+  "params": {
+    "damage": 5.0,
+    "width": 1.5,
+    "duration": 80,
+    "maxLength": 45.0
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/beam-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 150`, counted when the beam ends.
 
 #### Details
 
+- Hits players only, along the beam. No faction check. Damage is magic and ignores armor. Other mobs are not hurt.
+- Starts when the target is between 3 and 35 blocks away. The boss stands still and faces the target.
 - The gathering lasts a fixed 20 steps (about 2 s). The aim point is the middle of the target's body at the end of it. The cast with the defaults lasts about 7 s.
 - The beam starts at the boss's eye level and ends at the locked aim point (or `maxLength`, if that is shorter). It does not reach past the point where the target stood, and it does not stop at walls.
 - It tries to hurt every step, but a player's normal hit cooldown limits it to roughly one hit every half second.
-- Other mobs are not hurt.
 - `cooldownTicks` (default `60` when left out) starts when the beam ends. `150` is about 15 s.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [slash_wave](#slash_wave), [sonic_boom](#sonic_boom), [chain_lightning](#chain_lightning)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [slash_wave](#slash_wave) · [sonic_boom](#sonic_boom) · [chain_lightning](#chain_lightning)
 
 ### `chain_lightning`
 
-An instant bolt of lightning leaps from the boss to a player, then on to other players nearby, damaging each one. It shows a jagged spark arc and a visual lightning strike at each victim (no fire, no mob changes). Use it against groups.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** There is no windup. Stay out of the boss's radius, or spread out: the bolt can hit at most `bounces` players.
+An instant bolt of lightning **leaps from the boss to a player, then on to other players nearby**, damaging each one. It shows a jagged spark arc and a visual lightning strike at each victim (no fire, no mob changes). Use it against groups.
 
-| | |
-|---|---|
-| Hits | Players only, within `radius` blocks of the boss |
-| Damage | Lightning damage type |
-| Boss while casting | Keeps moving (it only locks looking, and it is instant) |
-| Starts when | The boss has a living target (any distance) |
+![Hit area](docs/wiki/images/chain_lightning-area.svg)
+
+> [!TIP]
+> **How players beat it:** there is no windup. Stay out of the boss's radius, or spread out: the bolt can hit at most `bounces` players.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `bounces` | `3` | How many players are hit in total, including the first. `0` or less still hits one player. If fewer players are in range, fewer are hit. |
-| `damage` | `8.0` | Damage to each player. Same for every jump. Scaled by the phase and variant ability multipliers. |
-| `radius` | `12.0` | Only players within this many blocks of the boss can be hit, at every jump. No clamp. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks. Sent 40% of the time after the cast. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `bounces` | `3` | 2 to 6 | How many players are hit in total, including the first. `0` or less still hits one player. If fewer players are in range, fewer are hit. |
+| `damage` | `8.0` | 4 to 14 | Damage to each player. Same for every jump. Scaled by the phase and variant ability multipliers. |
+| `radius` | `12.0` | 8 to 20 | Only players within this many blocks of the boss can be hit, at every jump. No clamp. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks. Sent 40% of the time after the cast. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** Hits up to three players.
 
 ```json
-{ "type": "chain_lightning", "cooldownTicks": 120, "params": { "bounces": 5, "damage": 10.0, "radius": 14.0, "taunt": "&e&lFeel the storm!" } }
+{
+  "type": "chain_lightning",
+  "cooldownTicks": 120,
+  "params": {
+    "taunt": "&e&lFeel the storm!"
+  }
+}
+```
+
+**Early phase:** a short, weak bolt.
+
+```json
+{
+  "type": "chain_lightning",
+  "cooldownTicks": 200,
+  "params": {
+    "bounces": 2,
+    "damage": 5.0,
+    "radius": 10.0
+  }
+}
+```
+
+**Last phase:** a wide bolt that jumps a lot.
+
+```json
+{
+  "type": "chain_lightning",
+  "cooldownTicks": 100,
+  "params": {
+    "bounces": 6,
+    "damage": 11.0,
+    "radius": 18.0
+  }
+}
 ```
 
 #### Details
 
+- Hits players only, within `radius` blocks of the boss. Damage uses the lightning damage type. Starts when the boss has a living target (any distance).
+- The boss keeps moving (it only locks looking, and it is instant).
 - The first victim is the boss's current target if it is a player within `radius`, otherwise the nearest player. Each next victim is the nearest player to the last one that has not been hit yet.
 - Jumps are not limited by distance between victims, only by the boss's `radius`.
 - If no player is within `radius`, nothing happens, but the cooldown still starts.
 - `cooldownTicks` (default `60` when left out) counts every second tick, so `120` is about 12 s.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [beam](#beam), [orbital](#orbital), [lightning_radial](#lightning_radial)
-
-### `sonic_boom`
-
-The boss stops and charges for about 4 s with rising sculk particles and a growing hum, then releases a sound blast in a wedge in front of it. Everyone in the blast takes heavy damage that ignores armor, is knocked back, and can be blinded by Darkness.
-
-**How players beat it:** Get out of the wedge or behind the boss during the charge, or put distance between you and the boss. The direction is locked at the last moment, so keep out of the cone when it fires.
-
-| | |
-|---|---|
-| Hits | Any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still and turns to face the target |
-| Starts when | Target within `radius` + 4 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `damage` | `30.0` | Damage to each entity hit. Scaled by the phase and variant ability multipliers. |
-| `radius` | `15.0` | How far the blast reaches, measured in 3D. It also covers from 2 blocks below to 4 above the boss. |
-| `coneAngle` | `60.0` | Half the width of the blast, in degrees around the boss's facing: `60` makes a 120 degree wedge. `180` or more hits all around with no safe direction. Measured flat, ignoring height. |
-| `chargeTime` | `40` | Charge before the blast: `40`, about 4 s. At least `1`. |
-| `knockback` | `2.0` | Push strength away from the boss. It falls to 50% at the edge of the radius. There is also a fixed upward pop. |
-| `darkness` | `true` | Gives hit entities Darkness for 80 ticks (4 s, real time). `false` turns it off. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the charge starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "sonic_boom", "cooldownTicks": 220, "params": { "damage": 28.0, "radius": 16.0, "coneAngle": 65.0, "chargeTime": 45, "knockback": 2.5, "darkness": true, "taunt": "&8&lBrace yourself." } }
-```
-
-#### Details
-
-- The boss keeps turning toward the target during the charge. The blast direction is the boss's facing at the end of it. After the blast, 5 more steps (about 0.5 s) show the travelling pulse, then the move ends. With the defaults the move lasts about 4.5 s.
-- Damage does not fall off with distance, only the knockback does.
-- Standing at the boss's sides or back, outside `coneAngle`, is safe.
-- `cooldownTicks` (default `60` when left out) starts when the move ends. `220` is about 22 s.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [beam](#beam), [slash_wave](#slash_wave), [fear_burst](#fear_burst)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [beam](#beam) · [orbital](#orbital) · [lightning_radial](#lightning_radial)
 
 ### `slash_wave`
 
-The boss winds up for about 1 s while still turning to its target, then sends a tall blade of energy flying in a straight line. Anything the blade touches is damaged and shoved sideways. Use it as a long-range attack that rewards sidestepping.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Step sideways when the wind-up ends. The line is locked at the end of the 1 s charge and the blade does not curve.
+The boss winds up for about 1 s while still turning to its target, then **sends a tall blade of energy flying in a straight line**. Anything the blade touches is damaged and shoved sideways. Use it as a long-range attack that rewards sidestepping.
 
-| | |
-|---|---|
-| Hits | Any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). Passes through blocks. |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still |
-| Starts when | Target within `range` + 5 blocks |
+![Hit area](docs/wiki/images/slash_wave-area.svg)
+
+> [!TIP]
+> **How players beat it:** step sideways when the wind-up ends. The line is locked at the end of the 1 s charge and the blade does not curve.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `damage` | `14.0` | Damage to each entity hit, once per slash. Scaled by the phase and variant ability multipliers. |
-| `speed` | `1.8` | How far the blade moves each step, in blocks. About 18 blocks a second at the default. Keep above `0`: with `0` or less the blade never arrives and the boss stays locked. |
-| `range` | `20.0` | How far the blade travels before it vanishes. |
-| `width` | `1.4` | Half-width of the blade across the line. Keep above `0`: at exactly `0` the particle code gets stuck in a loop. |
-| `chargeTime` | `10` | Wind-up before the blade is released: `10`, about 1 s. `0` or less fires at once. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `damage` | `14.0` | 8 to 22 | Damage to each entity hit, once per slash. Scaled by the phase and variant ability multipliers. |
+| `speed` | `1.8` | 1.0 to 2.5 | How far the blade moves each step, in blocks. About 18 blocks a second at the default. At least `0.05` (lower values are raised to it). Above about `2 x (width + 0.3)` it can skip over a target. |
+| `range` | `20.0` | 12 to 30 | How far the blade travels before it vanishes. The boss starts it on targets within this plus 5 blocks. |
+| `width` | `1.4` | 1.0 to 2.5 | Half-width of the blade across the line. At least `0.1` (lower values are raised to it). A wider blade is harder to sidestep. |
+| `chargeTime` | `10` | 6 to 20 | Wind-up before the blade is released: `10`, about 1 s. `0` or less fires at once. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
 
 ```json
-{ "type": "slash_wave", "cooldownTicks": 160, "params": { "damage": 14.0, "speed": 2.0, "range": 22.0, "width": 1.5, "chargeTime": 10, "taunt": "&7&lNo escaping this." } }
+{"type": "slash_wave", "cooldownTicks": 160, "params": {"taunt": "&7&lNo escaping this."}}
 ```
+
+**Early phase:** slow, thin and weak.
+
+```json
+{
+  "type": "slash_wave",
+  "cooldownTicks": 220,
+  "params": {
+    "damage": 9.0,
+    "speed": 1.2,
+    "width": 1.0,
+    "chargeTime": 14
+  }
+}
+```
+
+**Last phase:** fast, long and wide.
+
+```json
+{
+  "type": "slash_wave",
+  "cooldownTicks": 110,
+  "params": {
+    "damage": 18.0,
+    "speed": 2.2,
+    "range": 26.0,
+    "width": 2.0,
+    "chargeTime": 8
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/slash_wave-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 160`, counted when the blade is gone.
 
 #### Details
 
+- Hits any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). It passes through blocks. Damage is normal mob attack, armor applies. The boss stands still.
+- Starts when the target is within `range` + 5 blocks. There is no line of sight check at the start. The boss uses it on any target within `range` + 5.
 - The blade moves horizontally in the direction the boss faced when the wind-up ended. It starts 0.5 blocks in front of the boss.
 - The hit area is a box of `width + 0.3` blocks each way (along the map axes, not turned with the blade) and about 2.5 blocks high from the boss's feet level.
 - Hits are checked once per step, at the blade's position. If `speed` is much larger than about `2 x (width + 0.3)`, the blade can jump over a target.
 - Knockback is fixed: 0.9 to the side the victim is on, with a small push forward, plus an upward 0.5.
-- There is no line of sight check at the start. The boss uses it on any target within `range` + 5.
 - The cast ends when the blade has travelled `range`: with the defaults about 1 s of charge plus 1.2 s of flight.
 - `cooldownTicks` (default `60` when left out) starts when the blade is gone. `160` is about 16 s.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [beam](#beam), [sonic_boom](#sonic_boom), [melee_slash](#melee_slash)
-
-### `freeze`
-
-The boss freezes every target close to it at the moment the cast starts. Frozen targets get the frost overlay and the vanilla freezing slowdown for the whole duration, while the boss keeps moving and fighting. Use it to set up a follow-up attack.
-
-**How players beat it:** Stay outside `radius` when the cast starts. Targets are picked once at the start, so running away afterwards does not free you. A target that dies stops being tracked.
-
-| | |
-|---|---|
-| Hits | Any mob or player the boss may hit, inside `radius` when the cast starts. Friendly-fire settings apply. |
-| Damage | None from the ability itself. The frozen state can cause the small vanilla freeze damage. |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss's target is within `radius` blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `duration` | `60` | How long the freeze is held, in steps. `60` is about 6 s. At `0` or less the ability ends after its first step, but targets are still picked and the sound and particles still play. |
-| `intensity` | `140` | The frozen-tick value written to every frozen target each step. `140` is the vanilla "fully frozen" level (frost overlay, slowdown and freeze damage). Lower values give a weaker slowdown and no freeze damage. No clamp. |
-| `radius` | `8.0` | Blocks around the boss. Used both to start the ability (the boss's target must be inside it) and to pick who gets frozen. No clamp. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks. Only sent if at least one target was frozen. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "freeze", "cooldownTicks": 120, "params": { "duration": 80, "intensity": 140, "radius": 10.0, "taunt": "&b&lTime... stops." } }
-```
-
-#### Details
-
-- Targets are captured once when the ability starts: every living entity the boss may hit inside the sphere of `radius`, including the boss's current target.
-- If nobody is found, the ability still runs its full `duration` doing nothing, then goes on cooldown. No taunt, no sound.
-- Each step the frozen value is set again on every living target. Snowflake particles show who is frozen.
-- If `duration` is more than 20, a glass-break sound plays 20 steps (about 2 s) before the end.
-- The goal holds no movement or look locks, so it runs alongside other abilities.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the freeze ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [ice_crystal](#ice_crystal), [pull](#pull)
-
-### `arc_slash`
-
-The boss stops, turns to face its target and shows a smoke arc for under a second. Then a blade sweeps along that arc from the boss's left to its right and hurts everything it passes through. Stack several with different `roll` values for a cross-slash combo.
-
-**How players beat it:** Watch the smoke preview and leave the arc, or get behind the boss. The arc is locked the moment the sweep begins, so moving out during the sweep works. You can also stand outside `radius` plus `hitRadius`.
-
-| | |
-|---|---|
-| Hits | Any mob or player the boss may hit, each at most once per cast. Friendly-fire settings apply. |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still and looks at the target (horizontal speed is zeroed) |
-| Starts when | Target within `radius` + 3 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `arc` | `180.0` | Total sweep angle in degrees. `360` is a full circle. No clamp. |
-| `radius` | `4.5` | Distance of the arc from the boss, in blocks. Also sets the start distance (`radius` + 3). No clamp. |
-| `damage` | `12.0` | Damage per entity hit. Multiplied by the boss's ability damage scale (phase and variant multipliers). |
-| `duration` | `8` | Length of the sweep in steps. `8` is about 0.8 s. Minimum `1`, lower values are raised to `1`. |
-| `points` | `28` | Number of sample points along the arc, `points + 1` in all. More points make a smoother arc and leave fewer gaps for targets to slip through. Keep it at `1` or more, `0` breaks the maths. |
-| `yOffset` | `1.1` | Height of the arc above the boss's feet, in blocks. |
-| `height` | `1.0` | How much the arc bulges upward at its middle, in blocks. |
-| `roll` | `0.0` | Tilts the arc in degrees. Positive raises the right end (the end of the sweep) and lowers the left start. Negative does the opposite. |
-| `hitRadius` | `1.2` | Hit box half-width around each sample point. The box is `hitRadius` wide to each side and `hitRadius` + 0.5 tall up and down. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{
-  "type": "arc_slash",
-  "cooldownTicks": 50,
-  "params": {
-    "arc": 170, "radius": 4.5, "damage": 10.0,
-    "duration": 9, "roll": 12,
-    "taunt": "&7...one strike."
-  }
-}
-```
-
-#### Details
-
-- The windup is a fixed 8 steps (about 0.8 s). The boss keeps turning to its target during it, and the smoke preview shows during most of it. The arc position and direction are locked when the sweep starts.
-- The sweep then takes `duration` steps. At the defaults the whole cast is about 1.6 s.
-- The arc is centred on where the boss looked at the start, covering `arc` degrees. It runs from the boss's left side to its right side.
-- Targets hit are pushed away from the boss (0.8 horizontal, 0.4 up).
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the sweep ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [melee_slash](#melee_slash), [slam](#slam)
-
-### `particle_tornado`
-
-The boss plants a rising funnel of particles on the spot where it stood and holds still while it spins. With `damage` or `fire` set, everything inside is pulled toward the centre every half second and takes the damage or burns. With neither, it is only a visual.
-
-**How players beat it:** Stay out of the funnel. It stays where it started and does not follow the boss, though the boss cannot move while it lasts. It gets wider toward the top, so low ground near the base is the safest way in.
-
-| | |
-|---|---|
-| Hits | Any mob or player the boss may hit. Friendly-fire settings apply. |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still |
-| Starts when | The boss has a living target (no distance limit) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `maxRadius` | `4.0` | Radius at the top of the funnel, in blocks. Also the half-width of the search box for victims. |
-| `size` | none | Alias for `maxRadius`, used only if `maxRadius` is missing. |
-| `height` | `6.0` | Height of the funnel in blocks. Keep it above `0`. |
-| `duration` | `100` | How long it lasts, in steps. `100` is about 10 s. |
-| `rotationSpeed` | `12.0` | Degrees the funnel turns each step. Negative values spin it the other way. |
-| `spinSpeed` | none | Alias for `rotationSpeed`, used only if `rotationSpeed` is missing. |
-| `disks` | `14` | Number of particle rings stacked in the funnel. Only changes how it looks. |
-| `damage` | `0.0` | Damage dealt every 5 steps (about 0.5 s) to everything inside. `0` or less deals none. |
-| `fire` | `false` | If `true`, everything inside is set on fire every 5 steps. |
-| `fireSeconds` | `4` | Burn time in seconds when `fire` is on. A longer existing burn is not shortened. |
-| `particle` | `minecraft:flame` | Main particle. Must be a plain particle with no extra data (flame, smoke, soul and so on). An unknown or unsuitable id falls back to flame. |
-| `accentParticle` | `minecraft:smoke` | Second particle sprinkled through the funnel. Same rules, falls back to smoke. |
-| `twist` | `22.0` | Degrees of spiral offset between one ring and the next. Only changes how it looks. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{
-  "type": "particle_tornado",
-  "cooldownTicks": 180,
-  "params": {
-    "maxRadius": 5.0,
-    "height": 7.0,
-    "duration": 120,
-    "spinSpeed": 10.0,
-    "twist": 24.0,
-    "disks": 14,
-    "damage": 1.5,
-    "fire": true,
-    "fireSeconds": 4,
-    "particle": "minecraft:flame",
-    "accentParticle": "minecraft:smoke",
-    "taunt": "&5&lThe vortex consumes you!"
-  }
-}
-```
-
-#### Details
-
-- The funnel is anchored where the boss stood when the cast began. It does not move with the boss.
-- Every 5 steps the ability looks for living entities from the ground up to `height`. The allowed radius grows with height: `maxRadius` x (height reached / `height`) + 1 block. Each one gets the damage and fire, and a pull of 0.3 toward the centre plus a small 0.15 lift.
-- If `damage` is `0` and `fire` is off, nothing is hit and nothing is pulled.
-- The search box reaches `maxRadius` to each side of the centre, so nothing farther out than that is hit, even though the funnel test allows 1 extra block near the top.
-- The cast ends with a small burst of soul particles. It is only a visual.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the tornado ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [moving_tornado](#moving_tornado), [pull](#pull), [flames](#flames)
-
-### `orbital`
-
-A ring of glowing orbs spins around the boss for several seconds. Any player the orbs touch is hurt. The boss keeps walking and fighting while they spin, so the orbs follow it into melee.
-
-**How players beat it:** Stay out of the ring (`radius` plus about 1 block) or fight from range. The orbs only exist while the boss still has a target, so breaking its aggro ends them early.
-
-| | |
-|---|---|
-| Hits | Players only (creative players take no damage anyway). It does not check friendly-fire settings. |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a living target (no distance limit) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `count` | `3` | Number of orbs, spaced evenly around the circle. `0` or less shows nothing and hits nothing. |
-| `radius` | `3.0` | Orbit radius in blocks, measured from the boss. |
-| `damage` | `6.0` | Damage per hit. Multiplied by the boss's ability damage scale. |
-| `duration` | `100` | How long the orbs last, in steps. `100` is about 10 s. |
-| `speed` | `8.0` | Degrees the ring turns each step. `8` is about 80 degrees a second, a full turn in about 4.5 s. Negative values spin it the other way. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{
-  "type": "orbital",
-  "cooldownTicks": 180,
-  "params": { "count": 5, "radius": 3.5, "damage": 5.0, "duration": 130, "speed": 9.0 }
-}
-```
-
-#### Details
-
-- Each orb is shown with particles and hits with a box 2 blocks wide and 2.5 tall, from the boss's feet height up, around its position. A player touching two orbs in the same step is hurt once.
-- Damage is tried every step an orb overlaps a player, so the player's normal hit cooldown decides how often it lands (roughly twice a second).
-- It stops early if the boss loses its target. A small burst and a glass sound play at the end.
-- The ability holds no movement or look locks, so it runs alongside other abilities.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the orbs vanish.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [tracking_orb](#tracking_orb), [guardian_shield](#guardian_shield)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [beam](#beam) · [sonic_boom](#sonic_boom) · [melee_slash](#melee_slash)
 
 ### `fire_arrow`
 
-The boss charges a fire arrow for a couple of seconds, then fires it in a straight line at where the target stood. It explodes when it passes close to any player or when it reaches its range, and the blast hurts every player nearby, more at the centre.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Move sideways once the arrow is fired. Its line is locked at the end of the charge, and it explodes at the end of its range even if nobody was hit. Stay outside `explosionRadius` of the blast.
+The boss charges a fire arrow for a couple of seconds, then **fires it in a straight line** at where the target stood. It explodes when it passes close to any player or when it reaches its range, and the blast hurts every player nearby, more at the centre.
 
-| | |
-|---|---|
-| Hits | Players only (creative players take no damage anyway) |
-| Damage | Magic, ignores armor. Falls off in a straight line from full `damage` at the centre to 0 at the edge. |
-| Boss while casting | Keeps moving but cannot turn away from the target |
-| Starts when | The boss has a living target (no distance limit) |
+![Hit area](docs/wiki/images/fire_arrow-area.svg)
+
+> [!TIP]
+> **How players beat it:** move sideways once the arrow is fired. Its line is locked at the end of the charge, and it explodes at the end of its range even if nobody was hit. Stay outside `explosionRadius` of the blast.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `chargeTime` | `25` | Charge before firing, in steps. `25` is about 2.5 s. `0` or less fires on the first step. |
-| `damage` | `20.0` | Damage at the centre of the blast. Multiplied by the boss's ability damage scale. |
-| `explosionRadius` | `4.0` | Blast radius in blocks. Damage and knockback fade to 0 at this distance. |
-| `speed` | `2.5` | Blocks the arrow flies each step (about 25 blocks a second). Minimum `0.1`, lower values are raised to `0.1`. |
-| `range` | `25.0` | Blocks the arrow flies before it explodes on its own. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `chargeTime` | `25` | 15 to 40 | Charge before firing, in steps. `25` is about 2.5 s. This is the player's warning. `0` or less fires on the first step. |
+| `damage` | `20.0` | 8 to 24 | Damage at the centre of the blast. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `explosionRadius` | `4.0` | 3 to 7 | Blast radius in blocks. Damage and knockback fade to 0 at this distance. A big radius is hard to dodge. |
+| `speed` | `2.5` | 1.5 to 4 | Blocks the arrow flies each step (about 25 blocks a second). Faster is harder to sidestep. At least `0.1`, lower values are raised to `0.1`. |
+| `range` | `25.0` | 15 to 40 | Blocks the arrow flies before it explodes on its own. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** A good first version to test in your arena.
 
 ```json
-{ "type": "fire_arrow", "cooldownTicks": 160, "params": { "chargeTime": 25, "damage": 20, "explosionRadius": 4, "speed": 2.5, "range": 25, "taunt": "&6Burn." } }
+{ "type": "fire_arrow", "cooldownTicks": 160, "params": { "taunt": "&6Burn." } }
 ```
+
+**Slow ember** for an early phase: long charge, slow arrow, small blast.
+
+```json
+{
+  "type": "fire_arrow",
+  "cooldownTicks": 200,
+  "params": { "chargeTime": 35, "damage": 10, "explosionRadius": 3, "speed": 1.8 }
+}
+```
+
+**Meteor arrow** for the last phase: fast, big and hard.
+
+```json
+{
+  "type": "fire_arrow",
+  "cooldownTicks": 100,
+  "params": { "chargeTime": 18, "damage": 22, "explosionRadius": 6, "speed": 3.5, "range": 35 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/fire_arrow-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 160`. It counts every 2nd tick, so `160` is about 16 s, and it starts after the explosion. The flight takes about 1 s at the default speed and range (25 blocks at 25 blocks a second).
 
 #### Details
 
+- Hits players only (creative players take no damage anyway), with magic damage that ignores armor. It falls off in a straight line from full `damage` at the centre to 0 at the edge.
+- Starts when the boss has a living target (no distance limit). During the charge the boss keeps moving but cannot turn away from the target.
 - During the charge the boss turns toward its target and swirling flames shrink around it. A pling sounds at the halfway point.
 - When the charge ends the arrow leaves the boss at chest height, aimed at the target's body at that moment. The aim is never updated after that.
 - The arrow ignores blocks and flies through walls. It checks for players in a box 2 blocks wide around its tip, so a near miss still detonates it. Any player triggers it, including creative players.
@@ -2914,303 +3566,285 @@ The boss charges a fire arrow for a couple of seconds, then fires it in a straig
 - The blast hits players inside the radius. Knockback is 1.5 times the damage fade factor, pointing away from the blast, including up or down.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the explosion.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [ranged_projectile](#ranged_projectile), [orb_throw](#orb_throw), [crimson_slash](#crimson_slash)
-
-### `ice_crystal`
-
-The boss stops and gathers frost for a moment. Then a six-armed snowflake of crystals bursts out around it. Every player inside the area takes damage and is slowed. Players close to the boss are nearly frozen in place for a moment.
-
-**How players beat it:** Stay outside `radius` when the windup ends, or stand outside `centerRadius` to only take the slow. Breaking line of sight does not help, only distance does. The blast lands once at the end of the windup, so you can dodge it by leaving before then.
-
-| | |
-|---|---|
-| Hits | Players only, not creative or spectator |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still for the windup and the whole crystal duration |
-| Starts when | Target within `radius` + 4 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `10.0` | Half-width of the square hit area, in blocks (3 blocks up, 2 down). Also sets the start distance (`radius` + 4). |
-| `centerRadius` | `4.0` | Players within this distance of the boss get the hard freeze instead of the plain slow. |
-| `damage` | `8.0` | Damage to every player hit. Multiplied by the boss's ability damage scale. |
-| `slowDuration` | `60` | Slowness IV on players outside `centerRadius`, in real ticks. `60` is 3 s. |
-| `freezeDuration` | `30` | Slowness VIII and Mining Fatigue III on players inside `centerRadius`, in real ticks. `30` is 1.5 s. |
-| `windupTicks` | `15` | Windup before the burst, in steps. `15` is about 1.5 s. `0` or less bursts on the first step. |
-| `duration` | `100` | How long the crystals stay after the burst, in steps. `100` is about 10 s. Only visual, but the boss stays locked for this time. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "ice_crystal", "cooldownTicks": 220, "params": { "radius": 10, "centerRadius": 4, "damage": 9, "slowDuration": 65, "freezeDuration": 32, "taunt": "&bFrost takes you." } }
-```
-
-#### Details
-
-- Damage and effects are applied once, at the end of the windup. The crystals that follow are only particles and do not hurt.
-- Inner players also lose their horizontal speed at that moment. Falling or rising speed is kept.
-- The hit area is a box around the boss, not a circle, so the corners reach farther than `radius`. `centerRadius` is a true distance.
-- The boss is locked in place for the windup plus `duration`. At the defaults that is about 11.5 s of standing still, so a shorter `duration` makes the boss less passive.
-- A glass-break sound ends the cast.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the cast ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [freeze](#freeze), [shockwave](#shockwave)
-
-### `ground_spike`
-
-The boss marks a set of spots around where its target stands with pulsing red rings. After about 4 seconds, stone and cobblestone columns burst out of every marked spot and throw up any player standing there.
-
-**How players beat it:** Leave the marked ground during the warning, and do not stand next to a ring. The spots are fixed when the cast starts, so keep moving and nothing follows you. Only a small square around each spot is hit.
-
-| | |
-|---|---|
-| Hits | Players only, not creative or spectator. Each player is hit at most once per cast. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still and watches the target |
-| Starts when | Target within `radius` + 8 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `10.0` | Size of the pattern around the target, in blocks. The outer ring sits at 85% of it, the inner ring at 40%. Also sets the start distance (`radius` + 8). |
-| `spikeCount` | `8` | Total number of spikes. A third (rounded down) go on the inner ring, the rest on the outer ring. `0` or less makes no spikes. |
-| `damage` | `12.0` | Damage to each player caught. Multiplied by the boss's ability damage scale. |
-| `knockback` | `2.5` | Upward speed added to each player caught. `2.5` throws players high. There is no sideways push. |
-| `markTicks` | `40` | Warning time before the spikes burst, in steps. `40` is about 4 s. |
-| `spikeTicks` | `20` | How long the cast keeps going after the burst, in steps. `20` is about 2 s. The boss stays locked for this time. |
-
-#### Example
-
-```json
-{ "type": "ground_spike", "cooldownTicks": 180, "params": { "radius": 10, "spikeCount": 8, "damage": 12, "knockback": 2.5, "markTicks": 40, "spikeTicks": 20 } }
-```
-
-#### Details
-
-- The centre is the target's feet position when the cast starts. The spots do not move afterwards, even if the target does.
-- The inner ring is spaced evenly. The outer ring is turned half a gap so the two rings interleave.
-- At the end of the warning each spot throws up a column of 4 flying blocks (alternating stone and cobblestone), launched at different speeds. A column block only appears where there is plain air, so a spike inside a wall, water or a chest shows fewer blocks.
-- No block in the world is ever changed. The flying blocks vanish when they land, never place themselves or drop items, and that still holds if the server restarts while they are in the air.
-- At the same moment every player inside a box 3 blocks wide around a spot (from half a block below it to 4 blocks above) takes the damage and the upward push. A player standing between two spots is hit only once.
-- The hit check runs once, at the burst. Anyone who has left the squares by then takes nothing, and nothing hurts them afterwards.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the cast ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [earthquake](#earthquake), [shockwave](#shockwave)
-
-### `lightning_radial`
-
-The boss jumps straight up, is immune on the way up, and channels crackling energy for a second or two. Then it fires a ring of blades along the ground in every direction. Each blade flies out a fixed distance and hurts players it touches.
-
-**How players beat it:** Jump over the blades or stand in the gap between two of them, farther from the boss where the gaps are wider. Distance also works: blades stop at `bladeRange`.
-
-| | |
-|---|---|
-| Hits | Players only (creative players take no damage anyway). A blade hits a player at most once. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still (no walking), jumps once at the start |
-| Starts when | The boss has a living target (no distance limit) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `bladeCount` | `20` | Number of blades, spread evenly in a circle. No clamp. `0` fires nothing and the ability ends right after the channel. |
-| `bladeRange` | `12.0` | How far each blade flies, in blocks. |
-| `damage` | `16.0` | Damage per blade hit. Multiplied by the boss's ability damage scale. |
-| `channelTime` | `16` | Channel before the blades fire, in steps. `16` is about 1.6 s. |
-| `bladeSpeed` | `1.5` | Blocks each blade flies per step (about 15 blocks a second). A value of `0` or less never reaches the range, so blades never end. Keep it above `0`. |
-
-#### Example
-
-```json
-{ "type": "lightning_radial", "cooldownTicks": 220, "params": { "bladeCount": 20, "bladeRange": 12, "damage": 16, "channelTime": 16 } }
-```
-
-#### Details
-
-- The jump is a small hop of about 2 blocks. The channel starts at the top of the hop, after 8 steps at most, and the boss drops during it.
-- The boss is immune to all damage only while it rises. Once the channel starts it can be hurt again.
-- Blades start at the boss's position when the channel ends and travel at one fixed height: 0.3 blocks above where the boss was standing before the jump. Each blade hits a box 1.4 blocks wide, from half a block below that height to 2.5 blocks above it.
-- At the defaults a blade needs about 8 steps (0.8 s) to fly its whole range.
-- Hit players are pushed along the blade's direction (1.2) and up (0.3).
-- Close to the boss several blades overlap, so a player standing there can be touched by more than one. The normal hit cooldown of the player usually lets only the first one through.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the last blade ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [shockwave](#shockwave), [slash_wave](#slash_wave)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [ranged_projectile](#ranged_projectile) · [orb_throw](#orb_throw) · [crimson_slash](#crimson_slash)
 
 ### `arrow_rain`
 
-An orange ring appears on the ground around the target's position. A few seconds later real arrows fall from high above that ring. The boss keeps moving while it casts.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: vanilla](https://img.shields.io/badge/damage-vanilla%20projectile-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Leave the ring during the warning. The ring does not follow you. A solid roof also stops the arrows, since they are normal arrows.
+An orange ring appears on the ground around the target's position. A few seconds later **real arrows fall from high above** that ring. The boss keeps moving while it casts, so it can pressure players from two sides at once.
 
-| | |
-|---|---|
-| Hits | Any mob or player the arrows land on, except the boss itself. Friendly-fire settings apply to the boss's minions. |
-| Damage | Arrow (projectile) damage, armor applies. Not magic. |
-| Boss while casting | Keeps moving, but keeps looking at the target |
-| Starts when | The boss has a living target (no distance limit) |
+![Hit area](docs/wiki/images/arrow_rain-area.svg)
+
+> [!TIP]
+> **How players beat it:** leave the ring during the warning. The ring does not follow you. A solid roof also stops the arrows, since they are normal arrows.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `8.0` | Radius of the rain zone and of the warning ring, in blocks. |
-| `arrowCount` | `20` | Total arrows in the volley. `0` or less drops none. |
-| `height` | `20.0` | How far above the target's feet the arrows start, in blocks. |
-| `damage` | `8.0` | Base damage of each arrow. Arrows fall fast (2.5 blocks per tick at the start), so the damage you actually take is about 2.5 times this value. Not scaled by the boss's ability damage scale. |
-| `warnTicks` | `40` | Warning time before the first arrow, in steps. `40` is about 4 s. |
-| `rainTicks` | `30` | Time the arrows are spread over, in steps. `30` is about 3 s. `0` or less drops them all in one step. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `8.0` | 5 to 12 | Radius of the rain zone and of the warning ring, in blocks. |
+| `arrowCount` | `20` | 12 to 40 | Total arrows in the volley. More arrows leave fewer safe spots inside the ring. At least `1`, lower values are raised to `1`. |
+| `height` | `20.0` | 12 to 30 | How far above the target's feet the arrows start, in blocks. |
+| `damage` | `8.0` | 2 to 8 | Base damage of each arrow. Arrows fall fast (2.5 blocks per tick at the start), so the damage you actually take is about 2.5 times this value. Not scaled by the boss's ability damage scale. Keep it low. |
+| `warnTicks` | `40` | 25 to 60 | Warning time before the first arrow, in steps. `40` is about 4 s. |
+| `rainTicks` | `30` | 15 to 50 | Time the arrows are spread over, in steps. `30` is about 3 s. `0` or less drops them all in one step. |
 
-#### Example
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
 
 ```json
-{ "type": "arrow_rain", "cooldownTicks": 150, "params": { "radius": 8, "arrowCount": 20, "height": 20, "damage": 8, "warnTicks": 40, "rainTicks": 30 } }
+{ "type": "arrow_rain", "cooldownTicks": 150 }
 ```
+
+**Light drizzle** for an early phase: few arrows, long warning, low damage.
+
+```json
+{
+  "type": "arrow_rain",
+  "cooldownTicks": 200,
+  "params": { "arrowCount": 12, "damage": 4, "warnTicks": 55 }
+}
+```
+
+**Downpour** for the last phase: a big zone full of arrows, short warning.
+
+```json
+{
+  "type": "arrow_rain",
+  "cooldownTicks": 110,
+  "params": { "radius": 11, "arrowCount": 36, "damage": 5, "warnTicks": 28, "rainTicks": 40 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/arrow_rain-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 150`. It counts every 2nd tick, so `150` is about 15 s, and it starts after the rain ends.
 
 #### Details
 
+- Hits any mob or player the arrows land on, except the boss itself. Friendly-fire settings apply to the boss's minions. Damage is arrow (projectile) damage, so armor applies. It is not magic.
+- Starts when the boss has a living target (no distance limit). The boss keeps moving but keeps looking at the target.
 - The zone is the target's position when the cast starts and does not move afterwards.
 - Arrows spawn at a random point inside the circle, spread over the rain time (with the defaults about one per step, so the volley is over in about 2 s). The arrows cannot be picked up.
 - They start with a fast downward speed and are then affected by normal arrow gravity.
 - Arrows are owned by the boss, so they never hurt it.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the rain ends.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [ranged_projectile](#ranged_projectile), [meteor](#meteor)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [ranged_projectile](#ranged_projectile) · [meteor](#meteor)
 
 ### `crimson_slash`
 
-After a short windup the boss sends a series of crimson claws along the ground toward its target. Each one is wider and hits a little harder than the last. When the last claw reaches the end of its path it explodes.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Step out of the claw's line or jump it. A claw is aimed when it is launched, so keep moving between claws. Stay away from the last claw's end point, which is where the blast happens.
+After a short windup the boss **sends a series of crimson claws** along the ground toward its target. Each one is wider and hits a little harder than the last. When the last claw reaches the end of its path it explodes.
 
-| | |
-|---|---|
-| Hits | Players only (creative players take no damage anyway). A claw hits a given player once. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving, but keeps looking at the target |
-| Starts when | Target within `range` + 4 blocks |
+![Hit area](docs/wiki/images/crimson_slash-area.svg)
+
+> [!TIP]
+> **How players beat it:** step out of the claw's line or jump it. A claw is aimed when it is launched, so keep moving between claws. Stay away from the last claw's end point, which is where the blast happens.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `damage` | `12.0` | Damage of the first claw. Each next claw adds 20% (claw 2 deals 1.2 times, claw 3 deals 1.4 times). The final blast deals 1.5 times at the centre. Multiplied by the boss's ability damage scale. |
-| `range` | `16.0` | How far each claw travels, in blocks. Also sets the start distance (`range` + 4). |
-| `clawCount` | `3` | Number of claws. Minimum `1`, lower values are raised to `1`. |
-| `clawSpeed` | `1.2` | Blocks each claw moves per step (about 12 blocks a second). Minimum `0.1`, lower values are raised to `0.1`. |
-| `explosionRadius` | `5.0` | Radius of the final blast in blocks. Damage and knockback fade to 0 at the edge. |
-| `delayBetweenClaws` | `12` | Pause after one claw finishes before the next one launches, in steps. `12` is about 1.2 s. Minimum `1`, lower values are raised to `1`. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `damage` | `12.0` | 6 to 16 | Damage of the first claw. Each next claw adds 20% (claw 2 deals 1.2 times, claw 3 deals 1.4 times). The final blast deals 1.5 times at the centre. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `range` | `16.0` | 10 to 24 | How far each claw travels, in blocks. Also sets the start distance (`range` + 4). |
+| `clawCount` | `3` | 2 to 5 | Number of claws. More claws mean a longer cast and a wider last claw. At least `1`, lower values are raised to `1`. |
+| `clawSpeed` | `1.2` | 0.8 to 2 | Blocks each claw moves per step (about 12 blocks a second). Faster claws are harder to dodge. At least `0.1`, lower values are raised to `0.1`. |
+| `explosionRadius` | `5.0` | 3 to 8 | Radius of the final blast in blocks. Damage and knockback fade to 0 at the edge. |
+| `delayBetweenClaws` | `12` | 6 to 20 | Pause after one claw finishes before the next one launches, in steps. `12` is about 1.2 s. Shorter pauses give players less time to reposition. At least `1`, lower values are raised to `1`. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
 
-#### Example
+#### Examples
+
+**Default, with a taunt.** A good first version to test in your arena.
 
 ```json
-{ "type": "crimson_slash", "cooldownTicks": 140, "params": { "damage": 12, "range": 16, "clawCount": 3, "clawSpeed": 1.2, "explosionRadius": 5, "delayBetweenClaws": 12, "taunt": "&4Taste my claws." } }
+{ "type": "crimson_slash", "cooldownTicks": 140, "params": { "taunt": "&4Taste my claws." } }
 ```
+
+**Two claws** for an early phase: slow, with long gaps.
+
+```json
+{
+  "type": "crimson_slash",
+  "cooldownTicks": 200,
+  "params": { "clawCount": 2, "clawSpeed": 0.9, "damage": 8, "delayBetweenClaws": 18 }
+}
+```
+
+**Claw barrage** for the last phase: five fast claws and a big blast.
+
+```json
+{
+  "type": "crimson_slash",
+  "cooldownTicks": 120,
+  "params": {
+    "clawCount": 5, "clawSpeed": 1.6, "damage": 12,
+    "explosionRadius": 6.5, "delayBetweenClaws": 8
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/crimson_slash-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 140`. It counts every 2nd tick, so `140` is about 14 s, and it starts after the blast. At the defaults the whole cast takes about 8 s.
 
 #### Details
 
+- Hits players only (creative players take no damage anyway). A claw hits a given player once.
+- Starts when the target is within `range` + 4 blocks. The boss keeps moving but keeps looking at the target.
 - The windup before the first claw is a fixed 15 steps (about 1.5 s).
 - Each claw starts from the boss's current position and flies in a straight, flat line toward where the target is at that moment. It does not turn afterwards.
 - Claws do not stop at walls or on a hit. They fly their full `range`.
 - A claw's hit box is a square of half-width `1.0 + 0.5 x claw number` (1, 1.5, 2 for the first three), from just below the boss's feet height to about 2.8 blocks above it.
 - The blast is centred on the end of the last claw's path. Players inside `explosionRadius` take `damage` x 1.5 with a linear fade, and are knocked away (1.8 sideways and 0.8 up at the centre).
-- At the defaults the whole cast takes about 8 s.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the blast.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [slash_wave](#slash_wave), [fire_arrow](#fire_arrow), [charge](#charge)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [slash_wave](#slash_wave) · [fire_arrow](#fire_arrow) · [charge](#charge)
 
 ### `orb_throw`
 
-A green orb spins around the boss for a few seconds, giving players time to react. Then the boss hurls it in a straight line at where the target was. It explodes on the first player it meets or at the end of its range, damaging and throwing back everyone close.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Sidestep once the orb is thrown. The aim is fixed at the moment of the throw, and the orb passes through walls. The blast fades with distance, so being near its edge costs little.
+A green orb spins around the boss for a few seconds, giving players time to react. Then the boss **hurls it in a straight line** at where the target was. It explodes on the first player it meets or at the end of its range, damaging and throwing back everyone close.
 
-| | |
-|---|---|
-| Hits | Players only, not creative or spectator |
-| Damage | Magic, ignores armor. Falls off in a straight line from full `damage` at the centre to 0 at `explosionRadius`. |
-| Boss while casting | Keeps moving, but keeps looking at the target while the orb orbits |
-| Starts when | The boss has a living target (no distance limit) |
+![Hit area](docs/wiki/images/orb_throw-area.svg)
+
+> [!TIP]
+> **How players beat it:** sidestep once the orb is thrown. The aim is fixed at the moment of the throw, and the orb passes through walls. The blast fades with distance, so being near its edge costs little.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `orbitTime` | `50` | Time the orb circles the boss before the throw, in steps. `50` is about 5 s. `0` or less throws on the first step. |
-| `speed` | `1.5` | Blocks the orb flies each step (about 15 blocks a second). Keep it above `0`: at `0` or less the orb never moves and never explodes. |
-| `range` | `22.0` | How far the orb flies before it explodes on its own, in blocks. |
-| `damage` | `12.0` | Damage at the centre of the blast. Multiplied by the boss's ability damage scale. |
-| `knockback` | `3.5` | Sideways push at the centre of the blast, fading to 0 at the edge. Players also get an upward push of 0.6 at the centre. |
-| `explosionRadius` | `6.0` | Blast radius in blocks. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `orbitTime` | `50` | 30 to 70 | Time the orb circles the boss before the throw, in steps. `50` is about 5 s. This is the player's warning. `0` or less throws on the first step. |
+| `speed` | `1.5` | 1 to 2.5 | Blocks the orb flies each step (about 15 blocks a second). Faster is harder to sidestep. At least `0.1`, lower values are raised to `0.1`. |
+| `range` | `22.0` | 14 to 32 | How far the orb flies before it explodes on its own, in blocks. |
+| `damage` | `12.0` | 6 to 18 | Damage at the centre of the blast. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `knockback` | `3.5` | 1.5 to 5 | Sideways push at the centre of the blast, fading to 0 at the edge. Players also get an upward push of 0.6 at the centre. |
+| `explosionRadius` | `6.0` | 4 to 9 | Blast radius in blocks. |
 
-#### Example
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
 
 ```json
-{ "type": "orb_throw", "cooldownTicks": 140, "params": { "orbitTime": 50, "speed": 1.5, "range": 22, "damage": 12, "knockback": 3.5, "explosionRadius": 6 } }
+{ "type": "orb_throw", "cooldownTicks": 140 }
 ```
+
+**Lazy orb** for an early phase: long orbit, slow flight, small blast.
+
+```json
+{
+  "type": "orb_throw",
+  "cooldownTicks": 200,
+  "params": { "orbitTime": 65, "speed": 1.1, "damage": 7, "explosionRadius": 4.5, "knockback": 2 }
+}
+```
+
+**Wrecking orb** for the last phase: quick throw, fast, huge blast.
+
+```json
+{
+  "type": "orb_throw",
+  "cooldownTicks": 110,
+  "params": { "orbitTime": 32, "speed": 2.2, "damage": 16, "explosionRadius": 8, "knockback": 4.5 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/orb_throw-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 140`. It counts every 2nd tick, so `140` is about 14 s, and it starts after the explosion. The flight is the time to cover `range` at the default speed.
 
 #### Details
 
+- Hits players only, not creative or spectator.
+- Starts when the boss has a living target (no distance limit). The boss keeps moving, but keeps looking at the target while the orb orbits.
 - During the orbit the orb is only particles and deals no damage.
 - At the end of the orbit the orb leaves the boss at chest height, aimed at the target's chest. If the target is gone it flies in the boss's look direction. It never changes course.
 - The orb explodes when any player is within 1.2 blocks of it. Creative and spectator players do not set it off.
-- The blast hits players in a sphere of `explosionRadius`, measured from their feet. No blocks are broken.
+- The blast hits players in a sphere of `explosionRadius`, measured from their feet. Damage falls off in a straight line from full `damage` at the centre to 0 at `explosionRadius`. No blocks are broken.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the explosion.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [tracking_orb](#tracking_orb), [fire_arrow](#fire_arrow)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [tracking_orb](#tracking_orb) · [fire_arrow](#fire_arrow)
 
 ### `tracking_orb`
 
-A purple orb circles the boss for a long time. Every few seconds it fires one bolt at the nearest player within 25 blocks, whether or not that player is the boss's target. The boss keeps fighting normally the whole time.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** The bolts fly straight at where you stood when they were fired and do not turn. Keep moving sideways, or put a few blocks between you and the line. Walls do not stop them.
+A purple orb circles the boss for a long time. Every few seconds it **fires one bolt at the nearest player** within 25 blocks, whether or not that player is the boss's target. The boss keeps fighting normally the whole time, so it adds steady pressure on players who hang back.
 
-| | |
-|---|---|
-| Hits | Players only, not creative or spectator |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a living target (no distance limit) |
+![Hit area](docs/wiki/images/tracking_orb-area.svg)
+
+> [!TIP]
+> **How players beat it:** the bolts fly straight at where you stood when they were fired and do not turn. Keep moving sideways, or put a few blocks between you and the line. Walls do not stop them.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `duration` | `220` | How long the orb stays, in steps. `220` is about 22 s. |
-| `fireRate` | `35` | Steps between shots. `35` is about 3.5 s. The first shot comes after one full interval. Minimum `1`, lower values are raised to `1`. |
-| `damage` | `10.0` | Damage per bolt. Multiplied by the boss's ability damage scale. |
-| `projectileSpeed` | `1.6` | Blocks a bolt flies each step (about 16 blocks a second). Keep it above `0`. |
-| `projectileRange` | `22.0` | How far a bolt flies before it fades, in blocks. |
-| `orbRadius` | `2.0` | Distance of the orb from the boss while it circles, in blocks. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `duration` | `220` | 150 to 400 | How long the orb stays, in steps. `220` is about 22 s. |
+| `fireRate` | `35` | 20 to 60 | Steps between shots. `35` is about 3.5 s. Lower means more bolts. The first shot comes after one full interval. At least `1`, lower values are raised to `1`. |
+| `damage` | `10.0` | 4 to 14 | Damage per bolt. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `projectileSpeed` | `1.6` | 1 to 2.5 | Blocks a bolt flies each step (about 16 blocks a second). Faster is harder to dodge. Keep it above `0`. |
+| `projectileRange` | `22.0` | 15 to 30 | How far a bolt flies before it fades, in blocks. |
+| `orbRadius` | `2.0` | 1.5 to 3.5 | Distance of the orb from the boss while it circles, in blocks. Only changes how it looks. |
 
-#### Example
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
 
 ```json
-{ "type": "tracking_orb", "cooldownTicks": 200, "params": { "orbRadius": 2.5, "fireRate": 30, "projectileSpeed": 1.2, "projectileRange": 22, "damage": 8, "duration": 300 } }
+{ "type": "tracking_orb", "cooldownTicks": 200 }
 ```
+
+**Lazy watcher** for an early phase: few, slow bolts.
+
+```json
+{
+  "type": "tracking_orb",
+  "cooldownTicks": 260,
+  "params": { "fireRate": 55, "damage": 6, "projectileSpeed": 1.1, "duration": 160 }
+}
+```
+
+**Sentry** for the last phase: fast fire for a long time.
+
+```json
+{
+  "type": "tracking_orb",
+  "cooldownTicks": 180,
+  "params": { "fireRate": 22, "damage": 9, "projectileSpeed": 2.2, "duration": 360 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/tracking_orb-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 200`. It counts every 2nd tick, so `200` is about 20 s, and it starts after the orb disappears. The orb fires a bolt about every 3.5 s while it lasts.
 
 #### Details
 
+- Hits players only, not creative or spectator.
+- Starts when the boss has a living target (no distance limit). The boss keeps moving and fighting.
 - The orb circles the boss at about 1.5 blocks up, drifting slightly up and down. It is not a figure-eight.
 - To pick a victim it looks for non-creative, non-spectator players within 25 blocks around the boss (and 10 up or down). The closest one is shot at. If nobody qualifies, no shot is fired.
 - The bolt starts at the orb and flies in a straight line at the victim's chest height at the moment of firing. It does not home in.
@@ -3219,169 +3853,73 @@ A purple orb circles the boss for a long time. Every few seconds it fires one bo
 - The ability holds no movement or look locks, so it runs alongside other abilities.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the orb disappears.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [orbital](#orbital), [orb_throw](#orb_throw)
-
-### `detect_mark`
-
-The boss looks for the player with the most health nearby and casts for a moment. That player starts glowing for everyone to see, and every melee hit the boss lands on them deals extra damage until the mark runs out.
-
-**How players beat it:** Stay out of melee range of the marked player, or have someone else take the boss's attention. The mark only adds damage to melee hits, so it is harmless at range. It ends early if the marked player dies or logs off.
-
-| | |
-|---|---|
-| Hits | One player, not creative or spectator: the one with the most current health |
-| Damage | Extra magic damage added to the boss's normal melee hits on the marked player, ignores armor |
-| Boss while casting | Keeps moving and fighting, and looks at the marked player during the cast |
-| Starts when | At least one non-creative, non-spectator player within `markRadius` blocks (horizontal) and 4 blocks up or down. No target needed. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `markRadius` | `24.0` | Search distance, in blocks, around the boss. Vertical reach is always 4 blocks up and down. |
-| `markDuration` | `200` | How long the mark lasts, in steps. `200` is about 20 s. |
-| `markDamageBonus` | `8.0` | Extra magic damage added to each melee hit on the marked player. `0` or less gives only the glow. Not scaled by the boss's ability damage scale. |
-| `castTime` | `20` | Cast before the mark lands, in steps. `20` is about 2 s. |
-
-#### Example
-
-```json
-{ "type": "detect_mark", "cooldownTicks": 300, "params": { "markRadius": 24, "markDuration": 200, "markDamageBonus": 8, "castTime": 20 } }
-```
-
-#### Details
-
-- The player is chosen when the cast starts, by highest current health (not max health). Ties go to whoever comes first.
-- The glow is kept up for the whole mark and removed when it ends, even if the player had Glowing from another source.
-- Only the boss's basic melee swing (the one it makes when it walks up to a target) gets the bonus. Ability hits do not, including `melee_slash`.
-- If the marked player dies, leaves, or the duration runs out, the mark is cleared. If the player is dead when the cast ends, nothing is marked and the ability ends.
-- Only one mark exists per boss. Two `detect_mark` entries on one boss would overwrite each other.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the mark ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [judgment_mark](#judgment_mark), [doom_mark](#doom_mark)
-
-### `judgment_mark`
-
-The boss marks every player nearby with Glowing and sends a warning message. After a long countdown, the marks detonate. A marked player takes heavy damage unless they are far away or hiding behind blocks when it happens.
-
-**How players beat it:** Break line of sight with the boss (stand behind a wall or pillar) or be more than `dodgeRange` blocks away when the countdown ends. Dying or going creative also removes you.
-
-| | |
-|---|---|
-| Hits | Players marked at the start (not creative or spectator) that are still alive, within `dodgeRange` and in the boss's line of sight at the end |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | At least one non-creative, non-spectator player within `castRadius` blocks (horizontal) and 4 blocks up or down. No target needed. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `castRadius` | `32.0` | Who gets marked: players within this distance horizontally, and 4 blocks up or down. Also the range of the two messages. |
-| `castTime` | `60` | Cast animation before the countdown, in steps. `60` is about 6 s. |
-| `detonationDelay` | `100` | Countdown after the cast, in steps. `100` is about 10 s. The marks are set at the very start, so the total from start to blast is `castTime` + `detonationDelay`, about 16 s. |
-| `damage` | `30.0` | Damage to each marked player who did not dodge. Multiplied by the boss's ability damage scale. |
-| `dodgeRange` | `28.0` | Marked players farther than this from the boss at the end take nothing. The default is below `castRadius`, so players between 28 and 32 blocks are marked but safe. |
-| `preCastMessage` | none | Chat line sent to players within `castRadius` when the cast starts. Empty or missing sends nothing. `&` colour codes work. |
-| `postHitMessage` | none | Chat line sent to players within `castRadius` after the blast. Empty or missing sends nothing. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "judgment_mark", "cooldownTicks": 600, "params": { "castRadius": 32, "castTime": 60, "detonationDelay": 100, "damage": 30, "dodgeRange": 28, "preCastMessage": "&4&lJUDGMENT!", "postHitMessage": "&7The marks have detonated." } }
-```
-
-#### Details
-
-- The list of marked players is fixed when the cast starts. Players who arrive later are not marked, and marked players who leave the area are still checked at the end.
-- Glowing lasts until the blast (it is set for the whole cast plus countdown and a short margin), then is removed from everyone marked.
-- At the blast each marked player is checked in turn. A player farther than `dodgeRange`, or without a clear line of sight from the boss, gets only a puff of particles. Everyone else takes `damage`.
-- There is no `taunt` setting. Use the two messages instead.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the blast.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [detect_mark](#detect_mark), [curse_bomb](#curse_bomb), [doom_mark](#doom_mark)
-
-### `divine_execution`
-
-When a player gets close, the boss rushes them, lifts them 3 blocks above itself and holds them pinned in the air. A message can warn everyone nearby. After the hold the boss throws the player away and deals heavy damage.
-
-**How players beat it:** Keep more than `approachRange` blocks from the boss, or stay out of reach for the 4 seconds it chases. Once you are lifted you are pinned in place and cannot walk away. You can still use items and attack, so heal up for the throw or have teammates stop the boss.
-
-| | |
-|---|---|
-| Hits | One player: the boss's target, only if it is a player (survival or adventure) |
-| Damage | Magic, ignores armor, once at the throw |
-| Boss while casting | Stands still while holding the player. It walks toward the player first, up to 4 s. |
-| Starts when | The boss's target is a player within `approachRange` blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `grabRange` | `4.0` | The boss grabs the player once it is this close, in blocks. Smaller than `approachRange` means the boss must walk up. |
-| `approachRange` | `6.0` | The ability can only start if the target is within this distance. |
-| `liftDuration` | `60` | How long the player is held, in steps. `60` is about 6 s. `0` or less throws right after the grab. |
-| `throwDamage` | `20.0` | Damage dealt at the throw. Multiplied by the boss's ability damage scale. |
-| `throwPower` | `2.5` | Horizontal speed given to the player when thrown, in the direction the boss is facing. Negative values throw them behind the boss. |
-| `liftMessage` | none | Chat line sent to players within 64 blocks when the player is lifted. Empty or missing sends nothing. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "divine_execution", "cooldownTicks": 400, "params": { "grabRange": 4, "approachRange": 6, "liftDuration": 80, "throwDamage": 20, "throwPower": 2.5, "liftMessage": "&c&lYou will face divine judgment." } }
-```
-
-#### Details
-
-- Phase one is the approach. The boss walks at the player (speed 1.4) and faces them. If it has not come within `grabRange` after 40 steps (about 4 s), the ability ends without anything happening, and the cooldown starts.
-- Phase two is the hold. Every step the player is teleported to a point 3.2 blocks above the boss and their speed is set to zero. They cannot move away, but they can still use items, attack and be hurt by other things.
-- Phase three is one step: the player gets the throw speed in the boss's facing direction plus 0.9 upward, and takes the damage.
-- The ability ends at any point if the grabbed player dies, logs off, or switches to creative or spectator.
-- There is no `taunt` setting. Use `liftMessage`.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the throw.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [pull](#pull), [charge](#charge)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [orbital](#orbital) · [orb_throw](#orb_throw)
 
 ### `essence_absorption`
 
-The boss fires a slow soul orb at its target. On a hit the player takes damage and Weakness II, and the boss heals. An orb that flies its full range without a hit starts steering toward the nearest player for a while, so a miss is not the end.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** The orb is slow. Sidestep it, and keep moving afterwards, because once it passes its range it turns toward you slowly (at most 5 degrees per step). Walls do not stop it.
+The boss fires a **slow soul orb** at its target. On a hit the player takes damage and Weakness II, and the boss heals. An orb that flies its full range without a hit starts steering toward the nearest player for a while, so a miss is not the end.
 
-| | |
-|---|---|
-| Hits | One player at a time (the first one the orb touches), not creative or spectator |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving, but keeps looking at the target during the windup |
-| Starts when | Target within `range` blocks |
+![Hit area](docs/wiki/images/essence_absorption-area.svg)
+
+> [!TIP]
+> **How players beat it:** the orb is slow. Sidestep it, and keep moving afterwards, because once it passes its range it turns toward you slowly (at most 5 degrees per step). Walls do not stop it.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `projectileSpeed` | `0.35` | Blocks the orb moves each step (about 3.5 blocks a second). Keep it above `0`. |
-| `healAmount` | `6.0` | Health the boss recovers when the orb hits, in HP (2 HP is one heart). The boss's maximum health is never exceeded. |
-| `damage` | `8.0` | Damage to the player hit. Multiplied by the boss's ability damage scale. |
-| `weaknessDuration` | `120` | Length of Weakness II on the player hit, in real ticks. `120` is 6 s. |
-| `searchDuration` | `80` | How long the orb homes in after its range ends, in steps. `80` is about 8 s. |
-| `range` | `20.0` | Two uses: the target must be within this distance to start, and the orb flies this many blocks in a straight line before it starts homing in. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `projectileSpeed` | `0.35` | 0.25 to 0.8 | Blocks the orb moves each step (about 3.5 blocks a second). Slow orbs are easy to dodge but give the homing phase more time to catch up. At least `0.05`, lower values are raised to `0.05`. |
+| `healAmount` | `6.0` | 3 to 15 | Health the boss recovers when the orb hits, in HP (2 HP is one heart). The boss's maximum health is never exceeded. At least `0`, lower values are raised to `0`. |
+| `damage` | `8.0` | 4 to 14 | Damage to the player hit. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `weaknessDuration` | `120` | 80 to 200 | Length of Weakness II on the player hit, in real ticks. `120` is 6 s. At least `1`, lower values are raised to `1`. |
+| `searchDuration` | `80` | 40 to 140 | How long the orb homes in after its range ends, in steps. `80` is about 8 s. `0` or less means no homing. |
+| `range` | `20.0` | 12 to 30 | Two uses: the target must be within this distance to start, and the orb flies this many blocks in a straight line before it starts homing in. |
 
-#### Example
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
 
 ```json
-{ "type": "essence_absorption", "cooldownTicks": 200, "params": { "projectileSpeed": 0.35, "healAmount": 6, "damage": 8, "weaknessDuration": 120, "searchDuration": 80, "range": 20 } }
+{ "type": "essence_absorption", "cooldownTicks": 200 }
 ```
+
+**Sluggish soul** for an early phase: slow, small heal, short homing.
+
+```json
+{
+  "type": "essence_absorption",
+  "cooldownTicks": 260,
+  "params": { "projectileSpeed": 0.25, "healAmount": 3, "searchDuration": 40, "damage": 5 }
+}
+```
+
+**Soul hunter** for the last phase: faster, bigger heal, long homing.
+
+```json
+{
+  "type": "essence_absorption",
+  "cooldownTicks": 160,
+  "params": {
+    "projectileSpeed": 0.6, "healAmount": 12, "damage": 11,
+    "weaknessDuration": 180, "searchDuration": 130
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/essence_absorption-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 200`. It counts every 2nd tick, so `200` is about 20 s, and it starts after the orb ends. A hit ends the ability early.
 
 #### Details
 
+- Hits one player at a time (the first one the orb touches), not creative or spectator.
+- Starts when the target is within `range` blocks. The boss keeps moving, but keeps looking at the target during the windup.
 - The windup is a fixed 15 steps (about 1.5 s). The orb is then aimed at the target's body and flies straight.
 - The orb checks for players in a box 1 block wide. The first player it touches takes the hit. The hit ends the ability.
 - At the defaults the straight flight takes about 5.7 s, then up to 8 s of homing. The homing turns toward the nearest valid player within 15 blocks of the orb (not just the boss's target), 5 degrees at most per step.
@@ -3389,84 +3927,843 @@ The boss fires a slow soul orb at its target. On a hit the player takes damage a
 - The boss heals the full `healAmount` on every hit.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the orb ends.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [heal](#heal-1), [sacrifice_minion](#sacrifice_minion)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [heal](#heal-1) · [sacrifice_minion](#sacrifice_minion)
 
-### `guardian_shield`
+### `singularity_cannon`
 
-For a long stretch the boss is ringed by cyan particles. Whenever a player damages it, the boss answers at once with a magic bolt that hurts that player and knocks them back. The shield does not reduce the damage the boss takes.
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Hit it less often with bigger blows, or let the shield run out. The counter fires per hit and from any distance, so ranged attackers are countered too. Creative players are ignored.
+The boss turns to face its target and **charges a growing, spinning ring of light** in front of itself. When the charge ends it fires a fast particle beam in a straight line. Every player the beam touches takes magic damage and is thrown along the beam, and players near the boss are slowed during the charge.
 
-| | |
-|---|---|
-| Hits | The player who last hit the boss (survival or adventure), at any distance |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a target |
+![Hit area](docs/wiki/images/singularity_cannon-area.svg)
+
+> [!TIP]
+> **How players beat it:** the beam aims at where you stand the moment the charge ends, then flies straight. Step sideways during the last second of the charge, and leave the 20 block slow zone if you can.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `counterDamage` | `12.0` | Damage dealt to the attacker per counter. Multiplied by the boss's ability damage scale. |
-| `counterKnockback` | `2.0` | Sideways push away from the boss. The player is also lifted by 0.4. |
-| `counterWindow` | `10` | How recent the hit must be for a counter, in real ticks. `10` is 0.5 s. The ability checks every second tick, so values below `2` can miss hits. |
-| `shieldRadius` | `1.5` | Radius of the particle ring, in blocks. Visual only. |
-| `duration` | `300` | How long the shield stays up, in steps. `300` is about 30 s. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `chargeTime` | `30` | 20 to 50 | Charge before the beam, about 3 s. This is the players' warning: `20` is 2 s (hard), `50` is 5 s (easy). At least 1. |
+| `damage` | `25.0` | 12 to 40 | Magic damage to each player the beam touches, once per cast. Ability multipliers apply. `0` makes it a pure push. |
+| `range` | `20.0` | 15 to 40 | How far the beam travels before it ends in an explosion effect. `0` or less ends it after its first step. |
+| `beamWidth` | `1.2` | 0.8 to 2.5 | Half-size of the beam's hit box in blocks (a cube of this radius around the beam point). Bigger is harder to sidestep. |
+| `beamSpeed` | `3.0` | 2 to 5 | Blocks the beam moves per step, so about 1.5 blocks per game tick (30 blocks per second). Raise it and the beam crosses the arena before anyone can react to it. At least `0.1`. |
 
-#### Example
+This ability has no `taunt` setting.
+
+#### Examples
+
+**Default.** The simplest useful entry.
 
 ```json
-{ "type": "guardian_shield", "cooldownTicks": 60, "params": { "counterDamage": 12, "counterKnockback": 2, "counterWindow": 10, "shieldRadius": 1.5, "duration": 300 } }
+{ "type": "singularity_cannon", "cooldownTicks": 180 }
 ```
+
+**Slow cannon** for an early phase: long charge, lower damage.
+
+```json
+{
+  "type": "singularity_cannon",
+  "cooldownTicks": 240,
+  "params": { "chargeTime": 45, "damage": 15, "beamSpeed": 2.5 }
+}
+```
+
+**Overcharged** for the last phase: short charge, wide, fast and long.
+
+```json
+{
+  "type": "singularity_cannon",
+  "cooldownTicks": 140,
+  "params": { "chargeTime": 22, "damage": 35, "range": 30, "beamWidth": 2.0, "beamSpeed": 4.5 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/singularity_cannon-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 180`. The cooldown starts when the beam ends.
 
 #### Details
 
-- A hit counts if it reached the boss's health after the shield phase and damage protection checked it. Hits those systems fully block do not trigger a counter.
-- The attacker is the player who caused the damage, so arrows and other projectiles count.
-- The boss answers each hit once. Two hits in the same game tick count as one.
-- A line of enchant particles shows the counter. The ability holds no movement or look locks, so it runs alongside other abilities.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the shield ends.
+- **Who is hit:** players only, including creative players (they take no damage but are still pushed). Friendly-fire settings do not apply.
+- **Starts when:** the boss has a living target, at any distance. `range` is only the beam length.
+- **Boss while casting:** it keeps moving and fighting, but turns to face the target during the charge (full speed turning).
+- **Slow zone:** every 10 steps (about 1 s) the boss gives Slowness II for about 0.75 s to every survival or adventure player within a fixed 20 blocks of it. This radius does not depend on `range`. Creative and spectator players are not slowed.
+- **Aim:** the direction is locked at the end of the charge, at the target's body height. If the target is gone, it fires along the boss's look direction.
+- **Beam:** it starts at the boss's chest, moves `beamSpeed` blocks per step and passes through blocks. At the defaults it covers 20 blocks in about 0.7 s.
+- **Hits:** each player is hit once per cast. A hit pushes the player forward along the beam at speed 2 with a small upward push (30% of the beam's vertical part).
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [shield](#shield), [Damage Protection](#damage-protection)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [Factions](#factions)
+
+### `wither_crown`
+
+![role: Ranged](https://img.shields.io/badge/role-Ranged-e5534b?style=flat-square) ![damage: vanilla](https://img.shields.io/badge/damage-vanilla%20projectile-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+A crown of smoke and soul particles circles above the boss's head. After a short wait the boss **fires the skulls at its target one at a time**. Each one is a real wither skull, and a few of them are the blue, more dangerous kind.
+
+![Hit area](docs/wiki/images/wither_crown-area.svg)
+
+> [!TIP]
+> **How players beat it:** keep moving. Each skull aims at where you stand when it is fired, and they come one at a time. Use blocks for cover.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `skulls` | `6` | 3 to 12 | Number of skulls to fire. More skulls means a longer barrage. At least 1. |
+| `orbitRadius` | `2.4` | 1.5 to 3.5 | Size of the particle crown and the spot each skull starts from, in blocks. |
+| `windupTicks` | `30` | 20 to 40 | Time before the first skull, about 3 s. The players' warning. `0` fires on the first step. |
+| `fireInterval` | `8` | 4 to 12 | Time between skulls, about 0.8 s. Lower means a denser stream. At least 1. |
+| `speed` | `1.0` | 0.6 to 1.6 | Skull launch speed. Higher is faster and harder to dodge. |
+| `range` | `36.0` | 24 to 48 | The target must be within this many blocks for the ability to start. |
+| `dangerousChance` | `0.15` | 0.05 to 0.4 | Chance that each skull is the blue kind. `0` never, `1` or more always. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.**
+
+```json
+{ "type": "wither_crown", "cooldownTicks": 240, "params": { "taunt": "&8The crown is lit." } }
+```
+
+**Slow volley** for an early phase: few skulls, rarely blue.
+
+```json
+{
+  "type": "wither_crown",
+  "cooldownTicks": 300,
+  "params": { "skulls": 4, "fireInterval": 10, "speed": 0.8, "dangerousChance": 0.05 }
+}
+```
+
+**Storm** for the last phase: many skulls, fast, often blue.
+
+```json
+{
+  "type": "wither_crown",
+  "cooldownTicks": 200,
+  "params": { "skulls": 10, "windupTicks": 22, "fireInterval": 5, "speed": 1.4, "dangerousChance": 0.3 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/wither_crown-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 240`. At the defaults the last skull flies at about 7 s and the ability ends at about 8.7 s. The cooldown starts then.
+
+#### Details
+
+- **Who is hit:** whatever the skull flies into. It is a normal vanilla wither skull owned by the boss. This ability has no damage setting.
+- **Starts when:** the target is within `range` blocks. The boss keeps moving and fighting, and looks at the target.
+- **The crown:** the particles show the skulls still to fire. They are not real until fired.
+- **Aim:** each skull is aimed at the target's body at the moment it is fired, with no lead. If the target is gone, it flies outward from the crown.
+- **Blue skulls:** the vanilla blue skull. Like any wither skull, its explosion can break blocks when the game's mob griefing rule is on.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [singularity_cannon](#singularity_cannon)
+
+### `aoe_smash`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss stands still while a ring of smoke grows around it for about 2 s, then it **slams the ground**. Everyone in the circle takes damage and is thrown outward and up. Damage is lower toward the edge.
+
+![Hit area](docs/wiki/images/aoe_smash-area.svg)
+
+> [!TIP]
+> **How players beat it:** run out of the circle during the 2 s windup, or be far enough from the boss that the edge hits weakly.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `5.0` | 4 to 9 | Size of the circle in blocks. The target must be within this plus 2 blocks to start. Bigger is harder to leave in 2 s. No clamp. |
+| `damage` | `15.0` | 8 to 24 | Damage at the boss's feet. Falls off to 70% at the edge. Scaled by the phase and variant ability multipliers. |
+| `knockback` | `2.0` | 1 to 3 | Sideways push strength, away from the boss. `0` removes the sideways push (the upward launch stays). |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks. Only after the smash hit something, and then 40% of the time. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
+
+```json
+{
+  "type": "aoe_smash",
+  "cooldownTicks": 100,
+  "params": {
+    "taunt": "&7&lFeel the ground shake."
+  }
+}
+```
+
+**Early phase:** small and weak.
+
+```json
+{
+  "type": "aoe_smash",
+  "cooldownTicks": 140,
+  "params": {
+    "radius": 4.0,
+    "damage": 9.0,
+    "knockback": 1.2
+  }
+}
+```
+
+**Last phase:** huge and heavy.
+
+```json
+{
+  "type": "aoe_smash",
+  "cooldownTicks": 70,
+  "params": {
+    "radius": 8.0,
+    "damage": 22.0,
+    "knockback": 2.8
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/aoe_smash-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 100`, counted after the move ends.
+
+#### Details
+
+- Hits any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). Starts when the target is within `radius` + 2 blocks. The boss stands still (it can still turn).
+- Windup is a fixed 20 steps, about 2 s. The slam lands at the end of it. The boss then stays put for 5 more steps, about 0.5 s.
+- The distance is measured in 3D from the boss to each entity. Damage is `damage x (1 - 0.3 x distance / radius)`.
+- Upward launch is 0.8 at the boss's feet, down to 0.4 at the edge.
+- It can hit things on the way up too, but only entities whose position is within `radius`.
+- `cooldownTicks` (default `60` when left out) starts when the move ends. `100` is about 10 s.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [shockwave](#shockwave) · [slam](#slam) · [melee_slash](#melee_slash)
+
+### `slam`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss freezes while a dark vortex spirals inward. If the target is far away, the boss then **steps right next to it and slams the ground**, hitting everything around with damage and a strong launch. It is built as a heavy attack that is hard to outrun.
+
+![Hit area](docs/wiki/images/slam-area.svg)
+
+> [!TIP]
+> **How players beat it:** watch the shrinking vortex. Because the boss can jump to you at the end of the windup, distance does not save you, so leave the circle where the slam will land, around your spot, after the step.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `5.0` | 4 to 8 | Size of the slam circle in blocks. No clamp. |
+| `damage` | `20.0` | 10 to 30 | Damage at the boss's feet, falling to 60% at the edge. Scaled by the phase and variant ability multipliers. |
+| `knockback` | `2.5` | 1.5 to 3.5 | Sideways push strength away from the boss. `0` removes the sideways push (the upward launch stays). |
+| `windupTicks` | `16` | 10 to 30 | Charge time before the slam: `16`, about 1.6 s. Shorter is harder to react to. At least `1` (lower values are raised to 1). |
+| `teleportRange` | `6.0` | 4 to 12 | If the target is farther than this when the windup ends, the boss steps next to it first. Set it very high to never step. `0` makes it step whenever the target is not on the boss. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
+
+```json
+{"type": "slam", "cooldownTicks": 80, "params": {"taunt": "&4&lNowhere to run."}}
+```
+
+**Early phase:** slow windup, never jumps to you.
+
+```json
+{
+  "type": "slam",
+  "cooldownTicks": 140,
+  "params": {
+    "damage": 12.0,
+    "windupTicks": 24,
+    "teleportRange": 100.0
+  }
+}
+```
+
+**Last phase:** fast, big and it always finds you.
+
+```json
+{
+  "type": "slam",
+  "cooldownTicks": 60,
+  "params": {
+    "radius": 6.5,
+    "damage": 26.0,
+    "knockback": 3.0,
+    "windupTicks": 12,
+    "teleportRange": 4.0
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/slam-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 80`, counted after the aftershock ends.
+
+#### Details
+
+- Hits any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). The boss stands still and keeps facing the target.
+- Starts when the boss has a living target (no range limit).
+- After the windup the slam lands, then the boss stays frozen for 6 more steps, about 0.6 s of aftershock rings.
+- The shadow-step puts the boss 1.8 blocks in front of the target, on the near side, only if the boss fits there. If not, it slams where it stands.
+- Damage is `damage x (1 - 0.4 x distance / radius)`, with distance measured in 3D from the boss. The upward launch is 1.1 at the centre, down to 0.5 at the edge.
+- There is no random roll. It fires every time the cooldown is over.
+- `cooldownTicks` (default `60` when left out) starts when the aftershock ends. `80` is about 8 s.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [aoe_smash](#aoe_smash) · [shockwave](#shockwave) · [teleport](#teleport)
+
+### `shockwave`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss stands still while smoke builds, then **slams the ground and sends a number of rings** spreading out from that spot. Each ring damages and shoves anyone it passes through, unless they are in the air.
+
+![Hit area](docs/wiki/images/shockwave-area.svg)
+
+> [!TIP]
+> **How players beat it:** jump as each ring reaches you. A ring misses you while you are rising and when you are more than 3 blocks above the ground at the slam point. Falling or standing on the floor does not save you, and you can be hit again by each new ring.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `damage` | `8.0` | 4 to 14 | Damage per ring hit. Scaled by the phase and variant ability multipliers. Several rings can hit the same player. |
+| `waves` | `3` | 2 to 5 | Number of rings. At least `1` (lower values are raised to 1). More rings means more jumps. |
+| `maxRadius` | `14.0` | 8 to 20 | How far the rings travel before they vanish, in blocks. |
+| `waveSpeed` | `0.55` | 0.35 to 0.9 | How far a ring moves each step (blocks). At least `0.05`. About 5.5 blocks a second at the default. Faster rings are harder to time. |
+| `knockback` | `0.5` | 0.3 to 1.0 | Sideways push away from the slam spot. `0` removes the sideways push (the small upward pop stays). |
+| `windupTicks` | `20` | 12 to 40 | Charge time before the slam: `20`, about 2 s. At least `1` (lower values are raised to 1). |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
+
+```json
+{"type": "shockwave", "cooldownTicks": 160, "params": {"taunt": "&6Jump!"}}
+```
+
+**Early phase:** two slow rings with a long windup.
+
+```json
+{
+  "type": "shockwave",
+  "cooldownTicks": 220,
+  "params": {
+    "damage": 5.0,
+    "waves": 2,
+    "waveSpeed": 0.4,
+    "windupTicks": 30
+  }
+}
+```
+
+**Last phase:** many fast rings, farther out.
+
+```json
+{
+  "type": "shockwave",
+  "cooldownTicks": 120,
+  "params": {
+    "damage": 11.0,
+    "waves": 5,
+    "maxRadius": 18.0,
+    "waveSpeed": 0.75,
+    "windupTicks": 16
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/shockwave-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 160`, counted when the last ring has gone.
+
+#### Details
+
+- Hits any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). The boss stands still. Starts when the boss has a living target (no range limit).
+- All rings start from the spot where the boss stood when the cast began, even if it is knocked away afterwards.
+- Rings leave one after another. The gap between them is `maxRadius / waveSpeed / waves` steps, never less than 4 (about 0.4 s). With the defaults that is 8 steps, about 0.8 s.
+- A ring hits anything whose distance from the slam spot is between 1 block inside and 0.4 blocks outside the ring's edge. Each entity is hit at most once per ring, so three rings can hit three times.
+- It scans from 0.5 blocks below to 3 blocks above the slam spot. Anything higher is missed.
+- Each hit also pops the victim up a little (fixed 0.35).
+- The whole cast with the defaults lasts about 6 s (2 s windup plus the time for the last ring to reach 14 blocks).
+- `cooldownTicks` (default `60` when left out) starts when the last ring has gone. `160` is about 16 s.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [slam](#slam) · [aoe_smash](#aoe_smash) · [earthquake](#earthquake)
+
+### `sonic_boom`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss stops and charges for about 4 s with rising sculk particles and a growing hum, then **releases a sound blast in a wedge** in front of it. Everyone in the blast takes heavy damage that ignores armor, is knocked back, and can be blinded by Darkness.
+
+![Hit area](docs/wiki/images/sonic_boom-area.svg)
+
+> [!TIP]
+> **How players beat it:** get out of the wedge or behind the boss during the charge, or put distance between you and the boss. The direction is locked at the last moment, so keep out of the cone when it fires.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `damage` | `30.0` | 15 to 40 | Damage to each entity hit. Ignores armor, so it hurts everyone equally. Scaled by the phase and variant ability multipliers. |
+| `radius` | `15.0` | 10 to 24 | How far the blast reaches, measured in 3D. It also covers from 2 blocks below to 4 above the boss. The target must be within this plus 4 blocks to start. |
+| `coneAngle` | `60.0` | 30 to 90 | Half the width of the blast, in degrees around the boss's facing: `60` makes a 120 degree wedge. `180` or more hits all around with no safe direction. Measured flat, ignoring height. |
+| `chargeTime` | `40` | 25 to 60 | Charge before the blast: `40`, about 4 s. Shorter is harder to react to. At least `1` (lower values are raised to 1). |
+| `knockback` | `2.0` | 1 to 3 | Push strength away from the boss. It falls to 50% at the edge of the radius. There is also a fixed upward pop. |
+| `darkness` | `true` |  | Gives hit entities Darkness for 80 ticks (4 s, real time). `false` turns it off. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the charge starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
+
+```json
+{"type": "sonic_boom", "cooldownTicks": 220, "params": {"taunt": "&8&lBrace yourself."}}
+```
+
+**Early phase:** narrow, weak and slow, with no Darkness.
+
+```json
+{
+  "type": "sonic_boom",
+  "cooldownTicks": 300,
+  "params": {
+    "damage": 18.0,
+    "coneAngle": 40.0,
+    "chargeTime": 55,
+    "darkness": false
+  }
+}
+```
+
+**Last phase:** wide, heavy and quicker to charge.
+
+```json
+{
+  "type": "sonic_boom",
+  "cooldownTicks": 180,
+  "params": {
+    "damage": 34.0,
+    "radius": 18.0,
+    "coneAngle": 80.0,
+    "chargeTime": 30,
+    "knockback": 2.5
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/sonic_boom-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 220`, counted when the move ends.
+
+#### Details
+
+- Hits any living entity the boss may hit (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). Damage is magic and ignores armor. Starts when the target is within `radius` + 4 blocks. The boss stands still and turns to face the target.
+- The boss keeps turning toward the target during the charge. The blast direction is the boss's facing at the end of it. After the blast, 5 more steps (about 0.5 s) show the travelling pulse, then the move ends. With the defaults the move lasts about 4.5 s.
+- Damage does not fall off with distance, only the knockback does.
+- Standing at the boss's sides or back, outside `coneAngle`, is safe.
+- `cooldownTicks` (default `60` when left out) starts when the move ends. `220` is about 22 s.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [beam](#beam) · [slash_wave](#slash_wave) · [fear_burst](#fear_burst)
+
+### `particle_tornado`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **plants a rising funnel of particles** on the spot where it stood and holds still while it spins. With `damage` or `fire` set, everything inside is pulled toward the centre every half second and takes the damage or burns. With neither, it is only a visual.
+
+![Hit area](docs/wiki/images/particle_tornado-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay out of the funnel. It stays where it started and does not follow the boss, though the boss cannot move while it lasts. It gets wider toward the top, so low ground near the base is the safest way in.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `maxRadius` | `4.0` | 3 to 8 | Radius at the top of the funnel, in blocks. Also the half-width of the search box for victims. Bigger means a larger danger zone. |
+| `size` | none | | Alias for `maxRadius`, used only if `maxRadius` is missing. |
+| `height` | `6.0` | 4 to 10 | Height of the funnel in blocks. At least `0.5`, lower values are raised to `0.5`. |
+| `duration` | `100` | 60 to 200 | How long it lasts, in steps. `100` is about 10 s. Longer means the boss is rooted for longer. |
+| `rotationSpeed` | `12.0` | -30 to 30 | Degrees the funnel turns each step. Negative values spin it the other way. Only changes how it looks. |
+| `spinSpeed` | none | | Alias for `rotationSpeed`, used only if `rotationSpeed` is missing. |
+| `disks` | `14` | 8 to 24 | Number of particle rings stacked in the funnel. Only changes how it looks. |
+| `damage` | `0.0` | 1 to 4 | Damage dealt every 5 steps (about 0.5 s) to everything inside, reduced by armor. `0` or less deals none. |
+| `fire` | `false` | | If `true`, everything inside is set on fire every 5 steps. |
+| `fireSeconds` | `4` | 2 to 8 | Burn time in seconds when `fire` is on. A longer existing burn is not shortened. |
+| `particle` | `minecraft:flame` | | Main particle. Must be a plain particle with no extra data (flame, smoke, soul and so on). An unknown or unsuitable id falls back to flame. |
+| `accentParticle` | `minecraft:smoke` | | Second particle sprinkled through the funnel. Same rules, falls back to smoke. |
+| `twist` | `22.0` | 10 to 40 | Degrees of spiral offset between one ring and the next. Only changes how it looks. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A pure visual with a message. Add `damage` to make it dangerous.
+
+```json
+{
+  "type": "particle_tornado",
+  "cooldownTicks": 180,
+  "params": { "damage": 1.5, "taunt": "&5&lThe vortex consumes you!" }
+}
+```
+
+**Warning swirl** for an early phase: small, short, no fire.
+
+```json
+{
+  "type": "particle_tornado",
+  "cooldownTicks": 240,
+  "params": { "maxRadius": 3.0, "height": 5.0, "duration": 60, "damage": 1.0 }
+}
+```
+
+**Firestorm** for the last phase: wide, tall and burning.
+
+```json
+{
+  "type": "particle_tornado",
+  "cooldownTicks": 160,
+  "params": {
+    "maxRadius": 5.0, "height": 7.0, "duration": 120,
+    "spinSpeed": 10.0, "twist": 24.0, "disks": 14,
+    "damage": 2.0, "fire": true, "fireSeconds": 4,
+    "particle": "minecraft:flame", "accentParticle": "minecraft:smoke"
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/particle_tornado-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 180`. It counts every 2nd tick, so `180` is about 18 s, and it starts after the tornado ends.
+
+#### Details
+
+- Hits any mob or player the boss may hit. Friendly-fire settings apply. Damage is a normal mob attack, so armor applies.
+- Starts when the boss has a living target (no distance limit). The boss stands still while it lasts.
+- The funnel is anchored where the boss stood when the cast began. It does not move with the boss.
+- Every 5 steps the ability looks for living entities from the ground up to `height`. The allowed radius grows with height: `maxRadius` x (height reached / `height`) + 1 block. Each one gets the damage and fire, and a pull of 0.3 toward the centre plus a small 0.15 lift.
+- If `damage` is `0` and `fire` is off, nothing is hit and nothing is pulled.
+- The search box reaches `maxRadius` to each side of the centre, so nothing farther out than that is hit, even though the funnel test allows 1 extra block near the top.
+- The cast ends with a small burst of soul particles. It is only a visual.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the tornado ends.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [moving_tornado](#moving_tornado) · [pull](#pull) · [flames](#flames)
+
+### `orbital`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+A ring of glowing orbs **spins around the boss** for several seconds. Any player the orbs touch is hurt. The boss keeps walking and fighting while they spin, so the orbs follow it into melee and punish anyone who stays close.
+
+![Hit area](docs/wiki/images/orbital-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay out of the ring (`radius` plus about 1 block) or fight from range. The orbs only exist while the boss still has a target, so breaking its aggro ends them early.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `count` | `3` | 2 to 6 | Number of orbs, spaced evenly around the circle. More orbs leave smaller gaps. At least `1`, lower values are raised to `1`. |
+| `radius` | `3.0` | 2 to 5 | Orbit radius in blocks, measured from the boss. A bigger ring keeps melee players farther away but is easy to walk around. |
+| `damage` | `6.0` | 3 to 10 | Damage per hit, reduced by armor. Multiplied by the boss's ability damage scale. |
+| `duration` | `100` | 60 to 160 | How long the orbs last, in steps. `100` is about 10 s. |
+| `speed` | `8.0` | 5 to 15 | Degrees the ring turns each step. `8` is about 80 degrees a second, a full turn in about 4.5 s. Faster is harder to slip through. Negative values spin it the other way. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test in your arena.
+
+```json
+{ "type": "orbital", "cooldownTicks": 180, "params": { "taunt": "&dThe stars circle me." } }
+```
+
+**Two orbs** for an early phase: wide gaps, short, low damage.
+
+```json
+{
+  "type": "orbital",
+  "cooldownTicks": 240,
+  "params": { "count": 2, "damage": 4.0, "duration": 70, "speed": 6.0 }
+}
+```
+
+**Whirling guard** for the last phase: many fast orbs for a long time.
+
+```json
+{
+  "type": "orbital",
+  "cooldownTicks": 160,
+  "params": { "count": 5, "radius": 3.5, "damage": 5.0, "duration": 130, "speed": 9.0 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/orbital-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 180`. It counts every 2nd tick, so `180` is about 18 s, and it starts after the orbs vanish.
+
+#### Details
+
+- Hits players only (creative players take no damage anyway). It does not check friendly-fire settings.
+- Starts when the boss has a living target (no distance limit). The boss keeps moving and fighting.
+- Each orb is shown with particles and hits with a box 2 blocks wide and 2.5 tall, from the boss's feet height up, around its position. A player touching two orbs in the same step is hurt once.
+- Damage is tried every step an orb overlaps a player, so the player's normal hit cooldown decides how often it lands (roughly twice a second).
+- It stops early if the boss loses its target. A small burst and a glass sound play at the end.
+- The ability holds no movement or look locks, so it runs alongside other abilities.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the orbs vanish.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [tracking_orb](#tracking_orb) · [guardian_shield](#guardian_shield)
+
+### `ground_spike`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **marks a set of spots** around where its target stands with pulsing red rings. After about 4 seconds, stone and cobblestone columns burst out of every marked spot and throw up any player standing there. The columns are only flying blocks: the world is never changed.
+
+![Hit area](docs/wiki/images/ground_spike-area.svg)
+
+> [!TIP]
+> **How players beat it:** leave the marked ground during the warning, and do not stand next to a ring. The spots are fixed when the cast starts, so keep moving and nothing follows you. Only a small square around each spot is hit.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `10.0` | 6 to 14 | Size of the pattern around the target, in blocks. The outer ring sits at 85% of it, the inner ring at 40%. Also sets the start distance (`radius` + 8). |
+| `spikeCount` | `8` | 6 to 16 | Total number of spikes. A third (rounded down) go on the inner ring, the rest on the outer ring. More spikes leave fewer safe tiles. `0` or less makes no spikes. |
+| `damage` | `12.0` | 6 to 18 | Damage to each player caught. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `knockback` | `2.5` | 1 to 3 | Upward speed added to each player caught. `2.5` throws players high, so fall damage can follow. There is no sideways push. |
+| `markTicks` | `40` | 25 to 60 | Warning time before the spikes burst, in steps. `40` is about 4 s. Shorter is harder to react to. |
+| `spikeTicks` | `20` | 10 to 30 | How long the cast keeps going after the burst, in steps. `20` is about 2 s. The boss stays locked for this time. |
+
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
+
+```json
+{ "type": "ground_spike", "cooldownTicks": 180 }
+```
+
+**Gentle spikes** for an early phase: few spikes, long warning, low damage.
+
+```json
+{
+  "type": "ground_spike",
+  "cooldownTicks": 240,
+  "params": { "spikeCount": 6, "damage": 7, "markTicks": 55, "knockback": 1.5 }
+}
+```
+
+**Spike field** for the last phase: many spikes, short warning.
+
+```json
+{
+  "type": "ground_spike",
+  "cooldownTicks": 140,
+  "params": { "radius": 12, "spikeCount": 14, "damage": 15, "markTicks": 28 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/ground_spike-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 180`. It counts every 2nd tick, so `180` is about 18 s, and it starts after the cast ends.
+
+#### Details
+
+- Hits players only, not creative or spectator. Each player is hit at most once per cast.
+- Starts when the target is within `radius` + 8 blocks. The boss stands still and watches the target.
+- The centre is the target's feet position when the cast starts. The spots do not move afterwards, even if the target does.
+- The inner ring is spaced evenly. The outer ring is turned half a gap so the two rings interleave.
+- At the end of the warning each spot throws up a column of 4 flying blocks (alternating stone and cobblestone), launched at different speeds. A column block only appears where there is plain air, so a spike inside a wall, water or a chest shows fewer blocks.
+- No block in the world is ever changed. The flying blocks vanish when they land, never place themselves or drop items, and that still holds if the server restarts while they are in the air.
+- At the same moment every player inside a box 3 blocks wide around a spot (from half a block below it to 4 blocks above) takes the damage and the upward push. A player standing between two spots is hit only once.
+- The hit check runs once, at the burst. Anyone who has left the squares by then takes nothing, and nothing hurts them afterwards.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the cast ends.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [earthquake](#earthquake) · [shockwave](#shockwave)
+
+### `lightning_radial`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss jumps straight up, is immune on the way up, and channels crackling energy for a second or two. Then it **fires a ring of blades along the ground** in every direction. Each blade flies out a fixed distance and hurts players it touches.
+
+![Hit area](docs/wiki/images/lightning_radial-area.svg)
+
+> [!TIP]
+> **How players beat it:** jump over the blades or stand in the gap between two of them, farther from the boss where the gaps are wider. Distance also works: blades stop at `bladeRange`.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `bladeCount` | `20` | 12 to 32 | Number of blades, spread evenly in a circle. Fewer blades mean wider gaps to hide in, more blades leave almost none. At least `1`, lower values are raised to `1`. |
+| `bladeRange` | `12.0` | 8 to 20 | How far each blade flies, in blocks. Players beyond it are safe. |
+| `damage` | `16.0` | 8 to 22 | Damage per blade hit. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `channelTime` | `16` | 10 to 30 | Channel before the blades fire, in steps. `16` is about 1.6 s. This is the player's warning. |
+| `bladeSpeed` | `1.5` | 1 to 2.5 | Blocks each blade flies per step (about 15 blocks a second). Faster blades leave less time to jump. At least `0.1`, lower values are raised to `0.1`. |
+
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
+
+```json
+{ "type": "lightning_radial", "cooldownTicks": 220 }
+```
+
+**Sparse ring** for an early phase: few blades, long channel, short reach.
+
+```json
+{
+  "type": "lightning_radial",
+  "cooldownTicks": 260,
+  "params": { "bladeCount": 12, "bladeRange": 9, "damage": 9, "channelTime": 24 }
+}
+```
+
+**Storm ring** for the last phase: dense, long and quick.
+
+```json
+{
+  "type": "lightning_radial",
+  "cooldownTicks": 160,
+  "params": {
+    "bladeCount": 30, "bladeRange": 16, "damage": 18,
+    "channelTime": 12, "bladeSpeed": 2.0
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/lightning_radial-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 220`. It counts every 2nd tick, so `220` is about 22 s, and it starts after the last blade ends. The hop is up to 0.8 s and the blade flight is the time to cover `bladeRange` at the default speed.
+
+#### Details
+
+- Hits players only (creative players take no damage anyway). A blade hits a player at most once.
+- Starts when the boss has a living target (no distance limit). The boss stands still (no walking) and jumps once at the start.
+- The jump is a small hop of about 2 blocks. The channel starts at the top of the hop, after 8 steps at most, and the boss drops during it.
+- The boss is immune to all damage only while it rises. Once the channel starts it can be hurt again.
+- Blades start at the boss's position when the channel ends and travel at one fixed height: 0.3 blocks above where the boss was standing before the jump. Each blade hits a box 1.4 blocks wide, from half a block below that height to 2.5 blocks above it.
+- At the defaults a blade needs about 8 steps (0.8 s) to fly its whole range.
+- Hit players are pushed along the blade's direction (1.2) and up (0.3).
+- Close to the boss several blades overlap, so a player standing there can be touched by more than one. The normal hit cooldown of the player usually lets only the first one through.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the last blade ends.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [shockwave](#shockwave) · [slash_wave](#slash_wave)
 
 ### `moving_tornado`
 
-After a short warning swirl around its target, the boss conjures a tornado on that spot. It then travels in a straight line away from the boss for several seconds. Players inside the funnel are dragged toward its centre and hurt every couple of seconds.
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Leave the spot during the swirl warning, then keep out of the funnel's path. It does not steer, so step aside and let it pass. Moving away from the boss along its line is the worst direction.
+After a short warning swirl around its target, the boss **conjures a tornado on that spot**. It then travels in a straight line away from the boss for several seconds. Players inside the funnel are dragged toward its centre and hurt every couple of seconds.
 
-| | |
-|---|---|
-| Hits | Players only, not creative or spectator |
-| Damage | Magic, ignores armor, once every 2 s while inside |
-| Boss while casting | Keeps moving and fighting, and looks at the target during the windup |
-| Starts when | The boss has a living target (no distance limit) |
+![Hit area](docs/wiki/images/moving_tornado-area.svg)
+
+> [!TIP]
+> **How players beat it:** leave the spot during the swirl warning, then keep out of the funnel's path. It does not steer, so step aside and let it pass. Moving away from the boss along its line is the worst direction.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `4.0` | Radius of the funnel at the top, in blocks. Players inside this distance (horizontally) are pulled and hurt. |
-| `height` | `8.0` | Height of the funnel in blocks. Only players between the spawn height and this far above are affected. |
-| `speed` | `0.4` | Blocks the tornado moves each step (about 4 blocks a second). Negative values move it toward the boss. |
-| `duration` | `180` | How long it travels after the windup, in steps. `180` is about 18 s. At the defaults it covers about 72 blocks. |
-| `damage` | `2.0` | Damage dealt every 20 steps (about 2 s) to each player inside. Multiplied by the boss's ability damage scale. |
-| `pullStrength` | `0.8` | Horizontal pull toward the centre, applied every step. Every pull also lifts the player 0.25, and 0.15 more near the centre. Strong values hold players in place. |
-| `windupTicks` | `20` | Warning swirl before the tornado appears, in steps. `20` is about 2 s. Minimum `1`, lower values are raised to `1`. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `4.0` | 3 to 6 | Radius of the funnel at the top, in blocks. Players inside this distance (horizontally) are pulled and hurt. |
+| `height` | `8.0` | 5 to 12 | Height of the funnel in blocks. Only players between the spawn height and this far above are affected. |
+| `speed` | `0.4` | 0.2 to 0.8 | Blocks the tornado moves each step (about 4 blocks a second). Slow ones are easy to sidestep, fast ones sweep the arena. Negative values move it toward the boss. |
+| `duration` | `180` | 100 to 240 | How long it travels after the windup, in steps. `180` is about 18 s. At the defaults it covers about 72 blocks. |
+| `damage` | `2.0` | 1 to 5 | Damage dealt every 20 steps (about 2 s) to each player inside. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `pullStrength` | `0.8` | 0.4 to 1.2 | Horizontal pull toward the centre, applied every step. Every pull also lifts the player 0.25, and 0.15 more near the centre. Strong values hold players in place. |
+| `windupTicks` | `20` | 15 to 40 | Warning swirl before the tornado appears, in steps. `20` is about 2 s. At least `1`, lower values are raised to `1`. |
 
-#### Example
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
 
 ```json
-{ "type": "moving_tornado", "cooldownTicks": 160, "params": { "radius": 4, "height": 8, "speed": 0.4, "duration": 180, "pullStrength": 0.8, "damage": 2, "windupTicks": 20 } }
+{ "type": "moving_tornado", "cooldownTicks": 160 }
 ```
+
+**Lazy twister** for an early phase: slow, weak pull, short trip.
+
+```json
+{
+  "type": "moving_tornado",
+  "cooldownTicks": 220,
+  "params": { "speed": 0.25, "pullStrength": 0.5, "duration": 120, "windupTicks": 30 }
+}
+```
+
+**Superstorm** for the last phase: wide, fast and strong.
+
+```json
+{
+  "type": "moving_tornado",
+  "cooldownTicks": 120,
+  "params": {
+    "radius": 5.5, "height": 10, "speed": 0.6, "duration": 200,
+    "pullStrength": 1.0, "damage": 4, "windupTicks": 16
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/moving_tornado-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 160`. It counts every 2nd tick, so `160` is about 16 s, and it starts after the tornado ends.
 
 #### Details
 
+- Hits players only, not creative or spectator. The damage is magic and lands once every 2 s while inside.
+- Starts when the boss has a living target (no distance limit). The boss keeps moving and fighting, and looks at the target during the windup.
 - During the windup a ring of purple particles circles the target's current position and follows it.
 - When the windup ends the tornado appears at the target's position at that moment (half a block up). Its direction is the flat line from the boss to that spot, and it never changes.
 - The tornado ignores terrain, so it flies through walls and does not follow the ground.
@@ -3474,41 +4771,692 @@ After a short warning swirl around its target, the boss conjures a tornado on th
 - The damage clock counts steps from the start of the cast, windup included. With the default windup of 20 the first hit lands 2 s after the tornado appears. With another windup it can land sooner or later.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the tornado ends.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [particle_tornado](#particle_tornado), [pull](#pull), [gravity_well](#gravity_well)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [particle_tornado](#particle_tornado) · [pull](#pull) · [gravity_well](#gravity_well)
 
-### `phantom_dash`
+### `potion_field`
 
-After a short windup the boss vanishes and reappears a few blocks away, three times in a row. Each jump zigs to the opposite side of the last one. Players standing where the boss lands take a hit. The dash is a teleport, so nothing along the path is damaged.
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Do not stand where the boss will land. Each landing is a few blocks from the last one, in the general direction of the target. Players who are hit once are not hit again by the same cast.
+The boss winds up and **lobs a purple potion** at its target. Where it lands, a field of the chosen radius stays on the ground for many seconds. Players standing in it keep getting the chosen effect (Slowness by default). It can also deal a single hit of damage on landing.
 
-| | |
-|---|---|
-| Hits | Players only, not creative or spectator, standing near each landing spot. A player is hit at most once per cast. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still between dashes (it only moves by the dashes) |
-| Starts when | Target within 20 blocks |
+![Hit area](docs/wiki/images/potion_field-area.svg)
+
+> [!TIP]
+> **How players beat it:** move out of the circle and stay out. The potion does not hit players directly, only the ground, so a thrown potion that misses you still leaves the field. The effect fades a few seconds after you leave.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `dashCount` | `3` | Number of dashes. `0` or less still does one dash. |
-| `dashDistance` | `4.0` | Distance of each dash, in blocks. A dash stops about a block short of a wall. |
-| `damage` | `8.0` | Damage to each player hit. Multiplied by the boss's ability damage scale. |
-| `delayBetweenDashes` | `8` | Pause between dashes, in steps. `8` is about 0.8 s. `0` or less dashes on consecutive steps. |
-| `dashHitRadius` | `1.5` | Half-width of the hit box at each landing, in blocks (the box reaches from half a block below the boss's feet to 2.5 blocks above). |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `effect` | `minecraft:slowness` | | Effect id to apply, for example `minecraft:poison`, `minecraft:weakness`, `minecraft:wither`. An unknown or misspelt id falls back to Slowness with no warning. |
+| `amplifier` | `1` | 0 to 2 | Effect level minus one: `0` is level I, `1` is level II. Keep it at `0` or above. High levels of poison or wither are very harsh. |
+| `effectDuration` | `100` | 60 to 160 | Length of each application, in real ticks. `100` is 5 s. At least `1`, lower values are raised to `1`. |
+| `applyInterval` | `20` | 10 to 40 | Steps between applications while the field lasts. `20` is about 2 s. `0` or less applies it every step. |
+| `fieldDuration` | `200` | 100 to 300 | How long the field lasts after landing, in steps. `200` is about 20 s. A long field takes space away for a long time. |
+| `fieldRadius` | `5.0` | 3 to 8 | Radius of the field in blocks, measured as a sphere, and from 1 block below to 3 above the landing point. |
+| `damage` | `0.0` | 0 to 6 | One hit of damage to players already inside the field when the potion lands. It ignores armor. `0` or less is none. Multiplied by the boss's ability damage scale. |
+| `throwSpeed` | `0.6` | 0.4 to 1 | Starting speed of the potion in blocks per step. Higher is a flatter, longer throw. |
 
-#### Example
+#### Examples
+
+**Default.** A slowness field with no damage. This ability has no `taunt` setting.
 
 ```json
-{ "type": "phantom_dash", "cooldownTicks": 120, "params": { "dashCount": 3, "dashDistance": 4, "damage": 8, "delayBetweenDashes": 8, "dashHitRadius": 1.5 } }
+{ "type": "potion_field", "cooldownTicks": 120 }
+```
+
+**Weak mist** for an early phase: small, short, mild effect.
+
+```json
+{
+  "type": "potion_field",
+  "cooldownTicks": 200,
+  "params": { "amplifier": 0, "fieldRadius": 3.5, "fieldDuration": 120 }
+}
+```
+
+**Plague pool** for the last phase: a large poison field with a hit on landing.
+
+```json
+{
+  "type": "potion_field",
+  "cooldownTicks": 100,
+  "params": {
+    "effect": "minecraft:poison", "amplifier": 0, "effectDuration": 80,
+    "applyInterval": 20, "fieldDuration": 240, "fieldRadius": 7, "damage": 4
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/potion_field-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 120`. It counts every 2nd tick, so `120` is about 12 s, and it starts after the field vanishes. The field begins when the potion lands, a moment after the windup.
+
+#### Details
+
+- Hits players only, not creative or spectator, inside the field. The damage is magic and only on landing, and only if `damage` is above 0. The effect itself works as normal.
+- Starts when the boss has a living target (no distance limit). The boss keeps moving and fighting, and looks at the target during the windup.
+- The windup is a fixed 20 steps (about 2 s). The potion is aimed at the target's lower body at that moment.
+- The potion is not a real item. It is a particle that flies in an arc (it loses 0.04 of vertical speed per step) until it is over a solid block. It does not hit players on the way.
+- Effects are applied for the first time `applyInterval` steps after landing, then repeated. Because `effectDuration` is counted in real ticks and `applyInterval` in steps (2 ticks each), the effect covers the gap only if `effectDuration` is at least twice `applyInterval`. The defaults (100 against 40) leave no gaps.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the field vanishes.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [ranged_projectile](#ranged_projectile) · [gravity_well](#gravity_well)
+
+### `rift_cleave`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss freezes and **draws a warning line** of soul and sculk particles on the ground toward its target. After a short wait the line tears open, and anything standing on it takes magic damage and is shoved away from the boss. The line never turns once the windup starts, so it rewards players who move.
+
+![Hit area](docs/wiki/images/rift_cleave-area.svg)
+
+> [!TIP]
+> **How players beat it:** step off the line before the windup ends, or jump. The line is a flat strip at floor level, so something airborne high enough is outside it.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `damage` | `16.0` | 8 to 28 | Magic damage on the hit. Ability multipliers apply. `0` or less makes it knockback only. |
+| `range` | `18.0` | 12 to 30 | Length of the line in blocks. The cast also starts only if the target is within this plus 6 blocks. |
+| `width` | `1.4` | 1 to 2.5 | Half-width of the line, in blocks, so the strip is twice this wide. Raising it leaves less room to dodge sideways. See Details for how it is measured. |
+| `knockback` | `1.2` | 0.6 to 2 | Horizontal push away from the boss. A small upward push (0.35) is always added. |
+| `windupTicks` | `28` | 18 to 40 | Warning time before the rift opens, about 2.8 s. This is the players' time to move: `18` is hard, `40` is easy. `0` opens it on the first step. |
+| `lingerTicks` | `12` | 6 to 20 | How long the rift stays visible after it opens, about 1.2 s. It is visual only and does no extra damage. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
+
+```json
+{ "type": "rift_cleave", "cooldownTicks": 160, "params": { "taunt": "&5The ground splits beneath you." } }
+```
+
+**Warning shot** for an early phase: long windup, low damage.
+
+```json
+{
+  "type": "rift_cleave",
+  "cooldownTicks": 200,
+  "params": { "windupTicks": 38, "damage": 10, "width": 1.0 }
+}
+```
+
+**Enraged** for the last phase: long, wide, short warning.
+
+```json
+{
+  "type": "rift_cleave",
+  "cooldownTicks": 110,
+  "params": { "windupTicks": 20, "damage": 24, "range": 26, "width": 2.2, "knockback": 1.6 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/rift_cleave-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 160`. It starts when the cast ends, about 4 s after it began.
+
+#### Details
+
+- **Who is hit:** any mob the boss may hit, including creative players (they take no damage). Friendly-fire settings apply.
+- **Starts when:** the target is within `range` + 6 blocks. The boss stands still and turns to face the target.
+- **Direction:** the line starts at the boss's feet and points at the target's position when the cast starts. It is horizontal and does not turn during the windup, even though the boss keeps looking at the target.
+- **Timing at the defaults:** windup about 2.8 s, the hit lands right after it, the cast ends about 1.2 s later (about 4 s in total).
+- **Hit shape:** an entity is hit if the middle of its body is within `width` blocks (measured in 3D) of the line, which sits 0.1 blocks above the floor, and it is between the boss and the end of the line. Because the vertical gap counts, an entity jumping high enough, or flying, is outside it. Only entities from 1 block below to 3 blocks above the line are checked.
+- **Once per cast:** each entity is hit at most once.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [earthquake](#earthquake)
+
+### `fear_burst`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+A Warden-style fear pulse. The boss **stops and gathers a growing ring** of soul particles, then releases a sonic burst around itself. Everything nearby takes a little magic damage, is pushed away, and gets Darkness, Weakness and Slowness.
+
+![Hit area](docs/wiki/images/fear_burst-area.svg)
+
+> [!TIP]
+> **How players beat it:** get outside the radius before the charge ends, or bring milk or a way to clear effects. The damage is small. The effects are the point.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `10.0` | 6 to 16 | Burst radius in blocks (a sphere around the boss). Raising it makes it harder to escape the burst. |
+| `damage` | `4.0` | 2 to 10 | Magic damage to each victim. Ability multipliers apply. `0` or less means effects and knockback only. |
+| `knockback` | `1.6` | 1 to 2.5 | Horizontal push away from the boss. A small upward push (0.25) is always added. |
+| `windupTicks` | `24` | 16 to 36 | Charge before the burst, about 2.4 s. This is the players' warning: lower is harder. `0` bursts on the first step. |
+| `darknessDuration` | `100` | 60 to 200 | Darkness I time in game ticks, so `100` is 5 s. `0` or less skips it. |
+| `weaknessDuration` | `120` | 60 to 200 | Weakness I time in game ticks, `120` is 6 s. `0` or less skips it. |
+| `slownessDuration` | `60` | 40 to 140 | Slowness II time in game ticks, `60` is 3 s. `0` or less skips it. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the charge starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.**
+
+```json
+{ "type": "fear_burst", "cooldownTicks": 180, "params": { "taunt": "&8Fear the dark." } }
+```
+
+**Light scare** for an early phase: small, short effects.
+
+```json
+{
+  "type": "fear_burst",
+  "cooldownTicks": 240,
+  "params": { "radius": 7, "windupTicks": 32, "darknessDuration": 60, "weaknessDuration": 60, "slownessDuration": 40 }
+}
+```
+
+**Dread** for the last phase: wide, fast, long effects.
+
+```json
+{
+  "type": "fear_burst",
+  "cooldownTicks": 130,
+  "params": {
+    "radius": 14, "damage": 8, "knockback": 2.0, "windupTicks": 18,
+    "darknessDuration": 160, "weaknessDuration": 160, "slownessDuration": 100
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/fear_burst-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 180`. It starts when the cast ends.
+
+#### Details
+
+- **Who is hit:** any mob the boss may hit, including creative players. Friendly-fire settings apply.
+- **Starts when:** the target is within `radius` + 4 blocks. The boss stands still while casting.
+- **Timing at the defaults:** the ring grows for about 2.4 s, the burst happens right after, and the cast ends about 0.8 s later (about 3.3 s in total).
+- **Effect durations are real game ticks.** They are not doubled by the half-speed rule.
+- **No line of sight needed:** walls do not block the burst.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [last_breath](#last_breath)
+
+### `last_breath`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+When the boss is badly hurt it **stops and channels** for several seconds while a ring of soul particles grows to the full blast radius. If the channel finishes, a huge blast hits everything in range with heavy magic damage, knockback and Wither. If players deal enough damage during the channel, it is cancelled.
+
+![Hit area](docs/wiki/images/last_breath-area.svg)
+
+> [!TIP]
+> **How players beat it:** burst the boss down during the channel. Losing `interruptDamage` health since the cast began cancels it with no blast. Otherwise get out of the radius before the channel ends.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `belowPercent` | `0.25` | 0.15 to 0.4 | Health fraction at or below which it can start. `0.25` is 25%. `1.0` or more means always. |
+| `channelTicks` | `80` | 50 to 120 | Channel time before the blast, about 8 s. Longer gives players more time to interrupt or run. `0` blasts on the first step. |
+| `radius` | `18.0` | 12 to 26 | Blast radius in blocks (a sphere around the boss). |
+| `damage` | `24.0` | 12 to 40 | Magic damage to each victim. Ability multipliers apply. `0` or less means no damage. |
+| `knockback` | `2.2` | 1 to 3 | Horizontal push away from the boss. A 0.45 upward push is always added. |
+| `interruptDamage` | `14.0` | 8 to 40 | Health the boss must lose during the channel to cancel it. Raising it makes the interrupt harder. `0` or less means it cannot be interrupted. |
+| `witherDuration` | `120` | 60 to 200 | Wither II time in game ticks, so `120` is 6 s. `0` or less means no Wither. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the channel starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.**
+
+```json
+{ "type": "last_breath", "cooldownTicks": 600, "params": { "taunt": "&4Witness my last breath!" } }
+```
+
+**Easy to stop** for a first fight at low health: long channel, small interrupt.
+
+```json
+{
+  "type": "last_breath",
+  "cooldownTicks": 800,
+  "params": { "belowPercent": 0.2, "channelTicks": 100, "interruptDamage": 9, "damage": 16 }
+}
+```
+
+**Final stand** for an enrage: short, huge and hard to interrupt.
+
+```json
+{
+  "type": "last_breath",
+  "cooldownTicks": 500,
+  "params": {
+    "belowPercent": 0.35, "channelTicks": 60, "radius": 24, "damage": 34,
+    "interruptDamage": 30, "witherDuration": 180
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/last_breath-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 600`. It starts when the ability ends, including when it was interrupted.
+
+#### Details
+
+- **Who is hit:** any mob the boss may hit, including creative players (they take no damage). Friendly-fire settings apply.
+- **Starts when:** the boss is at or below `belowPercent` health and the target is within `radius` + 8 blocks. The boss stands still and turns to face the target.
+- **Timing at the defaults:** the channel is about 8 s, the blast comes right after, and the ability ends about 1 s later.
+- **Interrupt rule:** each step the game compares the boss's health now with its health when the cast started. Any source counts, not only players, and healing offsets the loss. When the loss reaches `interruptDamage` the channel stops with a smoke puff. The cooldown still starts.
+- **Reaching it again:** because `belowPercent` is a health fraction, the boss will try again after the cooldown for as long as it stays low.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [fear_burst](#fear_burst)
+
+### `earthquake`
+
+![role: Area](https://img.shields.io/badge/role-Area-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: real ticks](https://img.shields.io/badge/timing-real%20ticks-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **stomps the ground**, then a crack races toward its target and **launches every player it passes under**. The aim locks when the stomp ends, so a player who reads the stomp can sidestep it. It is a good "move or get punished" attack for bosses that otherwise chase in melee.
+
+![Hit area](docs/wiki/images/earthquake-area.svg)
+
+> [!TIP]
+> **How players beat it:** watch for the stomp, then step sideways out of the line. The crack never turns once it starts.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `range` | `20` | 12 to 30 | How close the target must be before the boss starts the stomp. |
+| `length` | `16` | 10 to 30 | How far the crack travels, in blocks. It also stops early at walls taller than 1 block. |
+| `width` | `3` | 2 to 5 | Width of the danger strip. Players within half of it are hit. `2` needs good aim from the boss, `5` is hard to dodge. |
+| `speed` | `0.4` | 0.25 to 0.8 | Blocks the crack moves per tick. `0.4` crosses 16 blocks in 2 s; `0.8` is hard to outrun. At least `0.05`. |
+| `windupTicks` | `40` | 20 to 60 | The stomp before the crack moves: the player's warning. `40` is 2 s, `20` is 1 s (hard). At least 1. |
+| `damage` | `8` | 4 to 16 | Damage to each player hit, reduced by armor like a normal attack. Phase and variant multipliers apply. `0` makes it a pure knock-up. |
+| `launchPower` | `0.9` | 0.5 to 1.4 | How hard players are thrown up. They keep their sideways speed. Big values can cause fall damage. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the stomp starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test in your arena.
+
+```json
+{ "type": "earthquake", "cooldownTicks": 160, "params": { "taunt": "&6The ground splits!" } }
+```
+
+**Warning shot** for an early phase: slow, easy to read, low damage.
+
+```json
+{
+  "type": "earthquake",
+  "cooldownTicks": 200,
+  "params": { "windupTicks": 60, "speed": 0.3, "damage": 4 }
+}
+```
+
+**Enraged** for the last phase: short warning, fast, long and wide.
+
+```json
+{
+  "type": "earthquake",
+  "cooldownTicks": 100,
+  "params": {
+    "windupTicks": 20, "speed": 0.8, "length": 28, "width": 4,
+    "damage": 12, "launchPower": 1.2
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/earthquake-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 160`. This ability counts real ticks (`20` = 1 s), but `cooldownTicks` counts every 2nd tick like every ability, so `160` is about 16 s.
+
+#### Details
+
+- Hits survival and adventure players, each at most once per cast. Creative and spectator players, and anyone the boss's friendly-fire settings protect, are ignored.
+- The crack climbs 1-block steps and follows drops of up to 4 blocks. It stops at taller walls, deeper drops or unloaded chunks. No blocks are changed.
+- The boss stands still and does not attack until the crack ends.
+
+> [!WARNING]
+> The cast fails if the boss is not standing on the ground, for example while it swims or falls.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [bone_cage](#bone_cage)
+
+### `dodge`
+
+![role: Mobility](https://img.shields.io/badge/role-Mobility-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+After the boss takes damage it has a chance to **leap sideways** with a smoke afterimage. It makes the boss harder to pin down in melee, and it breaks up a player's combo.
+
+![Hit area](docs/wiki/images/dodge-area.svg)
+
+> [!TIP]
+> **How players beat it:** the dodge happens after the hit lands, so it does not avoid damage. Keep attacking, or use wide area hits and ranged abilities that still reach the boss after the hop.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `chance` | `0.3` | 0.2 to 0.7 | Chance to dodge after each health drop. Clamped to `0` to `1`. `0` never dodges, `1` always dodges when off cooldown. |
+| `distance` | `3.0` | 2 to 5 | Only used to pick a spot to test for solid ground, to the left or right of the boss. The hop itself is a fixed push, see Details. No clamp. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks, only when a dodge actually happens. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Dodges now and then.
+
+```json
+{"type": "dodge", "cooldownTicks": 60, "params": {"taunt": "&5Missed."}}
+```
+
+**Early phase:** rare and with a long gap.
+
+```json
+{"type": "dodge", "cooldownTicks": 80, "params": {"chance": 0.2}}
+```
+
+**Last phase:** frequent and quick to come back.
+
+```json
+{
+  "type": "dodge",
+  "cooldownTicks": 25,
+  "params": {
+    "chance": 0.65,
+    "distance": 3.5,
+    "taunt": "&5Too slow."
+  }
+}
 ```
 
 #### Details
 
+- Hits nothing and does no damage. Starts when the boss lost health since the last check, the cooldown is over, and a random roll under `chance` succeeds.
+- Left or right is picked at random each time.
+- The hop is always the same: a sideways push of 0.9 and a small lift. `distance` does not change how far the boss goes. It only decides which block is checked for ground.
+- If there is no solid block under the checked spot (a ledge or a hole), the boss does not dodge and no taunt is sent, but the cooldown still starts.
+- Any health loss triggers the roll, from any source. Healing does not. It is checked every step while the ability is off cooldown.
+- `cooldownTicks` (default `60` when left out) counts every second tick, so `25` is about 2.5 s.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [teleport](#teleport) · [charge](#charge)
+
+### `teleport`
+
+![role: Mobility](https://img.shields.io/badge/role-Mobility-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+When the target is far away, the boss vanishes in a purple burst and **reappears right behind it**, facing it. Use it to stop players from kiting a boss with a bow or from standing off at range.
+
+![Hit area](docs/wiki/images/teleport-area.svg)
+
+> [!TIP]
+> **How players beat it:** expect it when you keep your distance, and be ready to turn around. It does no damage by itself, so pair it with an attack ability and watch for that follow-up.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `minDistance` | `8.0` | 6 to 16 | The boss only teleports when the target is at least this far away (measured in 3D). Lower makes it jump more often. `0` or less means it can teleport at any range. |
+| `maxDistance` | `20.0` |  | Read from the config but not used. It changes nothing, the boss teleports from any distance above `minDistance`. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks. Only after a successful teleport, and then 40% of the time. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Blinks to far targets.
+
+```json
+{"type": "teleport", "cooldownTicks": 120, "params": {"taunt": "&5Behind you."}}
+```
+
+**Early phase:** only for very distant targets, rarely.
+
+```json
+{"type": "teleport", "cooldownTicks": 200, "params": {"minDistance": 14.0}}
+```
+
+**Last phase:** jumps often, even at medium range.
+
+```json
+{
+  "type": "teleport",
+  "cooldownTicks": 60,
+  "params": {
+    "minDistance": 6.0,
+    "taunt": "&5&lNo distance is safe."
+  }
+}
+```
+
+#### Details
+
+- Hits nothing and does no damage. It is instant with no windup. Starts when the target is at least `minDistance` blocks away (no upper limit).
+- The boss first tries a spot 2.5 blocks behind the target (the opposite way from where the target looks). If that spot is blocked it tries up to 10 random spots 2 to 5 blocks from the target.
+- A spot is valid when it has two free blocks of air, solid ground below, room for the boss's size, and is within 2 blocks below to 3 blocks above the target's feet.
+- After a successful jump the boss looks at the target.
+- `cooldownTicks` (default `60` when left out) counts every second tick, so `120` is about 12 s.
+
+> [!WARNING]
+> If no spot works, the boss stays where it is. The cooldown still starts, so a failed try costs the full cooldown.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [swap](#swap) · [charge](#charge) · [dodge](#dodge)
+
+### `charge`
+
+![role: Mobility](https://img.shields.io/badge/role-Mobility-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss stops and roars for about 1 s, then **dashes in a straight line** toward where the target was and damages and launches everything it touches. Use it to punish players who stand at medium distance.
+
+![Hit area](docs/wiki/images/charge-area.svg)
+
+> [!TIP]
+> **How players beat it:** sidestep during the 1 s roar. The dash line is fixed when the roar starts, so moving out of the line makes the boss miss.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `speed` | `1.5` | 1.0 to 2.5 | Dash speed. Each step the boss is pushed at `speed x 0.5` blocks, and the dash is timed from it. Higher means a faster, shorter dash in time. At least `0.1` (lower values are raised to it). |
+| `damage` | `15.0` | 8 to 24 | Damage to each entity hit, once per charge. Scaled by the phase and variant ability multipliers. |
+| `distance` | `10.0` | 6 to 16 | About how far the dash goes. Also sets the start range: the target must be 5 to `distance` + 5 blocks away. Values under 0 mean it never starts. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the roar starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test.
+
+```json
+{"type": "charge", "cooldownTicks": 120, "params": {"taunt": "&cRun!"}}
+```
+
+**Early phase:** slow, short and weak, easy to sidestep.
+
+```json
+{
+  "type": "charge",
+  "cooldownTicks": 160,
+  "params": {
+    "speed": 1.2,
+    "damage": 9.0,
+    "distance": 8.0
+  }
+}
+```
+
+**Last phase:** fast, far and heavy.
+
+```json
+{
+  "type": "charge",
+  "cooldownTicks": 80,
+  "params": {
+    "speed": 2.2,
+    "damage": 20.0,
+    "distance": 14.0
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/charge-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 120`, counted after the dash ends.
+
+#### Details
+
+- Hits any living entity the boss may hit that it touches (players and other mobs). Friendly-fire settings apply, see [Factions](#factions). Starts when the target is between 5 and `distance` + 5 blocks away.
+- Windup is a fixed 10 steps, about 1 s, where the boss is held in place. Then the dash lasts `distance / (speed x 0.5)` steps, limited to 5 to 30 steps (0.5 to 3 s). With the defaults that is 13 steps, about 1.3 s. During the dash the boss cannot steer or look elsewhere.
+- The direction is set at the start of the windup and never changes, even if the target moves. It aims in the horizontal plane of the target's position, not around obstacles.
+- The hit box is the boss's own box plus 0.8 blocks on every side. Each entity is hit once per charge.
+- Knockback is fixed: 1.5 away from the boss plus an upward 0.6.
+- When the dash ends the boss's sideways speed is cancelled.
+- `cooldownTicks` (default `60` when left out) starts after the dash. `120` is about 12 s.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [teleport](#teleport) · [slam](#slam) · [Movement](#movement)
+
+### `swap`
+
+![role: Mobility](https://img.shields.io/badge/role-Mobility-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss and its current target **swap positions** in a burst of portal particles. Use it to drag a player into the middle of the boss's area abilities, or to break up players who stay at range.
+
+![Hit area](docs/wiki/images/swap-area.svg)
+
+> [!TIP]
+> **How players beat it:** do not stand near an area attack's windup. The swap does no damage by itself, but you land where the boss was and the boss lands where you were.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `minDistance` | `3.0` | 2 to 6 | Does not swap if the target is closer than this (3D distance). `0` allows it at any close range. |
+| `maxDistance` | `20.0` | 12 to 30 | Does not swap if the target is farther than this. Raise it to catch players who snipe from range. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when a swap happens. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Swaps with targets 3 to 20 blocks away.
+
+```json
+{"type": "swap", "cooldownTicks": 90, "params": {"taunt": "&5&lSurprise!"}}
+```
+
+**Early phase:** rare, and only at medium range.
+
+```json
+{
+  "type": "swap",
+  "cooldownTicks": 200,
+  "params": {
+    "minDistance": 5.0,
+    "maxDistance": 14.0
+  }
+}
+```
+
+**Last phase:** frequent and long reach.
+
+```json
+{"type": "swap", "cooldownTicks": 60, "params": {"minDistance": 4.0, "maxDistance": 28.0}}
+```
+
+#### Details
+
+- Hits its current target (usually a player) by moving it. No damage. It is instant and the boss keeps moving and fighting afterwards. Starts when the target is between `minDistance` and `maxDistance` blocks away.
+- The swap is exact: the boss takes the target's position and the target takes the boss's old position. Nothing checks whether the boss's old spot is safe for the target.
+- If the boss would not fit at the target's spot (a large boss in a small gap), nothing happens, no taunt is sent, and the cooldown still starts.
+- Both spots get portal and smoke bursts and an Enderman sound at a lower and a higher pitch.
+- `cooldownTicks` (default `60` when left out) counts every second tick, so `90` is about 9 s.
+- It holds no locks, so it runs alongside other abilities and pairs well with a quick area attack.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [teleport](#teleport) · [pull](#pull) · [aoe_smash](#aoe_smash)
+
+### `phantom_dash`
+
+![role: Mobility](https://img.shields.io/badge/role-Mobility-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+After a short windup the boss **vanishes and reappears a few blocks away**, three times in a row. Each jump zigs to the opposite side of the last one. Players standing where the boss lands take a hit. The dash is a teleport, so nothing along the path is damaged.
+
+![Hit area](docs/wiki/images/phantom_dash-area.svg)
+
+> [!TIP]
+> **How players beat it:** do not stand where the boss will land. Each landing is a few blocks from the last one, in the general direction of the target. Players who are hit once are not hit again by the same cast.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `dashCount` | `3` | 2 to 5 | Number of dashes. More dashes cover more ground. `0` or less still does one dash. |
+| `dashDistance` | `4.0` | 3 to 7 | Distance of each dash, in blocks. A dash stops about a block short of a wall. |
+| `damage` | `8.0` | 4 to 14 | Damage to each player hit. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `delayBetweenDashes` | `8` | 4 to 14 | Pause between dashes, in steps. `8` is about 0.8 s. Short pauses are hard to read. `0` or less dashes on consecutive steps. |
+| `dashHitRadius` | `1.5` | 1 to 2.5 | Half-width of the hit box at each landing, in blocks (the box reaches from half a block below the boss's feet to 2.5 blocks above). |
+
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
+
+```json
+{ "type": "phantom_dash", "cooldownTicks": 120 }
+```
+
+**Short blink** for an early phase: two slow, weak dashes.
+
+```json
+{
+  "type": "phantom_dash",
+  "cooldownTicks": 180,
+  "params": { "dashCount": 2, "damage": 5, "delayBetweenDashes": 12 }
+}
+```
+
+**Shadow storm** for the last phase: many quick, long dashes.
+
+```json
+{
+  "type": "phantom_dash",
+  "cooldownTicks": 90,
+  "params": {
+    "dashCount": 5, "dashDistance": 5.5, "damage": 11,
+    "delayBetweenDashes": 5, "dashHitRadius": 2.0
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/phantom_dash-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 120`. It counts every 2nd tick, so `120` is about 12 s, and it starts after the last dash. At the defaults the whole cast is about 3 s.
+
+#### Details
+
+- Hits players only, not creative or spectator, standing near each landing spot. A player is hit at most once per cast.
+- Starts when the target is within 20 blocks. The boss stands still between dashes (it only moves by the dashes).
 - The windup is a fixed 10 steps (about 1 s), with a swirl of particles around the boss.
 - The first dash goes right after the windup. At the defaults the whole cast lasts about 3 s.
 - The direction of each dash is the line to the target, rotated randomly by up to 20 degrees, then pushed sideways. The side flips every dash, so the path zigzags. Each direction is chosen right after the previous dash lands, so the boss follows a moving target.
@@ -3516,124 +5464,1887 @@ After a short windup the boss vanishes and reappears a few blocks away, three ti
 - Damage is checked only at the landing. A trail of particles shows the path but does not hurt.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the last dash.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [teleport](#teleport), [blink_strike](#blink_strike), [charge](#charge)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [teleport](#teleport) · [blink_strike](#blink_strike) · [charge](#charge)
 
-### `potion_field`
+### `blink_strike`
 
-The boss winds up and lobs a purple potion at its target. Where it lands, a field of the chosen radius stays on the ground for many seconds. Players standing in it keep getting the chosen effect (Slowness by default). It can also deal a single hit of damage on landing.
+![role: Mobility](https://img.shields.io/badge/role-Mobility-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Move out of the circle and stay out. The potion does not hit players directly, only the ground, so a thrown potion that misses you still leaves the field. The effect fades a few seconds after you leave.
+The boss stops and a warning ring closes in on its target. After the windup it **teleports just behind the target** and slashes the spot where they stand.
 
-| | |
-|---|---|
-| Hits | Players only, not creative or spectator, inside the field |
-| Damage | Magic, ignores armor, only if `damage` is above 0 and only on landing. The effect itself works as normal. |
-| Boss while casting | Keeps moving and fighting, and looks at the target during the windup |
-| Starts when | The boss has a living target (no distance limit) |
+![Hit area](docs/wiki/images/blink_strike-area.svg)
+
+> [!TIP]
+> **How players beat it:** the ring follows the target until the strike, so you cannot walk out of it. Armor reduces the hit, so plan to absorb it. Other players can avoid it by staying out of the ring.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `effect` | `minecraft:slowness` | Effect id to apply, for example `minecraft:poison`, `minecraft:weakness`, `minecraft:wither`. An unknown or misspelt id falls back to Slowness with no warning. |
-| `amplifier` | `1` | Effect level minus one: `0` is level I, `1` is level II. Keep it at `0` or above. |
-| `effectDuration` | `100` | Length of each application, in real ticks. `100` is 5 s. |
-| `applyInterval` | `20` | Steps between applications while the field lasts. `20` is about 2 s. `0` or less applies it every step. |
-| `fieldDuration` | `200` | How long the field lasts after landing, in steps. `200` is about 20 s. |
-| `fieldRadius` | `5.0` | Radius of the field in blocks, measured as a sphere, and from 1 block below to 3 above the landing point. |
-| `damage` | `0.0` | One hit of damage to players already inside the field when the potion lands. `0` or less is none. Multiplied by the boss's ability damage scale. |
-| `throwSpeed` | `0.6` | Starting speed of the potion in blocks per step. Higher is a flatter, longer throw. |
-
-#### Example
-
-```json
-{ "type": "potion_field", "cooldownTicks": 120, "params": { "effect": "minecraft:poison", "amplifier": 0, "effectDuration": 80, "applyInterval": 20, "fieldDuration": 200, "fieldRadius": 6, "damage": 3 } }
-```
-
-#### Details
-
-- The windup is a fixed 20 steps (about 2 s). The potion is aimed at the target's lower body at that moment.
-- The potion is not a real item. It is a particle that flies in an arc (it loses 0.04 of vertical speed per step) until it is over a solid block. It does not hit players on the way.
-- Effects are applied for the first time `applyInterval` steps after landing, then repeated. Because `effectDuration` is counted in real ticks and `applyInterval` in steps (2 ticks each), the effect covers the gap only if `effectDuration` is at least twice `applyInterval`. The defaults (100 against 40) leave no gaps.
-- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the field vanishes.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [ranged_projectile](#ranged_projectile), [gravity_well](#gravity_well)
-
-### `singularity_cannon`
-
-The boss turns to face its target and charges a growing, spinning ring of light in front of itself. When the charge ends it fires a fast particle beam in a straight line. Every player the beam touches takes magic damage and is thrown along the beam. Players near the boss are slowed during the charge.
-
-**How players beat it:** The beam aims at where you stand the moment the charge ends and then flies straight. Step sideways during the last second of the charge, and get out of the 20 block slow zone if you can.
-
-| | |
-|---|---|
-| Hits | Players only, including creative players (they take no damage but are still pushed). Friendly-fire settings do not apply. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving and fighting, but turns to face the target during the charge |
-| Starts when | The boss has a living target, at any distance. `range` is only the beam length. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `chargeTime` | `30` | Charge before the beam, about 3 s. Use 1 or higher: `0` makes the charge animation divide by zero and stalls the server. |
-| `damage` | `25.0` | Magic damage to each player the beam touches, once per cast. Ability multipliers apply. `0` = push only. |
-| `range` | `20.0` | How far the beam travels before it ends in an explosion effect. `0` or less ends it after its first step. |
-| `beamWidth` | `1.2` | Half-size of the beam's hit box in blocks (a cube of this radius around the beam point). |
-| `beamSpeed` | `3.0` | Blocks the beam moves per step, so about 1.5 blocks per game tick (30 blocks per second). Must be above `0`: `0` or a negative value makes the beam never end and the ability never finishes. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `maxRange` | `18.0` | 10 to 28 | The target must be within this many blocks for the ability to start. |
+| `backstepDistance` | `2.2` | 1.5 to 4 | How far behind the target (the opposite way they are facing) the boss lands. |
+| `strikeRadius` | `2.8` | 2 to 4.5 | Radius of the strike around the target's position, in blocks. Raising it also catches nearby teammates. |
+| `damage` | `10.0` | 5 to 20 | Damage to each player hit, reduced by armor. Ability multipliers apply. |
+| `knockback` | `0.9` | 0.4 to 1.6 | Horizontal push away from where the boss lands. A 0.35 upward push is always added. |
+| `windupTicks` | `16` | 10 to 28 | Warning time before the strike, about 1.6 s. Lower gives the group less time to spread out. `0` strikes on the first step. |
 
 This ability has no `taunt` setting.
 
-#### Example
+#### Examples
+
+**Default.** The simplest useful entry.
 
 ```json
-{ "type": "singularity_cannon", "cooldownTicks": 180, "params": { "chargeTime": 30, "damage": 25, "range": 20, "beamWidth": 1.2 } }
+{ "type": "blink_strike", "cooldownTicks": 160 }
+```
+
+**Slow blink** for an early phase: long warning, light hit.
+
+```json
+{
+  "type": "blink_strike",
+  "cooldownTicks": 220,
+  "params": { "windupTicks": 24, "damage": 6, "strikeRadius": 2.2 }
+}
+```
+
+**Assassin** for the last phase: quick, wide and heavy.
+
+```json
+{
+  "type": "blink_strike",
+  "cooldownTicks": 110,
+  "params": { "windupTicks": 11, "damage": 16, "strikeRadius": 3.6, "knockback": 1.3, "maxRange": 24 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/blink_strike-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 160`. It starts when the cast ends, about 2.4 s after it began.
+
+#### Details
+
+- **Who is hit:** survival and adventure players near the target's position. Friendly-fire settings do not apply.
+- **While casting:** the boss stands still until it teleports.
+- **Aim follows the target:** during the whole windup the strike centre is the target's current position, and the boss lands behind them at the end. The strike hits the target (and anyone within `strikeRadius`, from 0.5 blocks below to 2.5 above) wherever they stand at that moment.
+- **Landing spot:** the boss looks for a safe, standable spot `backstepDistance` behind the target, up to 4 blocks up or down. If none, it tries 8 spots in a circle, and if all fail it stays where it is and the strike still happens.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [rift_cleave](#rift_cleave)
+
+### `wind_charge`
+
+![role: Mobility](https://img.shields.io/badge/role-Mobility-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: 1.20.1 differs](https://img.shields.io/badge/works%20on-1.20.1%20differs-d4a72c?style=flat-square)
+
+The boss **jumps high toward its target** and, when it lands, smashes the ground with a burst of wind. Everything close to the landing spot takes damage and is thrown up and away. The damage is set by this ability, not by the item the boss holds, so a boss can wield a mace for looks and hit for any amount.
+
+![Hit area](docs/wiki/images/wind_charge-area.svg)
+
+> [!TIP]
+> **How players beat it:** watch where the boss will come down and be more than `radius` blocks from that spot when it lands. The leap is short, so you can usually simply back away.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `damage` | `8.0` | 4 to 16 | Base damage on landing, reduced by armor. Ability multipliers apply. |
+| `fallDamagePerBlock` | `0.0` | 0 to 2 | Extra damage for each block the boss fell from the top of its leap to the landing. `0` means no bonus. |
+| `maxFallBonus` | `20.0` | 4 to 20 | Most extra damage the fall bonus can add. |
+| `radius` | `3.0` | 2.5 to 6 | Slam radius in blocks, measured from the boss. Bigger is harder to avoid. |
+| `knockback` | `1.1` | 0.6 to 1.8 | Horizontal push away from the boss. |
+| `launchPower` | `0.7` | 0.4 to 1.2 | Upward push on everything hit. Big values mean fall damage for players. |
+| `jumpPower` | `1.0` | 0.8 to 1.3 | Upward speed of the leap. Vanilla jump is about 0.42. Higher gives a longer hang time, so more warning. |
+| `horizontalSpeed` | `0.5` | 0.3 to 0.8 | Forward speed of the leap, in blocks per game tick at takeoff. It fades quickly in the air. |
+| `selfNoFallDamage` | `true` | | The boss takes no fall damage from the landing. |
+| `minRange` | `3.0` | 2 to 6 | The target must be at least this far for the ability to start. |
+| `maxRange` | `12.0` | 6 to 12 | The target must be no farther than this. Above about 8 the slam can land short, see Details. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the leap starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.**
+
+```json
+{ "type": "wind_charge", "cooldownTicks": 200, "params": { "taunt": "&bFeel the wind!" } }
+```
+
+**Hop** for an early phase: small slam, low damage.
+
+```json
+{
+  "type": "wind_charge",
+  "cooldownTicks": 260,
+  "params": { "damage": 5, "radius": 2.5, "knockback": 0.8, "launchPower": 0.5 }
+}
+```
+
+**Meteor leap** for the last phase: wide slam that grows with the fall.
+
+```json
+{
+  "type": "wind_charge",
+  "cooldownTicks": 140,
+  "params": {
+    "damage": 12, "fallDamagePerBlock": 1.0, "maxFallBonus": 8, "radius": 5,
+    "knockback": 1.5, "jumpPower": 1.2
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/wind_charge-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 200`. It starts when the boss lands.
+
+#### Details
+
+- **Who is hit:** any mob the boss may hit, including creative players (they take no damage). Friendly-fire settings apply.
+- **Starts when:** the boss is standing on the ground and the target is between `minRange` and `maxRange` blocks away. While leaping it cannot walk, turn or jump on its own until it lands.
+- **The leap:** at the defaults it lasts about 1.25 s, rises about 6 blocks and carries the boss about 5 blocks forward. Targets farther than that are not reached, so `maxRange` above about 8 makes the slam land short.
+- **The slam:** triggers on the first landing after the boss has been airborne for a moment. If the boss never lands, the ability gives up after about 10 s.
+- **Fall bonus:** `fallDamagePerBlock` x the blocks fallen from the highest point, capped at `maxFallBonus`.
+- **Hit shape:** every allowed entity whose position is within `radius` of the boss. Hit entities are pushed away with `knockback` and up with `launchPower`.
+- **Holding a real mace:** a mace in the boss's hand gets the normal vanilla smash on its own. The two are independent.
+
+> [!NOTE]
+> On 1.20.1 the wind particles and sound are different, because Minecraft 1.20.1 has no wind charge effects.
+
+---
+
+**Works on:** every version and loader, with the 1.20.1 effect difference above. **See also:** [Abilities](#abilities) · [Equipment](#equipment) · [Factions](#factions)
+
+### `pull`
+
+![role: Control](https://img.shields.io/badge/role-Control-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+Portal particles spiral inward and **every player in range is dragged toward the boss**, harder the farther out they are. It does no damage. Use it to force players into melee range or into another ability's area.
+
+![Hit area](docs/wiki/images/pull-area.svg)
+
+> [!TIP]
+> **How players beat it:** break line by moving or jumping away with speed, or use the pull deliberately to close in. Move toward the edge of the pull's radius early. The pull is strongest at the edge.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `10.0` | 6 to 16 | Size of the pull sphere in blocks. A bigger sphere catches players who thought they were safe at range. No clamp. |
+| `strength` | `0.8` | 0.4 to 1.5 | Pull force at the very edge of the radius, applied every step. Closer players are pulled with `strength x distance / radius`, so half as hard at half the radius. A negative value pushes players away. |
+| `duration` | `20` | 10 to 40 | How long it lasts: `20`, about 2 s. `0` or less makes it end at once. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when it starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Drags players in for 2 s.
+
+```json
+{"type": "pull", "cooldownTicks": 160, "params": {"taunt": "&5&lCome here!"}}
+```
+
+**Early phase:** short and gentle, easy to resist.
+
+```json
+{
+  "type": "pull",
+  "cooldownTicks": 200,
+  "params": {
+    "radius": 8.0,
+    "strength": 0.5,
+    "duration": 15
+  }
+}
+```
+
+**Last phase:** wide and strong, a setup for an area attack.
+
+```json
+{
+  "type": "pull",
+  "cooldownTicks": 140,
+  "params": {
+    "radius": 14.0,
+    "strength": 1.4,
+    "duration": 30
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/pull-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 160`, counted after the vortex ends.
+
+#### Details
+
+- Hits players only (including creative mode), inside a sphere of `radius` blocks around the boss's feet. Does no damage. Starts when the boss has a living target (any distance).
+- Players closer than 1.5 blocks to the boss are not pulled any more, so they do not get stuck inside it.
+- The pull has a small upward part (30% of the vertical direction to the boss's chest).
+- At the end, an implosion burst of portal particles and an Enderman sound play.
+- Other mobs are not pulled.
+- `cooldownTicks` (default `60` when left out) starts when the vortex ends. `160` is about 16 s.
+- It holds no locks, so it runs alongside other abilities, which is what makes it a good setup for [aoe_smash](#aoe_smash) or [melee_slash](#melee_slash).
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [swap](#swap) · [aoe_smash](#aoe_smash) · [shockwave](#shockwave)
+
+### `freeze`
+
+![role: Control](https://img.shields.io/badge/role-Control-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: players and mobs](https://img.shields.io/badge/hits-players%20and%20mobs-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **freezes every target close to it** the moment the cast starts. Frozen targets get the frost overlay and the vanilla freezing slowdown for the whole duration, while the boss keeps moving and fighting. Use it to set up a follow-up attack: a slowed player is easy to hit.
+
+![Hit area](docs/wiki/images/freeze-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay outside `radius` when the cast starts. Targets are picked once at the start, so running away afterwards does not free you. A target that dies stops being tracked.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `duration` | `60` | 40 to 120 | How long the freeze is held, in steps. `60` is about 6 s. Longer holds are brutal. At `0` or less the ability ends after its first step, but targets are still picked and the sound and particles still play. |
+| `intensity` | `140` | 100 to 140 | The frozen-tick value written to every frozen target each step. `140` is the vanilla "fully frozen" level (frost overlay, slowdown and freeze damage). Lower values give a weaker slowdown and no freeze damage. At least `1`, lower values are raised to `1`. |
+| `radius` | `8.0` | 5 to 14 | Blocks around the boss. Used both to start the ability (the boss's target must be inside it) and to pick who gets frozen. Bigger means fewer places to hide. No clamp. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks. Only sent if at least one target was frozen. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test in your arena.
+
+```json
+{ "type": "freeze", "cooldownTicks": 120, "params": { "taunt": "&b&lTime... stops." } }
+```
+
+**Short chill** for an early phase: small radius, brief hold.
+
+```json
+{
+  "type": "freeze",
+  "cooldownTicks": 200,
+  "params": { "duration": 40, "radius": 6.0, "intensity": 100 }
+}
+```
+
+**Deep freeze** for the last phase: wide, long, fully frozen.
+
+```json
+{
+  "type": "freeze",
+  "cooldownTicks": 100,
+  "params": { "duration": 100, "radius": 12.0, "intensity": 140 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/freeze-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 120`. It counts every 2nd tick, so `120` is about 12 s, and it starts after the freeze ends.
+
+#### Details
+
+- Targets are captured once when the ability starts: every living entity the boss may hit inside the sphere of `radius`, including the boss's current target. Friendly-fire settings apply.
+- If nobody is found, the ability still runs its full `duration` doing nothing, then goes on cooldown. No taunt, no sound.
+- Each step the frozen value is set again on every living target. Snowflake particles show who is frozen.
+- If `duration` is more than 20, a glass-break sound plays 20 steps (about 2 s) before the end.
+- The ability does no damage itself. The frozen state can cause the small vanilla freeze damage.
+- The goal holds no movement or look locks, so it runs alongside other abilities.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the freeze ends.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [ice_crystal](#ice_crystal) · [pull](#pull)
+
+### `ice_crystal`
+
+![role: Control](https://img.shields.io/badge/role-Control-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss stops and gathers frost for a moment. Then **a six-armed snowflake of crystals bursts out** around it. Every player inside the area takes damage and is slowed. Players close to the boss are nearly frozen in place for a moment.
+
+![Hit area](docs/wiki/images/ice_crystal-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay outside `radius` when the windup ends, or stand outside `centerRadius` to only take the slow. Breaking line of sight does not help, only distance does. The blast lands once at the end of the windup, so you can dodge it by leaving before then.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `10.0` | 6 to 14 | Half-width of the square hit area, in blocks (3 blocks up, 2 down). Also sets the start distance (`radius` + 4). |
+| `centerRadius` | `4.0` | 2 to 6 | Players within this distance of the boss get the hard freeze instead of the plain slow. Bigger punishes melee more. |
+| `damage` | `8.0` | 4 to 14 | Damage to every player hit. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `slowDuration` | `60` | 40 to 100 | Slowness IV on players outside `centerRadius`, in real ticks. `60` is 3 s. At least `1`, lower values are raised to `1`. |
+| `freezeDuration` | `30` | 20 to 60 | Slowness VIII and Mining Fatigue III on players inside `centerRadius`, in real ticks. `30` is 1.5 s. At least `1`, lower values are raised to `1`. |
+| `windupTicks` | `15` | 10 to 25 | Windup before the burst, in steps. `15` is about 1.5 s. This is the player's warning. `0` or less bursts on the first step. |
+| `duration` | `100` | 40 to 120 | How long the crystals stay after the burst, in steps. `100` is about 10 s. Only visual, but the boss stays locked for this time. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** A good first version to test in your arena.
+
+```json
+{ "type": "ice_crystal", "cooldownTicks": 220, "params": { "taunt": "&bFrost takes you." } }
+```
+
+**Light frost** for an early phase: small, slow warning, short lock.
+
+```json
+{
+  "type": "ice_crystal",
+  "cooldownTicks": 260,
+  "params": { "radius": 7, "damage": 5, "windupTicks": 22, "duration": 50 }
+}
+```
+
+**Deep winter** for the last phase: wide and long effects.
+
+```json
+{
+  "type": "ice_crystal",
+  "cooldownTicks": 180,
+  "params": {
+    "radius": 12, "centerRadius": 5, "damage": 11,
+    "slowDuration": 90, "freezeDuration": 50, "windupTicks": 12
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/ice_crystal-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 220`. It counts every 2nd tick, so `220` is about 22 s, and it starts after the cast ends.
+
+#### Details
+
+- Hits players only, not creative or spectator.
+- Starts when the target is within `radius` + 4 blocks. The boss stands still for the windup and the whole crystal duration.
+- Damage and effects are applied once, at the end of the windup. The crystals that follow are only particles and do not hurt.
+- Inner players also lose their horizontal speed at that moment. Falling or rising speed is kept.
+- The hit area is a box around the boss, not a circle, so the corners reach farther than `radius`. `centerRadius` is a true distance.
+- The boss is locked in place for the windup plus `duration`. At the defaults that is about 11.5 s of standing still, so a shorter `duration` makes the boss less passive.
+- A glass-break sound ends the cast.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the cast ends.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [freeze](#freeze) · [shockwave](#shockwave)
+
+### `gravity_well`
+
+![role: Control](https://img.shields.io/badge/role-Control-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+A funnel of portal particles forms around the boss. Players inside it **float upward with Levitation and are dragged toward the boss**. When it ends, the Levitation runs out and they fall, taking fall damage and optional impact damage.
+
+![Hit area](docs/wiki/images/gravity_well-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay outside the radius, or fight your way out of the pull. Bring Slow Falling or water for the drop.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `8.0` | 5 to 14 | Well radius in blocks (a sphere around the boss). The cast starts when the target is within this plus 6. |
+| `pullStrength` | `0.5` | 0.2 to 1.5 | Horizontal pull toward the boss. Each step adds `pullStrength x 0.15` to the player's speed. `0` means no pull. |
+| `levitationAmplifier` | `2` | 1 to 4 | Levitation level minus 1. `2` is Levitation III. Higher lifts faster and higher, so the fall hurts more. |
+| `duration` | `50` | 30 to 80 | How long the well lasts, about 5 s. Longer means a higher lift and a bigger fall. `0` or less ends it after one step. |
+| `impactDamage` | `0.0` | 0 to 10 | Magic damage when the well ends. `0` or less means none. Ability multipliers apply. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Fall damage only.
+
+```json
+{ "type": "gravity_well", "cooldownTicks": 260, "params": { "taunt": "&dGravity bends to me." } }
+```
+
+**Light lift** for an early phase: short and gentle.
+
+```json
+{
+  "type": "gravity_well",
+  "cooldownTicks": 320,
+  "params": { "radius": 6, "duration": 35, "levitationAmplifier": 1, "pullStrength": 0.3 }
+}
+```
+
+**Crushing well** for the last phase: wide, strong pull, with impact damage.
+
+```json
+{
+  "type": "gravity_well",
+  "cooldownTicks": 200,
+  "params": { "radius": 11, "duration": 70, "levitationAmplifier": 3, "pullStrength": 1.0, "impactDamage": 8 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/gravity_well-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 260`. It starts when the well ends. Players fall about half a second after it ends.
+
+#### Details
+
+- **Who is hit:** survival and adventure players within `radius` of the boss. Friendly-fire settings do not apply. The fall is normal fall damage.
+- **Starts when:** the target is within `radius` + 6 blocks. The boss keeps moving and fighting, and the well moves with it.
+- **Pull:** players already within 1 block of the boss horizontally are not pulled. The pull is gentle at the default strength.
+- **Levitation:** it is re-applied every step with a 12 tick (0.6 s) length so it ends right after the well does.
+- **Impact:** `impactDamage` hits players within `radius` of the boss when the well ends, even if the ability was cut short by a phase change.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [soul_tether](#soul_tether)
+
+### `soul_tether`
+
+![role: Control](https://img.shields.io/badge/role-Control-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **ties soul chains to the nearest players**. Each chain pulls the player toward the boss and pulses damage. If a player gets too far away, the chain snaps, hurts them and yanks them back.
+
+![Hit area](docs/wiki/images/soul_tether-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay close to the boss, inside `breakDistance`. Be careful at the start: any player already farther than `breakDistance` is snapped immediately.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `targetRadius` | `22.0` | 12 to 24 | Players are chosen from a box this many blocks out from the boss in every direction (a cube, not a sphere). |
+| `breakDistance` | `16.0` | 10 to 24 | A tethered player at or beyond this distance from the boss snaps the chain. Lower keeps players on a short leash. Values under 1 are treated as 1 in the pull formula. |
+| `pullStrength` | `0.16` | 0.08 to 0.35 | Pull toward the boss each step, scaled up to this at `breakDistance`. `0` means no pull. |
+| `pulseDamage` | `2.0` | 1 to 5 | Magic damage per pulse. `0` or less means no pulses. |
+| `snapDamage` | `8.0` | 4 to 16 | Magic damage when a chain snaps. |
+| `durationTicks` | `90` | 60 to 140 | How long the tether lasts, about 9 s. |
+| `damageInterval` | `20` | 10 to 30 | Time between pulses, about 2 s. `0` or less means no pulses. |
+| `maxTargets` | `2` | 1 to 4 | How many players are tied: the nearest ones. At least 1. |
+
+This ability has no `taunt` setting.
+
+#### Examples
+
+**Default.** Mind the trap in Details: set `targetRadius` at or below `breakDistance` if you do not want instant snaps.
+
+```json
+{ "type": "soul_tether", "cooldownTicks": 240 }
+```
+
+**Gentle leash** for an early phase: no instant snaps, short and soft.
+
+```json
+{
+  "type": "soul_tether",
+  "cooldownTicks": 300,
+  "params": { "targetRadius": 16, "breakDistance": 16, "durationTicks": 70, "pulseDamage": 1, "snapDamage": 5 }
+}
+```
+
+**Iron chains** for the last phase: many targets, short leash, big snap.
+
+```json
+{
+  "type": "soul_tether",
+  "cooldownTicks": 200,
+  "params": {
+    "targetRadius": 20, "maxTargets": 4, "breakDistance": 12, "pullStrength": 0.25,
+    "pulseDamage": 3, "snapDamage": 12, "durationTicks": 120, "damageInterval": 15
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/soul_tether-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 240`. It starts when the ability ends, which can be earlier than 9 s if every tethered player is gone or snapped.
+
+#### Details
+
+- **Who is hit:** survival and adventure players tied to the boss. Friendly-fire settings do not apply.
+- **Starts when:** the boss has a living target and at least one survival or adventure player is within `targetRadius`. The boss keeps moving and fighting.
+- **Timing at the defaults:** it lasts about 9 s with a pulse about every 2 s. The ability ends early if every tethered player is gone or snapped.
+- **Pull:** each step the player is pushed toward the boss horizontally by `pullStrength` times `distance / breakDistance` (at most 1).
+- **Snap:** the player takes `snapDamage`, is thrown toward the boss (1.1 horizontal, 0.45 up) and is released from the tether. Chains that last the whole duration do not snap on expiry.
+- **Dropped players:** a player who dies or goes creative or spectator is released.
+
+> [!WARNING]
+> `targetRadius` (22) is larger than `breakDistance` (16) by default, so players between 16 and 22 blocks away snap at once. Raise `breakDistance` or lower `targetRadius` if you do not want that.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [gravity_well](#gravity_well) · [Factions](#factions)
+
+### `bone_cage`
+
+![role: Control](https://img.shields.io/badge/role-Control-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: real ticks](https://img.shields.io/badge/timing-real%20ticks-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **traps players in a ring of bone particles** around the spot where they stood when it was cast. The cage does not follow them. Caged players are slowed, and anyone who walks, sprints, pearls or is knocked past the wall is pushed back inside and hurt.
+
+![Hit area](docs/wiki/images/bone_cage-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay inside and fight. Crossing the wall only costs health. The boss can walk in and out, so it can be hit from inside. Wait for the cage to expire.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `range` | `16.0` | 10 to 28 | Players within this many blocks of the boss can be caged. |
+| `radius` | `2.5` | 2 to 5 | Cage radius in blocks. A small cage pins the player in place, a large one lets them move. At least 1. |
+| `durationTicks` | `80` | 40 to 160 | How long the cages last, real ticks, so `80` is 4 s. At least 1. |
+| `wallDamage` | `4.0` | 2 to 8 | Magic damage each time a player is pushed back in, at most once per 10 ticks per player. Ability multipliers apply. `0` means none. |
+| `slowness` | `1` | 0 to 2 | Slowness level minus 1. `0` is Slowness I, `1` is Slowness II. Below `0` means no slowness. |
+| `maxTargets` | `1` | 1 to 4 | Players caged per cast. The boss's target first, then the nearest. At least 1. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when it casts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.**
+
+```json
+{ "type": "bone_cage", "cooldownTicks": 220, "params": { "taunt": "&fNo escape." } }
+```
+
+**Loose pen** for an early phase: short, roomy, weak wall.
+
+```json
+{
+  "type": "bone_cage",
+  "cooldownTicks": 280,
+  "params": { "radius": 4, "durationTicks": 60, "wallDamage": 2, "slowness": 0 }
+}
+```
+
+**Prison** for the last phase: several players, long, tight and painful.
+
+```json
+{
+  "type": "bone_cage",
+  "cooldownTicks": 180,
+  "params": { "maxTargets": 3, "radius": 2, "durationTicks": 120, "wallDamage": 7, "slowness": 2 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/bone_cage-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 220`. This ability counts real ticks (`20` = 1 s), but `cooldownTicks` counts every 2nd tick like every ability, so `220` is about 22 s. The cooldown starts when the cages end.
+
+#### Details
+
+- **Who is hit:** survival and adventure players, up to `maxTargets` per cast. Friendly-fire settings apply.
+- **Starts when:** a survival or adventure player is within `range` blocks. The boss does not need a target. It keeps moving and fighting, and walks in and out of the cage freely.
+- **Real ticks:** `durationTicks` counts real game ticks, so `20` is 1 s. The usual doubling does not apply.
+- **No height limit:** the particles stop about 3 blocks up, but the wall has no height limit, so jumping or flying does not get you out.
+- **Pushing back:** a player outside the wall is moved back just inside it and loses their outward speed. A player on a mount is dismounted.
+- **Early release:** a cage breaks if its player dies, logs out, changes dimension, or switches to creative or spectator. All cages break when the boss dies or the time runs out.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [soul_tether](#soul_tether) · [Factions](#factions)
+
+### `shield`
+
+![role: Defense](https://img.shields.io/badge/role-Defense-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+A glowing ring of end-rod sparks appears around the boss and **most incoming damage is cut** for a while. It only works once the boss is below 60% health, so it is a defence for the second half of a fight.
+
+![Hit area](docs/wiki/images/shield-area.svg)
+
+> [!TIP]
+> **How players beat it:** wait it out or switch to something else (minions, positioning) while the sparks are up, then spend your burst damage when the ring breaks.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `durationTicks` | `60` | 40 to 100 | How long the shield lasts: `60`, about 6 s. Longer means a longer wait for players. `0` or less ends it right away. |
+| `damageReduction` | `0.8` | 0.4 to 0.9 | Share of damage removed, from `0` to `1` (values outside are clamped). `0.8` means players deal 20% of normal damage, `1` makes the boss take no damage. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the shield goes up. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Raises a shield below 60% health.
+
+```json
+{"type": "shield", "cooldownTicks": 200, "params": {"taunt": "&bYour blows are nothing!"}}
+```
+
+**Early phase:** short and weak, with a long gap.
+
+```json
+{
+  "type": "shield",
+  "cooldownTicks": 300,
+  "params": {
+    "durationTicks": 40,
+    "damageReduction": 0.5
+  }
+}
+```
+
+**Last phase:** long and strong, back quickly.
+
+```json
+{
+  "type": "shield",
+  "cooldownTicks": 160,
+  "params": {
+    "durationTicks": 100,
+    "damageReduction": 0.9
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/shield-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 200`. After the shield ends the full cooldown counts before the next one.
+
+#### Details
+
+- Hits nothing and does no damage, it only protects the boss. Starts when the boss is below 60% of its maximum health (fixed, not configurable) and the cooldown is over.
+- The first shield is not instant: the cooldown starts at half of `cooldownTicks`. With `200` that is about 10 s into the fight (or after a phase change, which rebuilds the abilities).
+- After the shield ends, the full `cooldownTicks` counts before the next one (`200` is about 20 s). It only comes back if health is still under 60%.
+- The reduction is applied after damage protection and adaptation rules (see [Damage Protection](#damage-protection)) as one more multiplier, and applies to every damage source.
+- It is separate from the [Phases](#phases) shield phase with pylons.
+- It holds no locks, so it runs alongside other abilities.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [heal](#heal-1) · [Damage Protection](#damage-protection) · [Phases](#shield-phase-pylons)
+
+### `heal`
+
+![role: Defense](https://img.shields.io/badge/role-Defense-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss glows with hearts and green sparkles for about 3 s and **regains health**. It only starts once the boss is at or below a health percentage you set. Use it as a comeback mechanic that players can beat by dealing enough damage during the channel.
+
+![Hit area](docs/wiki/images/heal-area.svg)
+
+> [!TIP]
+> **How players beat it:** burst the boss down during the 3 s channel so the healing cannot catch up, or stagger your damage so it has to heal while you still outpace it.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `amount` | `30.0` | 20 to 100 | Total health restored over the channel, in health points (2 per heart). Health stops at the boss's maximum. Values below `0` are raised to `0`. |
+| `belowPercent` | `0.3` | 0.2 to 0.5 | Health fraction at or below which it can start, `0` to `1`. `0.3` means 30%. `1` or more means it can start at any health. |
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks when the channel starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Heals when below 30%.
+
+```json
+{"type": "heal", "cooldownTicks": 400, "params": {"taunt": "&aI will not fall!"}}
+```
+
+**Early phase:** a small heal that only triggers when low.
+
+```json
+{"type": "heal", "cooldownTicks": 600, "params": {"amount": 25.0, "belowPercent": 0.2}}
+```
+
+**Last phase:** a big heal that starts earlier.
+
+```json
+{
+  "type": "heal",
+  "cooldownTicks": 400,
+  "params": {
+    "amount": 80.0,
+    "belowPercent": 0.4,
+    "taunt": "&a&lThe light mends me!"
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/heal-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 400`. The first heal also waits for one full cooldown after the fight or phase starts.
+
+#### Details
+
+- Hits nothing and does no damage, it only heals the boss. Starts when the boss is at or below `belowPercent` of its maximum health and the cooldown is over.
+- The channel is fixed at 30 steps, about 3 s. `amount / 30` is restored every step.
+- The first heal cannot happen until a full `cooldownTicks` has passed since the fight (or phase) started: `400` is about 40 s. After a heal, the same full cooldown counts again. A phase change rebuilds the abilities, so the timer starts over.
+- The channel always completes, even if the boss goes back above `belowPercent` while healing.
+- Healing counts as normal healing for other abilities that watch health (for example [dodge](#dodge) ignores heals, and `cleanse` is separate).
+- It holds no locks, so it runs alongside other abilities.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [shield](#shield) · [Phases](#phases)
+
+### `guardian_shield`
+
+![role: Defense](https://img.shields.io/badge/role-Defense-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+For a long stretch the boss is ringed by cyan particles. Whenever a player damages it, the boss **answers at once with a magic bolt** that hurts that player and knocks them back. The shield does not reduce the damage the boss takes.
+
+![Hit area](docs/wiki/images/guardian_shield-area.svg)
+
+> [!TIP]
+> **How players beat it:** hit it less often with bigger blows, or let the shield run out. The counter fires per hit and from any distance, so ranged attackers are countered too. Creative players are ignored.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `counterDamage` | `12.0` | 4 to 16 | Damage dealt to the attacker per counter. It ignores armor. Multiplied by the boss's ability damage scale. Every hit pays this, so keep it modest. |
+| `counterKnockback` | `2.0` | 1 to 3 | Sideways push away from the boss. The player is also lifted by 0.4. |
+| `counterWindow` | `10` | 4 to 20 | How recent the hit must be for a counter, in real ticks. `10` is 0.5 s. The ability checks every second tick, so values below `2` can miss hits. |
+| `shieldRadius` | `1.5` | 1 to 3 | Radius of the particle ring, in blocks. Visual only. |
+| `duration` | `300` | 100 to 400 | How long the shield stays up, in steps. `300` is about 30 s. A short shield is a window, a long one is a whole fight rule. |
+
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
+
+```json
+{ "type": "guardian_shield", "cooldownTicks": 300 }
+```
+
+**Light thorns** for an early phase: short and gentle.
+
+```json
+{
+  "type": "guardian_shield",
+  "cooldownTicks": 400,
+  "params": { "counterDamage": 5, "counterKnockback": 1.0, "duration": 120 }
+}
+```
+
+**Punishing aura** for the last phase: long, heavy and a big push.
+
+```json
+{
+  "type": "guardian_shield",
+  "cooldownTicks": 200,
+  "params": { "counterDamage": 15, "counterKnockback": 2.8, "duration": 380 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/guardian_shield-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 300`. It counts every 2nd tick, so `300` is about 30 s, and it starts after the shield ends.
+
+#### Details
+
+- Hits the player who last hit the boss (survival or adventure), at any distance.
+- Starts when the boss has a target. The boss keeps moving and fighting.
+- A hit counts if it reached the boss's health after the shield phase and damage protection checked it. Hits those systems fully block do not trigger a counter.
+- The attacker is the player who caused the damage, so arrows and other projectiles count.
+- The boss answers each hit once. Two hits in the same game tick count as one.
+- A line of enchant particles shows the counter. The ability holds no movement or look locks, so it runs alongside other abilities.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the shield ends.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [shield](#shield) · [Damage Protection](#damage-protection)
+
+### `mirror_image`
+
+![role: Defense](https://img.shields.io/badge/role-Defense-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **turns invisible** and a ring of decoy spots, shown only as particles, appears around it. At regular intervals it teleports to one of those spots and a new ring forms. When the ability ends it reappears with a flash and can hurt players standing next to it.
+
+![Hit area](docs/wiki/images/mirror_image-area.svg)
+
+> [!TIP]
+> **How players beat it:** watch for the particle ring and the boss's teleport sound, and stay out of `reappearRadius` when the time runs out. The decoys are only particles, so hitting them does nothing.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `cloneCount` | `4` | 3 to 8 | Number of decoy spots in the ring. More spots make the next teleport harder to guess. At least 1. |
+| `radius` | `5.0` | 3 to 9 | Ring size in blocks. Each spot is placed at 0.75 to 1.1 times this distance from the boss. |
+| `duration` | `100` | 60 to 160 | How long the ability lasts, about 10 s. Longer means a longer stretch where players cannot see the boss. `0` or less ends it after one step. |
+| `swapInterval` | `25` | 15 to 40 | Time between teleports, about 2.5 s. Lower means more frequent jumps. `0` or less means the boss never teleports. |
+| `invisibility` | `true` | | Make the boss invisible for the whole ability. `false` keeps it visible. |
+| `reappearDamage` | `0.0` | 0 to 14 | Magic damage dealt when the boss reappears. `0` or less means no damage. Ability multipliers apply. |
+| `reappearRadius` | `3.0` | 2 to 6 | Blast radius around the boss when it reappears, in blocks. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Pure confusion, no damage.
+
+```json
+{ "type": "mirror_image", "cooldownTicks": 300, "params": { "taunt": "&dWhich one is me?" } }
+```
+
+**Short trick** for an early phase: few decoys, short.
+
+```json
+{
+  "type": "mirror_image",
+  "cooldownTicks": 360,
+  "params": { "cloneCount": 3, "duration": 70, "swapInterval": 35 }
+}
+```
+
+**Deadly reappearance** for the last phase: fast jumps, then a blast.
+
+```json
+{
+  "type": "mirror_image",
+  "cooldownTicks": 240,
+  "params": {
+    "cloneCount": 6, "radius": 7, "duration": 120, "swapInterval": 18,
+    "reappearDamage": 12, "reappearRadius": 5
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/mirror_image-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 300`. It starts when the ability ends. The boss teleports at about 2.5, 5, 7.5 and 10 s.
+
+#### Details
+
+- **Who is hit:** only the reappear blast, which hits survival and adventure players (no creative or spectator). Friendly-fire settings do not apply.
+- **Starts when:** the target is within 24 blocks (fixed). The boss keeps moving and fighting while it casts.
+- **Invisibility:** it lasts for the whole ability and is removed when it ends, even if the ability is cut short.
+- **Decoy spots:** they are fixed points around where the boss stood at the start and after each teleport, at the boss's own height. There is no floor check, so the boss can land in mid-air and fall. After each teleport, or a skipped one, a new ring is made around the boss.
+- **Skipped teleports:** if the boss would not fit at the chosen spot (a wall is in the way), it stays where it is.
+- **Reappear:** the blast hits players within `reappearRadius` of the boss in a sphere.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [shadow_clone](#shadow_clone)
+
+### `cleanse`
+
+![role: Defense](https://img.shields.io/badge/role-Defense-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **removes every bad status effect from itself**, then ignores any new ones for a short time. Use it against fights where players lean on poison, Slowness, Weakness or similar potions.
+
+![Hit area](docs/wiki/images/cleanse-area.svg)
+
+> [!TIP]
+> **How players beat it:** do not rely on one long debuff. Time your effects for when the immunity has ended, or when the cleanse is on cooldown.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `resistTicks` | `60` | 20 to 120 | How long the boss ignores new harmful effects after a cleanse, in real game ticks. `60` is 3 s. Longer makes debuff builds useless for longer. `0` or less means no immunity window. |
+| `requireDebuff` | `true` | | `true`: only cleanse when the boss has an effect to remove, so the cooldown is not wasted. `false`: cleanse every time the cooldown ends. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the boss cleanses. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.**
+
+```json
+{ "type": "cleanse", "cooldownTicks": 200, "params": { "taunt": "&fYour poisons mean nothing." } }
+```
+
+**Slow to react** for an early phase: long cooldown and a short immunity.
+
+```json
+{ "type": "cleanse", "cooldownTicks": 400, "params": { "resistTicks": 30 } }
+```
+
+**Untouchable** for the last phase: quick cooldown and a long immunity.
+
+```json
+{ "type": "cleanse", "cooldownTicks": 120, "params": { "resistTicks": 100 } }
 ```
 
 #### Details
 
-- **Charge:** `30` is about 3 s. The boss turns to its target the whole time (full speed turning).
-- **Slow zone:** every 10 steps (about 1 s) the boss gives Slowness II for about 0.75 s to every survival or adventure player within a fixed 20 blocks of it. This radius does not depend on `range`. Creative and spectator players are not slowed.
-- **Aim:** the direction is locked at the end of the charge, at the target's body height. If the target is gone, it fires along the boss's look direction.
-- **Beam:** it starts at the boss's chest, moves `beamSpeed` blocks per step and passes through blocks. At the defaults it covers 20 blocks in about 0.7 s.
-- **Hits:** each player is hit once per cast. A hit pushes the player forward along the beam at speed 2 with a small upward push (30% of the beam's vertical part).
-- **Cooldown:** starts when the beam ends.
+- **Who it affects:** only the boss itself. It is not a cast: it is instant and locks nothing.
+- **Starts when:** off cooldown and (with the default `requireDebuff`) the boss has at least one harmful effect. It does not need a target.
+- **What counts as harmful:** every effect that is not beneficial. Neutral effects such as Glowing are removed too, and blocked while the immunity lasts. Beneficial effects (Regeneration, Resistance, Invisibility from [mirror_image](#mirror_image)) are kept.
+- **With `requireDebuff` true** the cleanse fires the moment a harmful effect lands, as soon as its cooldown is over.
+- **Cooldown:** `cooldownTicks` counts about 2 game ticks per unit, so `200` is about 20 s. It starts at each cleanse. `resistTicks` is real ticks and does not follow that rule.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [Phases](#phases), [Factions](#factions)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [adaptation](#adaptation)
 
-### `domain`
+### `second_wind`
 
-The domain is the boss's ultimate. It seals a sphere of dark particles around the spot where the boss stands, and the players inside are trapped in it. Outsiders cannot enter, and trapped players are dragged back if they try to leave. While it lasts, the boss moves faster and can run its own list of attacks (`attacks`). When it ends, a break sound plays and the boss goes back to its normal abilities.
+![role: Defense](https://img.shields.io/badge/role-Defense-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
 
-**How players beat it:** Kill the boss, or survive until the time runs out. Stay inside the sphere and close together, and learn the attacks in the list. Players who were outside when it started cannot come in to help.
+While armed, the boss **survives the next hit that would have left it at 1 health or less**. The hit is cancelled, the boss jumps back to a fraction of its max health, and it gets a short burst of Regeneration and Resistance with a totem effect. After that it needs a while to arm again.
 
-| | |
-|---|---|
-| Hits | Survival and adventure players. Trapped players are hurt if they stray, outsiders if they push in. Friendly-fire settings do not apply. |
-| Damage | Magic, ignores armor (the `pushDamage` and `pullDamage` walls). Attacks in `attacks` deal their own damage. |
-| Boss while casting | Keeps moving and fighting, faster (`domainSpeed`) |
-| Starts when | The boss has a living target and the domain is not on its own cooldown |
+![Hit area](docs/wiki/images/second_wind-area.svg)
+
+> [!TIP]
+> **How players beat it:** expect the boss to come back once. Save damage cooldowns and keep pressure on after the revive, while Resistance lasts only about 3 s.
 
 #### Settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `15.0` | Sphere radius in blocks. Keep it well above 3. |
-| `duration` | `300` | How long the domain lasts, about 30 s. `0` or less ends it after one step. |
-| `domainSpeed` | `0.36` | The boss's movement speed inside the domain. A walking player is about 0.1 and a sprinting one about 0.13. |
-| `pushDamage` | `3.0` | Magic damage to outsiders who push deep into the sphere. See Details. |
-| `pullDamage` | `3.0` | Magic damage to trapped players who stray too far out. See Details. |
-| `darkness` | `true` | Apply Darkness to trapped players for the whole domain. |
-| `blindness` | `false` | Apply Blindness to trapped players for the whole domain. |
-| `cooldown` | larger of the ability's `cooldownTicks` and `1800` | Wait before the boss can use the domain again, counted from when it ends. Real game ticks, so `1800` is 90 s. Stored on the boss, so it survives phase changes. See Details. |
-| `taunt` | none | Chat line sent as `[Boss] text` when the domain starts. `&` colour codes work. It reaches players within `radius` + 32 blocks of the sphere centre (not 48). |
-| `attacks` | `[]` | The attacks the boss uses inside the domain. See the next section. |
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `revivePercent` | `0.5` | 0.25 to 0.6 | Health fraction the boss comes back at. Higher means a longer second half of the fight. Limited to `0.05` to `1.0`. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the boss arms the revive (not when it is used). `&` colour codes work. |
+
+The re-arm delay is the ability's `cooldownTicks`, see Details.
+
+#### Examples
+
+**Default, with a taunt.** Sets a long re-arm delay so it triggers about once a fight.
+
+```json
+{ "type": "second_wind", "cooldownTicks": 6000, "params": { "taunt": "&c...not yet." } }
+```
+
+**Gentle revive** for an easy boss: comes back weak.
+
+```json
+{ "type": "second_wind", "cooldownTicks": 6000, "params": { "revivePercent": 0.25 } }
+```
+
+**Stubborn** for a hard boss: comes back strong.
+
+```json
+{ "type": "second_wind", "cooldownTicks": 4000, "params": { "revivePercent": 0.6 } }
+```
+
+#### Details
+
+- **Who it affects:** only the boss itself. It is not a cast: it only arms the revive and locks nothing.
+- **Starts when:** the boss is not already armed and the re-arm delay is over. At the start of the fight the delay is already over, so it arms at once. No target needed.
+- **The trigger:** a hit that would take the boss to 1 health or less, after shields, damage protection, adaptation and damage reduction have been applied. The hit does no damage at all.
+- **After the revive:** Regeneration II for 5 s and Resistance II for 3 s, both in real ticks.
+- **Re-arm delay:** `cooldownTicks` is the wait after the revive is spent. It counts about 2 game ticks per unit, so `6000` is about 10 minutes. Short values make the boss nearly unkillable. If you leave it out, the default is `60`, about 6 s, which is almost never what you want.
+- **Armed state:** it stays armed until used, even across phase changes.
+- **Admin kills:** `/kill` and `/boss kill` ignore it.
+
+> [!WARNING]
+> Always set `cooldownTicks` yourself. The default of `60` re-arms the revive in about 6 s.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [Damage Protection](#damage-protection)
+
+### `adaptation`
+
+![role: Defense](https://img.shields.io/badge/role-Defense-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **tracks which kind of damage has hurt it most** in the last few seconds and then takes less of that kind. It pushes players to mix melee, arrows, magic, fire and explosions instead of using one weapon.
+
+![Hit area](docs/wiki/images/adaptation-area.svg)
+
+> [!TIP]
+> **How players beat it:** switch damage type every few seconds. The resistance follows the damage you have dealt recently, so rotating weapons keeps it off balance.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `resistPercent` | `0.4` | 0.2 to 0.6 | Damage cut against the adapted type. `0.4` is 40% less. Higher punishes one-weapon play harder. Limited to `0.0` to `0.9`. |
+| `windowTicks` | `200` | 100 to 400 | How long each adaptation lasts before it must be set again, in game ticks. `200` is 10 s. At least 1. |
+| `updateInterval` | `100` | 40 to 200 | Time between re-checks, about 10 s at the default. Lower means the boss reacts faster to a weapon switch. At least `20`, about 2 s. |
+| `announce` | `false` | | `true` sends `taunt` whenever the adapted type changes. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the type changes and `announce` is on. `{type}` is replaced by the damage type. `&` colour codes work. |
+
+#### Examples
+
+**Default.** Quiet and always on.
+
+```json
+{ "type": "adaptation", "cooldownTicks": 0 }
+```
+
+**Mild, with a taunt** for an early phase: low resistance, slow to react.
+
+```json
+{
+  "type": "adaptation",
+  "cooldownTicks": 0,
+  "params": { "resistPercent": 0.25, "updateInterval": 160, "announce": true, "taunt": "&bI am learning your {type}." }
+}
+```
+
+**Ruthless** for the last phase: strong and quick to switch.
+
+```json
+{
+  "type": "adaptation",
+  "cooldownTicks": 0,
+  "params": { "resistPercent": 0.6, "windowTicks": 240, "updateInterval": 40 }
+}
+```
+
+#### Details
+
+- **Who it affects:** only the boss itself. It is not a cast and locks nothing.
+- **Starts when:** always on, from the moment the boss is active. `cooldownTicks` is not used.
+- **Damage types:** `fire`, `explosion`, `projectile` and `magic`. Anything else counts as `melee`, including falling and void damage.
+- **Memory:** the boss adds up the damage it takes per type, after damage protection. Every second the totals lose 15%, and tiny totals are dropped, so only recent damage counts.
+- **The check:** every `updateInterval` it picks the type with the highest total and sets the resistance for `windowTicks`. If nothing has hurt the boss, nothing happens. The resistance applies to every hit of that type from any source.
+- **Effect:** only one type at a time is resisted. A new check replaces the old choice.
+- **Feedback:** a burst of particles and a sound play when the adapted type changes.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Damage Protection](#damage-protection) · [Phases](#phases)
+
+### `rewind`
+
+![role: Defense](https://img.shields.io/badge/role-Defense-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss keeps a short record of where it stood and how much health it had. When its health drops to the trigger level, it **teleports back to the oldest spot in that record** and takes back the health it had there. This can undo a whole burst of damage, so use it as a one-time desperation move.
+
+![Hit area](docs/wiki/images/rewind-area.svg)
+
+> [!TIP]
+> **How players beat it:** do not spend all your damage in the few seconds before it fires. Expect the boss to reappear where it stood about 8 s earlier, and be ready there.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `delaySeconds` | `4.0` | 2 to 6 | How far back the boss rewinds. The code keeps `delaySeconds` x 20 samples, one per step, so the real delay is about double: `4.0` is about 8 s. Longer undoes more damage. At least 20 samples, about 2 s. |
+| `triggerBelowPercent` | `0.5` | 0.2 to 0.6 | It fires only when health is at or below this fraction of max. `0.4` is 40%. |
+| `healPercent` | `1.0` | 0.5 to 1.0 | Fraction of the old health that is restored. `0.5` is half of what it had. Health is never lowered by a rewind. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the rewind fires. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.**
+
+```json
+{ "type": "rewind", "cooldownTicks": 900, "params": { "taunt": "&5That never happened." } }
+```
+
+**Short memory** for an early phase: only a small undo.
+
+```json
+{
+  "type": "rewind",
+  "cooldownTicks": 1200,
+  "params": { "delaySeconds": 2.5, "triggerBelowPercent": 0.3, "healPercent": 0.5 }
+}
+```
+
+**Time lord** for a last phase: a long rewind with full recovery.
+
+```json
+{
+  "type": "rewind",
+  "cooldownTicks": 600,
+  "params": { "delaySeconds": 5.5, "triggerBelowPercent": 0.4, "healPercent": 1.0 }
+}
+```
+
+#### Details
+
+- **Who it affects:** only the boss itself. It is not a cast and locks nothing.
+- **Starts when:** off cooldown, the record is full, and the boss is at or below `triggerBelowPercent` of its max health. No target needed.
+- **Cooldown:** `cooldownTicks` counts about 2 game ticks per unit, so `900` is about 90 s. At least 1. If you leave it out, the default is `60`, about 6 s.
+- **The record:** it fills while the boss is active and is cleared when the boss is not. After a rewind it is cleared and has to fill again, so back-to-back rewinds cannot happen even with a short cooldown. The first rewind of a fight needs a full record too.
+- **What is restored:** position, and health only if `oldHealth x healPercent` (capped at max health) is higher than the current health.
+- **Teleport:** the boss lands at the exact old position with no safety check, with a particle trail from where it was.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [second_wind](#second_wind)
+
+### `summon_minions`
+
+![role: Summons](https://img.shields.io/badge/role-Summons-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **spawns the minions** listed in its current phase, in a burst of soul fire, and they attack the boss's target. This ability has no minion settings of its own. The list, counts and caps live in the phase (see [Minions](#minions-2) and [Phases](#phases)).
+
+![Hit area](docs/wiki/images/summon_minions-area.svg)
+
+> [!TIP]
+> **How players beat it:** kill the minions quickly before the next wave, or burst the boss while the cap keeps new ones from spawning.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `taunt` | none |  | Chat line sent as `[Boss] text` to players within 48 blocks. Only sent when at least one minion was spawned. `&` colour codes work. |
+
+Each entry in the phase's `minions` list has these fields:
+
+| Field | Default | Good range | What it does |
+|-------|---------|------------|--------------|
+| `minionId` | none | | Id of a minion file. Takes priority over `entityType`. |
+| `entityType` | none | | Older form: a mob id such as `minecraft:skeleton`, used only when there is no `minionId`. |
+| `count` | `1` | 1 to 4 | How many to spawn per summon. |
+| `maxAlive` | `4` | 2 to 8 | Cap on living minions. See Details. |
+| `spawnRadius` | `5.0` | 3 to 8 | How far from the boss they appear. |
+
+#### Examples
+
+**Default, with a taunt.** Needs a `minions` list in the same phase (the entry is below it).
+
+```json
+{
+  "type": "summon_minions",
+  "cooldownTicks": 200,
+  "params": {
+    "taunt": "&5&lRise, servants!"
+  }
+}
+```
+
+Phase entry that goes with it:
+
+```json
+{ "minions": [ { "minionId": "shadow_guard", "count": 2, "maxAlive": 4, "spawnRadius": 5.0 } ] }
+```
+
+**Early phase:** a slow trickle of one guard at a time.
+
+```json
+{"type": "summon_minions", "cooldownTicks": 300}
+```
+
+Phase entry that goes with it:
+
+```json
+{ "minions": [ { "minionId": "shadow_guard", "count": 1, "maxAlive": 2, "spawnRadius": 4.0 } ] }
+```
+
+**Last phase:** frequent waves, with a bigger list.
+
+```json
+{
+  "type": "summon_minions",
+  "cooldownTicks": 140,
+  "params": {
+    "taunt": "&4&lAll of you, to me!"
+  }
+}
+```
+
+Phase entry that goes with it:
+
+```json
+{
+  "minions": [
+    { "minionId": "shadow_guard", "count": 3, "maxAlive": 6, "spawnRadius": 6.0 },
+    { "entityType": "minecraft:skeleton", "count": 2, "maxAlive": 6 }
+  ]
+}
+```
+
+#### Details
+
+- Hits nothing and does no damage (the minions do their own). Starts when the boss has a target and the current phase has at least one entry in `minions`.
+- Each minion appears 1.5 blocks away plus a random extra up to `spawnRadius`, in a random direction, at the boss's height.
+- `maxAlive` is a shared cap for this ability: it counts every living minion this ability has summoned, from all entries of the list together. If it is reached, an entry spawns nothing. Otherwise an entry spawns `count`, or fewer to stay at the cap. Minions from other sources are not counted.
+- The count is reset when the phase changes, because abilities are rebuilt.
+- The first summon waits half the cooldown, then each later one waits the full `cooldownTicks` (default `60` when left out, counting every second tick: `200` is about 20 s).
+- Minions are given the boss's current target. They are marked as the boss's minions and never attack it.
+- It holds no locks, so it runs alongside other abilities.
+
+---
+
+**Works on:** every version and loader. **See also:** [Minions](#minions-2) · [Phases](#phases) · [Abilities](#abilities) · [sacrifice_minion](#sacrifice_minion)
+
+### `sacrifice_minion`
+
+![role: Summons](https://img.shields.io/badge/role-Summons-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **pulls the life out of its own minions**. Each minion it sacrifices vanishes in a soul burst, heals the boss, and damages players standing close to where the minion was. It works well next to a summon ability, so killing the minions slowly becomes a bad idea.
+
+![Hit area](docs/wiki/images/sacrifice_minion-area.svg)
+
+> [!TIP]
+> **How players beat it:** kill the minions fast, or stay away from them, so there is nothing to sacrifice. Do not stand next to a minion when the boss is hurt.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `searchRadius` | `32.0` | 20 to 48 | Only minions within this many blocks of the boss can be sacrificed. |
+| `count` | `1` | 1 to 3 | Minions sacrificed per use. It takes the nearest ones first. At least 1. |
+| `healAmount` | `30.0` | 10 to 60 | Health the boss gets for each minion sacrificed. It cannot go above max health. At least 0. |
+| `damage` | `8.0` | 4 to 16 | Magic damage to players near each sacrificed minion. Ability multipliers apply. `0` or less means no damage. |
+| `explosionRadius` | `4.0` | 2.5 to 6 | Radius of the blast around each minion, in blocks. `0` or less means no damage. |
+| `belowPercent` | `1.0` | 0.3 to 1.0 | Only works while the boss health fraction is at or below this. `1.0` is always, `0.5` is at half health or lower. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when it fires. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Works at any health.
+
+```json
+{ "type": "sacrifice_minion", "cooldownTicks": 200, "params": { "taunt": "&5Your life, for mine." } }
+```
+
+**Small bite** for an early phase: only when hurt, small heal.
+
+```json
+{
+  "type": "sacrifice_minion",
+  "cooldownTicks": 300,
+  "params": { "belowPercent": 0.6, "healAmount": 15, "damage": 5, "explosionRadius": 3 }
+}
+```
+
+**Feast** for the last phase: eats several minions with big blasts.
+
+```json
+{
+  "type": "sacrifice_minion",
+  "cooldownTicks": 160,
+  "params": { "count": 3, "healAmount": 45, "damage": 12, "explosionRadius": 5, "belowPercent": 0.4 }
+}
+```
+
+#### Details
+
+- **Who is hit:** survival and adventure players near each sacrificed minion. Friendly-fire settings do not apply.
+- **Starts when:** the boss is at or below `belowPercent` health and has at least one of its minions within `searchRadius`. It does not need a target. It is instant, so the boss keeps moving and fighting.
+- **Which minions:** any minion the boss owns, whichever ability or phase made them. That includes the clones made by [shadow_clone](#shadow_clone). Minions in unloaded chunks are not found.
+- **The blast:** it is a sphere around each sacrificed minion. Players it hits are pushed away (0.8 horizontal, 0.25 up).
+- **No loot:** the minion is removed, not killed, so it drops nothing and gives no kill credit.
+- **Cooldown:** starts right after the cast.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Minions](#minions-2) · [shadow_clone](#shadow_clone)
+
+### `shadow_clone`
+
+![role: Summons](https://img.shields.io/badge/role-Summons-e5534b?style=flat-square) ![damage: armor applies](https://img.shields.io/badge/damage-armor%20applies-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **spawns a few copies of itself**. They look the same, with the same skin, equipment, size and speed, but have 1 health and hit for 1 damage by default. When a clone dies it bursts into black smoke and can give a debuff to the player who killed it.
+
+![Hit area](docs/wiki/images/shadow_clone-area.svg)
+
+> [!TIP]
+> **How players beat it:** work out which one is real. At the defaults the clones die in one hit and the real boss does not. If the clones carry a debuff, be careful who lands the killing blow.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `count` | `3` | 2 to 6 | Clones per wave. More clones means more noise and more melee pressure. At least 1. |
+| `health` | `1.0` | 1 to 20 | Health of each clone. `1` dies to anything. Raise it to make clones real fighters. |
+| `damage` | `1.0` | 1 to 6 | Melee damage of each clone. |
+| `debuff` | none | | Effect id given to the player who kills a clone, such as `minecraft:blindness`. Missing or unknown ids are ignored with no warning, so no debuff. |
+| `debuffSeconds` | `5` | 3 to 10 | Length of the debuff in seconds (the number is a whole number of seconds, times 20). |
+| `debuffAmplifier` | `0` | 0 to 2 | Debuff level minus 1. `0` is level I. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the clones spawn. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.** Harmless decoys.
+
+```json
+{ "type": "shadow_clone", "cooldownTicks": 300, "params": { "taunt": "&8Shadows, rise." } }
+```
+
+**Cursed decoys** for an early phase: killing one blinds you.
+
+```json
+{
+  "type": "shadow_clone",
+  "cooldownTicks": 360,
+  "params": { "count": 2, "debuff": "minecraft:blindness", "debuffSeconds": 4 }
+}
+```
+
+**Shadow army** for the last phase: many sturdy clones with a stronger curse.
+
+```json
+{
+  "type": "shadow_clone",
+  "cooldownTicks": 240,
+  "params": {
+    "count": 5, "health": 10, "damage": 4,
+    "debuff": "minecraft:slowness", "debuffSeconds": 8, "debuffAmplifier": 1
+  }
+}
+```
+
+#### Details
+
+- **Who is hit:** the clones attack like melee minions, with the clone's own melee damage (`damage`), not ability damage. The debuff goes to a player who kills one.
+- **Starts when:** the boss has a living target and no clones from the last wave are still alive. It is not a cast: the boss keeps moving and fighting.
+- **Spawn:** each clone appears 1.5 to 3.5 blocks from the boss at a random angle, already targeting the boss's target.
+- **Copies:** the clones copy the boss's name, size, reach, speed, equipment, skin and disguise. They follow the boss. Their armor and knockback resistance are 0.
+- **They are minions:** the boss registers them like any other minion, so [sacrifice_minion](#sacrifice_minion) can eat them.
+- **Debuff:** only if the last thing to hit the clone was a player. A clone that is sacrificed or removed gives no debuff.
+- **Cooldown:** the ability stays active as long as any clone lives. The cooldown starts when the last one dies, and a new wave only comes after that.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Minions](#minions-2) · [sacrifice_minion](#sacrifice_minion)
+
+### `detect_mark`
+
+![role: Marks](https://img.shields.io/badge/role-Marks-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss looks for the player with the most health nearby and casts for a moment. That player **starts glowing for everyone to see**, and every melee hit the boss lands on them deals extra damage until the mark runs out. It turns the sturdiest player into the boss's favourite target.
+
+![Hit area](docs/wiki/images/detect_mark-area.svg)
+
+> [!TIP]
+> **How players beat it:** stay out of melee range of the marked player, or have someone else take the boss's attention. The mark only adds damage to melee hits, so it is harmless at range. It ends early if the marked player dies or logs off.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `markRadius` | `24.0` | 16 to 40 | Search distance, in blocks, around the boss. Vertical reach is always 4 blocks up and down. |
+| `markDuration` | `200` | 100 to 300 | How long the mark lasts, in steps. `200` is about 20 s. |
+| `markDamageBonus` | `8.0` | 3 to 12 | Extra magic damage added to each melee hit on the marked player. It ignores armor. `0` or less gives only the glow. Not scaled by the boss's ability damage scale. |
+| `castTime` | `20` | 10 to 40 | Cast before the mark lands, in steps. `20` is about 2 s. Shorter gives less warning. |
+
+#### Examples
+
+**Default.** A good first version to test in your arena. This ability has no `taunt` setting.
+
+```json
+{ "type": "detect_mark", "cooldownTicks": 300 }
+```
+
+**Short tag** for an early phase: brief and mild.
+
+```json
+{
+  "type": "detect_mark",
+  "cooldownTicks": 400,
+  "params": { "markDuration": 120, "markDamageBonus": 4, "castTime": 30 }
+}
+```
+
+**Death sentence** for the last phase: long mark with a heavy bonus.
+
+```json
+{
+  "type": "detect_mark",
+  "cooldownTicks": 240,
+  "params": { "markDuration": 280, "markDamageBonus": 11, "castTime": 12, "markRadius": 32 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/detect_mark-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 300`. It counts every 2nd tick, so `300` is about 30 s, and it starts after the mark ends.
+
+#### Details
+
+- Hits one player, not creative or spectator: the one with the most current health. The extra damage is magic, so it ignores armor.
+- Starts when at least one non-creative, non-spectator player is within `markRadius` blocks (horizontal) and 4 blocks up or down. No target needed. The boss keeps moving and fighting, and looks at the marked player during the cast.
+- The player is chosen when the cast starts, by highest current health (not max health). Ties go to whoever comes first.
+- The glow is kept up for the whole mark and removed when it ends, even if the player had Glowing from another source.
+- Only the boss's basic melee swing (the one it makes when it walks up to a target) gets the bonus. Ability hits do not, including `melee_slash`.
+- If the marked player dies, leaves, or the duration runs out, the mark is cleared. If the player is dead when the cast ends, nothing is marked and the ability ends.
+- Only one mark exists per boss. Two `detect_mark` entries on one boss would overwrite each other.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the mark ends.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [judgment_mark](#judgment_mark) · [doom_mark](#doom_mark)
+
+### `judgment_mark`
+
+![role: Marks](https://img.shields.io/badge/role-Marks-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **marks every player nearby** with Glowing and sends a warning message. After a long countdown, the marks detonate. A marked player takes heavy damage unless they are far away or hiding behind blocks when it happens.
+
+![Hit area](docs/wiki/images/judgment_mark-area.svg)
+
+> [!TIP]
+> **How players beat it:** break line of sight with the boss (stand behind a wall or pillar) or be more than `dodgeRange` blocks away when the countdown ends. Dying or going creative also removes you.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `castRadius` | `32.0` | 20 to 48 | Who gets marked: players within this distance horizontally, and 4 blocks up or down. Also the range of the two messages. |
+| `castTime` | `60` | 30 to 80 | Cast animation before the countdown, in steps. `60` is about 6 s. |
+| `detonationDelay` | `100` | 60 to 140 | Countdown after the cast, in steps. `100` is about 10 s. The marks are set at the very start, so the total from start to blast is `castTime` + `detonationDelay`, about 16 s. A longer countdown gives players more time to find cover. |
+| `damage` | `30.0` | 12 to 40 | Damage to each marked player who did not dodge. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `dodgeRange` | `28.0` | 20 to 40 | Marked players farther than this from the boss at the end take nothing. The default is below `castRadius`, so players between 28 and 32 blocks are marked but safe. Keep it below `castRadius`. |
+| `preCastMessage` | none | | Chat line sent to players within `castRadius` when the cast starts. Empty or missing sends nothing. `&` colour codes work. |
+| `postHitMessage` | none | | Chat line sent to players within `castRadius` after the blast. Empty or missing sends nothing. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a message.** A good first version to test in your arena. There is no `taunt` setting, use the two messages.
+
+```json
+{
+  "type": "judgment_mark",
+  "cooldownTicks": 600,
+  "params": { "preCastMessage": "&4&lJUDGMENT!" }
+}
+```
+
+**Soft verdict** for an early phase: long countdown, mild damage.
+
+```json
+{
+  "type": "judgment_mark",
+  "cooldownTicks": 800,
+  "params": { "detonationDelay": 130, "damage": 15, "dodgeRange": 22 }
+}
+```
+
+**Final judgment** for the last phase: quick and brutal.
+
+```json
+{
+  "type": "judgment_mark",
+  "cooldownTicks": 500,
+  "params": {
+    "castTime": 40, "detonationDelay": 70, "damage": 36, "dodgeRange": 36,
+    "castRadius": 44, "preCastMessage": "&4&lNO ESCAPE.",
+    "postHitMessage": "&7The marks have detonated."
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/judgment_mark-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 600`. It counts every 2nd tick, so `600` is about 60 s, and it starts after the blast.
+
+#### Details
+
+- Hits players marked at the start (not creative or spectator) that are still alive, within `dodgeRange` and in the boss's line of sight at the end.
+- Starts when at least one non-creative, non-spectator player is within `castRadius` blocks (horizontal) and 4 blocks up or down. No target needed. The boss keeps moving and fighting.
+- The list of marked players is fixed when the cast starts. Players who arrive later are not marked, and marked players who leave the area are still checked at the end.
+- Glowing lasts until the blast (it is set for the whole cast plus countdown and a short margin), then is removed from everyone marked.
+- At the blast each marked player is checked in turn. A player farther than `dodgeRange`, or without a clear line of sight from the boss, gets only a puff of particles. Everyone else takes `damage`.
+- There is no `taunt` setting. Use the two messages instead.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the blast.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [detect_mark](#detect_mark) · [curse_bomb](#curse_bomb) · [doom_mark](#doom_mark)
+
+### `curse_bomb`
+
+![role: Marks](https://img.shields.io/badge/role-Marks-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **marks the nearest players**. They glow and a ring of soul particles grows around their feet. When the timer ends, a blast goes off centred on each marked player, wherever they have moved to.
+
+![Hit area](docs/wiki/images/curse_bomb-area.svg)
+
+> [!TIP]
+> **How players beat it:** do not stand next to a marked player. Marked players should run away from the group, since the blast follows them and hurts everyone in its radius.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `targetRadius` | `24.0` | 16 to 32 | Players are chosen from a box this many blocks out from the boss in every direction (a cube, not a sphere). |
+| `blastRadius` | `4.0` | 3 to 7 | Radius of each blast around its marked player, in blocks. Bigger forces the marked player to run farther from the group. |
+| `damage` | `9.0` | 5 to 18 | Magic damage to each player in a blast. Ability multipliers apply. |
+| `knockback` | `0.8` | 0.4 to 1.4 | Horizontal push away from the blast centre. A 0.35 upward push is always added. |
+| `markTicks` | `60` | 40 to 100 | Time from the mark to the blast, about 6 s. This is the time players have to spread. |
+| `maxTargets` | `2` | 1 to 4 | How many players are marked: the nearest ones. At least 1. |
+| `hitMarkedPlayer` | `true` | | `false` makes a marked player immune to their own blast. Other marked players' blasts still hit them. |
+
+This ability has no `taunt` setting.
+
+#### Examples
+
+**Default.** Two marked players.
+
+```json
+{ "type": "curse_bomb", "cooldownTicks": 260 }
+```
+
+**Single mark** for an early phase: one player, long timer, safe for the marked player.
+
+```json
+{
+  "type": "curse_bomb",
+  "cooldownTicks": 320,
+  "params": { "maxTargets": 1, "markTicks": 80, "blastRadius": 3, "hitMarkedPlayer": false }
+}
+```
+
+**Chain reaction** for the last phase: many marks, big blasts, short timer.
+
+```json
+{
+  "type": "curse_bomb",
+  "cooldownTicks": 200,
+  "params": { "maxTargets": 4, "markTicks": 45, "blastRadius": 6, "damage": 14, "knockback": 1.2 }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/curse_bomb-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 260`. The blast goes off at the end of the mark, and the cooldown starts when the ability ends about 0.8 s later.
+
+#### Details
+
+- **Who is hit:** survival and adventure players in each blast. Friendly-fire settings do not apply.
+- **Starts when:** the boss has a living target and at least one survival or adventure player is within `targetRadius`. The boss keeps moving and fighting.
+- **Glowing:** each marked player glows from the mark until the blast, and Glowing is removed when the ability ends.
+- **Blast position:** the centre is wherever the player is at the moment of detonation. The blast reaches 1 block below and 2.5 above that point.
+- **Several blasts:** a player in the overlap of two blasts is hit by each.
+- **Dropped marks:** a marked player who dies or goes creative or spectator is dropped from the mark with no blast.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [doom_mark](#doom_mark) · [Factions](#factions)
+
+### `doom_mark`
+
+![role: Marks](https://img.shields.io/badge/role-Marks-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: real ticks](https://img.shields.io/badge/timing-real%20ticks-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss **marks one player** with a ring over their head and a ticking sound that speeds up. It marks the boss's target if that is a valid player in range, otherwise a random one. When the countdown ends, the mark goes off only if the boss can see the player and the player is within `range` x 1.5.
+
+![Hit area](docs/wiki/images/doom_mark-area.svg)
+
+> [!TIP]
+> **How players beat it:** break line of sight with a wall or pillar, or get far enough away, before the countdown ends. Only the final moment counts, so stepping back into view just before the end still gets you hit.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `range` | `24.0` | 16 to 36 | How far from the boss a player can be marked. The mark detonates up to 1.5 times this far. |
+| `delayTicks` | `60` | 40 to 100 | Countdown before the mark goes off, real ticks, so `60` is 3 s. Longer gives more time to find cover. At least 1. |
+| `damage` | `20.0` | 10 to 30 | Magic damage when it goes off. Ability multipliers apply. |
+| `warnMessage` | none | | Optional chat message to the marked player, for example `"&4Break line of sight!"`. |
+| `escapeMessage` | `&7The mark fades.` | | Sent to the player when the mark fades. An empty string sends nothing. |
+| `taunt` | none | | Chat line sent as `[Boss] text` to players within 48 blocks when the mark is placed. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a taunt.**
+
+```json
+{ "type": "doom_mark", "cooldownTicks": 240, "params": { "taunt": "&4You cannot hide." } }
+```
+
+**Fair warning** for an early phase: long countdown, a hint, less damage.
+
+```json
+{
+  "type": "doom_mark",
+  "cooldownTicks": 300,
+  "params": { "delayTicks": 90, "damage": 12, "warnMessage": "&4Break line of sight!" }
+}
+```
+
+**Execution** for the last phase: short countdown and a deadly hit.
+
+```json
+{
+  "type": "doom_mark",
+  "cooldownTicks": 180,
+  "params": { "range": 32, "delayTicks": 45, "damage": 28, "escapeMessage": "" }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/doom_mark-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 240`. This ability counts real ticks (`20` = 1 s), but `cooldownTicks` counts every 2nd tick like every ability, so `240` is about 24 s. The cooldown starts once the mark resolves.
+
+#### Details
+
+- **Who is hit:** one player at a time: a survival or adventure player. Friendly-fire settings apply.
+- **Starts when:** a valid player is within `range` blocks. The boss does not need a target and no line of sight is needed to start. It keeps moving and fighting during the countdown.
+- **Real ticks:** `delayTicks` counts real game ticks, so `20` is 1 s. The usual doubling does not apply.
+- **Who is picked:** the boss's target if it is a valid player in range, otherwise a random valid player in range.
+- **The check:** only the last moment counts. At the end, the mark detonates if the player is within `range` x 1.5 of the boss and the boss has line of sight to them. Otherwise it fades with `escapeMessage`.
+- **Damage:** magic, so armor is ignored, but Resistance and Protection still reduce it.
+- **Dropped marks:** the mark ends silently (no damage, no message) if the player dies, respawns, logs out, changes dimension, or switches to creative or spectator.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [curse_bomb](#curse_bomb) · [Factions](#factions)
+
+### `flames`
+
+![role: Special](https://img.shields.io/badge/role-Special-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: the boss](https://img.shields.io/badge/affects-the%20boss-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+Flame particles burst around the boss for a few seconds, like a mob spawner fire. It **does no damage and does not set anything on fire**. Use it for atmosphere, for example to show a phase is "hot".
+
+![Hit area](docs/wiki/images/flames-area.svg)
+
+> [!TIP]
+> **How players beat it:** there is nothing to beat, it is cosmetic. Treat it as a hint that the boss is in a stronger phase.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `3.0` | 2 to 5 | Half-width in blocks of the square the flames spread over, centred on the boss. `0` puts them all on the boss. No clamp. |
+| `duration` | `60` | 40 to 100 | How long it lasts: `60`, about 6 s. `0` or less makes it end at once (only the sound plays). |
+| `density` | `6` | 3 to 12 | Flame particles spawned per step (about 10 steps a second). Higher looks thicker and costs more particles. `0` or less spawns none. |
+
+#### Examples
+
+**Default.** A simple fire aura.
+
+```json
+{"type": "flames", "cooldownTicks": 60}
+```
+
+**Early phase:** a faint glow.
+
+```json
+{
+  "type": "flames",
+  "cooldownTicks": 120,
+  "params": {
+    "radius": 2.0,
+    "duration": 40,
+    "density": 3
+  }
+}
+```
+
+**Last phase:** a big roaring blaze.
+
+```json
+{
+  "type": "flames",
+  "cooldownTicks": 80,
+  "params": {
+    "radius": 4.0,
+    "duration": 100,
+    "density": 10
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/flames-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 60` (the default when left out), counted after the effect ends.
+
+#### Details
+
+- Hits nothing and does no damage. Starts when the boss has a living target (any distance). It keeps moving and fighting while it runs.
+- Flames appear from the boss's feet up to 2 blocks high. Every 10 steps (about 1 s) a puff of smoke is added. A fire-charge sound plays when it starts.
+- It holds no movement or look locks, so it runs alongside any other ability.
+- There is no `taunt` setting. Use [random_message](#random_message) for chat lines.
+- `cooldownTicks` (default `60` when left out) starts when the effect ends. `80` is about 8 s.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [random_message](#random_message) · [Looks](#looks-1)
+
+### `random_message`
+
+![role: Special](https://img.shields.io/badge/role-Special-e5534b?style=flat-square) ![damage: none](https://img.shields.io/badge/damage-none-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The boss picks one line from your list and **sends it in chat** to players nearby, as `[Boss name] line`. Use it for voice lines, hints and lore while a fight is on.
+
+![Hit area](docs/wiki/images/random_message-area.svg)
+
+> [!TIP]
+> **How players beat it:** it does nothing to you, it is only chat. Read the lines: bosses often hint at what comes next.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `messages` | none (required) | 3 to 8 lines | List of text lines. One is picked at random each time. `&` colour codes work. With no lines (or the setting missing) the ability never fires. |
+| `radius` | `32.0` | 24 to 48 | Players within this many blocks of the boss see the message. Smaller keeps chat clean in a big arena. No clamp, `0` or less reaches nobody. |
+
+#### Examples
+
+**Default.** A few lines of voice.
+
+```json
+{
+  "type": "random_message",
+  "cooldownTicks": 200,
+  "params": {
+    "messages": [
+      "&cYou will fall!",
+      "&4&lNone survive!",
+      "&6Fear me, mortal!"
+    ]
+  }
+}
+```
+
+**Early phase:** a hint line, rarely.
+
+```json
+{
+  "type": "random_message",
+  "cooldownTicks": 400,
+  "params": {
+    "messages": [
+      "&7Hmm, a challenger.",
+      "&7Show me what you have."
+    ],
+    "radius": 24.0
+  }
+}
+```
+
+**Last phase:** frequent and loud.
+
+```json
+{
+  "type": "random_message",
+  "cooldownTicks": 120,
+  "params": {
+    "messages": [
+      "&4&lENOUGH!",
+      "&c&lYou will not leave this place!",
+      "&4I will end you!"
+    ],
+    "radius": 40.0
+  }
+}
+```
+
+#### Details
+
+- Hits nothing and does no damage. Players within `radius` blocks get the message. It starts when the boss has a living target and `messages` is not empty.
+- The line looks like `[Boss name] text`. If the boss has no custom name it shows `[Boss]`.
+- It is instant and holds no locks, so it never interrupts anything.
+- The same line can come up twice in a row.
+- `cooldownTicks` (default `60` when left out) counts every second tick, so `200` is about 20 s.
+- This ability has no `taunt` setting, the `messages` list is its text. For dialogue tied to phases, see [Dialogue](#dialogue).
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Dialogue](#dialogue) · [Text and Boss Bar](#text-and-boss-bar)
+
+### `divine_execution`
+
+![role: Special](https://img.shields.io/badge/role-Special-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+When a player gets close, the boss **rushes them, lifts them 3 blocks above itself** and holds them pinned in the air. A message can warn everyone nearby. After the hold the boss throws the player away and deals heavy damage.
+
+![Hit area](docs/wiki/images/divine_execution-area.svg)
+
+> [!TIP]
+> **How players beat it:** keep more than `approachRange` blocks from the boss, or stay out of reach for the 4 seconds it chases. Once you are lifted you are pinned in place and cannot walk away. You can still use items and attack, so heal up for the throw or have teammates stop the boss.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `grabRange` | `4.0` | 2.5 to 5 | The boss grabs the player once it is this close, in blocks. Smaller than `approachRange` means the boss must walk up. |
+| `approachRange` | `6.0` | 4 to 10 | The ability can only start if the target is within this distance. Bigger means it triggers from farther away. |
+| `liftDuration` | `60` | 40 to 100 | How long the player is held, in steps. `60` is about 6 s. A longer hold gives teammates more time to react. `0` or less throws right after the grab. |
+| `throwDamage` | `20.0` | 10 to 30 | Damage dealt at the throw. It ignores armor. Multiplied by the boss's ability damage scale. |
+| `throwPower` | `2.5` | 1.5 to 3.5 | Horizontal speed given to the player when thrown, in the direction the boss is facing. Negative values throw them behind the boss. |
+| `liftMessage` | none | | Chat line sent to players within 64 blocks when the player is lifted. Empty or missing sends nothing. `&` colour codes work. |
+
+#### Examples
+
+**Default, with a message.** A good first version to test in your arena. There is no `taunt` setting, use `liftMessage`.
+
+```json
+{
+  "type": "divine_execution",
+  "cooldownTicks": 400,
+  "params": { "liftMessage": "&c&lYou will face divine judgment." }
+}
+```
+
+**Short grab** for an early phase: brief hold, light damage.
+
+```json
+{
+  "type": "divine_execution",
+  "cooldownTicks": 600,
+  "params": { "liftDuration": 40, "throwDamage": 12 }
+}
+```
+
+**Executioner** for the last phase: long hold, wide trigger, heavy throw.
+
+```json
+{
+  "type": "divine_execution",
+  "cooldownTicks": 300,
+  "params": {
+    "approachRange": 9, "liftDuration": 90, "throwDamage": 26, "throwPower": 3.0,
+    "liftMessage": "&4&lKneel."
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/divine_execution-timeline.svg)
+
+The cooldown in the picture is for `"cooldownTicks": 400`. It counts every 2nd tick, so `400` is about 40 s, and it starts after the throw. The chase ends as soon as the boss is within `grabRange`, so it is often shorter than 4 s.
+
+#### Details
+
+- Hits one player: the boss's target, only if it is a player (survival or adventure). The damage is magic and lands once, at the throw.
+- Starts when the boss's target is a player within `approachRange` blocks. The boss stands still while holding the player, and walks toward them first, up to 4 s.
+- Phase one is the approach. The boss walks at the player (speed 1.4) and faces them. If it has not come within `grabRange` after 40 steps (about 4 s), the ability ends without anything happening, and the cooldown starts.
+- Phase two is the hold. Every step the player is teleported to a point 3.2 blocks above the boss and their speed is set to zero. They cannot move away, but they can still use items, attack and be hurt by other things.
+- Phase three is one step: the player gets the throw speed in the boss's facing direction plus 0.9 upward, and takes the damage.
+- The ability ends at any point if the grabbed player dies, logs off, or switches to creative or spectator.
+- There is no `taunt` setting. Use `liftMessage`.
+- `cooldownTicks` (default `60` when left out) counts every second tick and starts after the throw.
+
+---
+
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [pull](#pull) · [charge](#charge)
+
+### `domain`
+
+![role: Special](https://img.shields.io/badge/role-Special-e5534b?style=flat-square) ![damage: magic](https://img.shields.io/badge/damage-magic%2C%20ignores%20armor-6e7781?style=flat-square) ![hits: players](https://img.shields.io/badge/hits-players-8250df?style=flat-square) ![timing: 0.1 s steps](https://img.shields.io/badge/timing-0.1%20s%20steps-2f81f7?style=flat-square) ![works on: every version](https://img.shields.io/badge/works%20on-every%20version-2da44e?style=flat-square)
+
+The domain is the boss's ultimate. It **seals a sphere of dark particles** around the spot where the boss stands, and the players inside are trapped in it. Outsiders cannot enter, and trapped players are dragged back if they try to leave. While it lasts, the boss moves faster and can run its own list of attacks (`attacks`). When it ends, a break sound plays and the boss goes back to its normal abilities.
+
+![Hit area](docs/wiki/images/domain-area.svg)
+
+> [!TIP]
+> **How players beat it:** kill the boss, or survive until the time runs out. Stay inside the sphere and close together, and learn the attacks in the list. Players who were outside when it started cannot come in to help.
+
+#### Settings
+
+| Setting | Default | Good range | What it does |
+|---------|---------|------------|--------------|
+| `radius` | `15.0` | 10 to 24 | Sphere radius in blocks. Keep it well above 3. A small sphere packs players against the boss, a big one gives room to dodge the attacks. |
+| `duration` | `300` | 150 to 450 | How long the domain lasts, about 30 s. Longer means more attacks from the list. `0` or less ends it after one step. |
+| `domainSpeed` | `0.36` | 0.25 to 0.45 | The boss's movement speed inside the domain. A walking player is about 0.1 and a sprinting one about 0.13, so anything above 0.3 outruns players. |
+| `pushDamage` | `3.0` | 2 to 8 | Magic damage to outsiders who push deep into the sphere. See Details. |
+| `pullDamage` | `3.0` | 2 to 8 | Magic damage to trapped players who stray too far out. Raise it to punish trying to leave. See Details. |
+| `darkness` | `true` | | Apply Darkness to trapped players for the whole domain. |
+| `blindness` | `false` | | Apply Blindness to trapped players for the whole domain. Much harsher than Darkness. |
+| `cooldown` | larger of the ability's `cooldownTicks` and `1800` | 1200 to 3600 | Wait before the boss can use the domain again, counted from when it ends. Real game ticks, so `1800` is 90 s. Stored on the boss, so it survives phase changes. See Details. |
+| `taunt` | none | | Chat line sent as `[Boss] text` when the domain starts. `&` colour codes work. It reaches players within `radius` + 32 blocks of the sphere centre (not 48). |
+| `attacks` | `[]` | 2 to 4 entries | The attacks the boss uses inside the domain. See the next section. |
 
 #### Attacks inside the domain (`attacks`)
 
@@ -3650,16 +7361,9 @@ Each entry has these fields:
 | `cooldown` | `40` | The pause between uses. Not a normal cooldown: see below. |
 | `cooldownTicks` | `40` | Another name for `cooldown`. If both are present, `cooldown` wins. |
 
-##### How the attack timing works
+##### A full example domain
 
-- **First use:** each attack starts as soon as its own start rules are met, with no wait. At the start of the domain all attacks that can start do so.
-- **Pause between uses:** after an attack ends, it waits `cooldown` steps, and then the attack's own cooldown, which is set to the same number, counts down again (true for almost every attack). So a `cooldown` of `N` makes a wait of about `4 x N` game ticks, or `N / 5` seconds. Use about a fifth of the seconds you want: for a pause of 10 s, write `50`. The default `40` gives about 8 s.
-- **Several at once:** attacks do not block each other. Each entry runs its own timer, and two attacks can run at the same time. The movement and look locks that normally make one attack wait for another are not applied here. Attacks that stop the boss by zeroing its speed still do that while they run.
-- **Speed:** the attacks are stepped on the same slow clock as the domain, so even `earthquake`, `doom_mark` and `bone_cage` (which normally count real ticks) run at half speed here, and their times are doubled.
-- **When the domain ends:** any attack still running is stopped on the spot.
-- **Entries must be objects:** an entry that is not a JSON object stops the domain from starting.
-
-#### Example
+This domain traps players for 24 s in a sphere with three attacks: a wide sonic boom, a fast slash wave and a series of shockwaves. Each attack runs on its own timer.
 
 ```json
 {
@@ -3676,16 +7380,100 @@ Each entry has these fields:
     "cooldown": 2400,
     "taunt": "&5&lDOMAIN EXPANSION",
     "attacks": [
-      { "type": "sonic_boom", "cooldown": 100, "params": { "damage": 20, "radius": 16, "coneAngle": 180, "chargeTime": 30 } },
-      { "type": "slash_wave", "cooldown": 80, "params": { "damage": 12, "speed": 2.0, "range": 16 } },
-      { "type": "shockwave", "cooldown": 120, "params": { "damage": 9, "waves": 3, "maxRadius": 15 } }
+      {
+        "type": "sonic_boom",
+        "cooldown": 100,
+        "params": { "damage": 20, "radius": 16, "coneAngle": 180, "chargeTime": 30 }
+      },
+      {
+        "type": "slash_wave",
+        "cooldown": 80,
+        "params": { "damage": 12, "speed": 2.0, "range": 16 }
+      },
+      {
+        "type": "shockwave",
+        "cooldown": 120,
+        "params": { "damage": 9, "waves": 3, "maxRadius": 15 }
+      }
     ]
   }
 }
 ```
 
+With these pauses (`100`, `80` and `120`) the attacks repeat after about 20 s, 16 s and 24 s, plus their own run time. Each of them starts as soon as the domain does.
+
+##### How the attack timing works
+
+- **First use:** each attack starts as soon as its own start rules are met, with no wait. At the start of the domain all attacks that can start do so.
+- **Pause between uses:** after an attack ends, it waits `cooldown` steps, and then the attack's own cooldown, which is set to the same number, counts down again (true for almost every attack). So a `cooldown` of `N` makes a wait of about `4 x N` game ticks, or `N / 5` seconds. Use about a fifth of the seconds you want: for a pause of 10 s, write `50`. The default `40` gives about 8 s.
+- **Several at once:** attacks do not block each other. Each entry runs its own timer, and two attacks can run at the same time. The movement and look locks that normally make one attack wait for another are not applied here. Attacks that stop the boss by zeroing its speed still do that while they run.
+- **Speed:** the attacks are stepped on the same slow clock as the domain, so even `earthquake`, `doom_mark` and `bone_cage` (which normally count real ticks) run at half speed here, and their times are doubled.
+- **When the domain ends:** any attack still running is stopped on the spot.
+- **Entries must be objects:** an entry that is not a JSON object stops the domain from starting.
+
+> [!WARNING]
+> `cooldown` inside an attack entry is a fifth of seconds, not game ticks. A value of `40` is about 8 s, while a value of `40` on the domain's own `cooldown` is only 2 s.
+
+#### Examples
+
+**Default, with a taunt.** The domain with no attack list: the boss keeps its phase abilities, just faster, in a dark sphere.
+
+```json
+{ "type": "domain", "cooldownTicks": 600, "params": { "taunt": "&5&lDOMAIN EXPANSION" } }
+```
+
+**Short trial** for an early phase: small, brief, one slow attack.
+
+```json
+{
+  "type": "domain",
+  "cooldownTicks": 600,
+  "params": {
+    "radius": 12,
+    "duration": 180,
+    "domainSpeed": 0.3,
+    "pushDamage": 2,
+    "pullDamage": 2,
+    "cooldown": 3000,
+    "attacks": [
+      { "type": "shockwave", "cooldown": 150, "params": { "damage": 6, "waves": 2, "maxRadius": 12 } }
+    ]
+  }
+}
+```
+
+**Full ultimate** for the last phase or enrage: use the full example above, with a longer duration and blindness for extra pressure.
+
+```json
+{
+  "type": "domain",
+  "cooldownTicks": 600,
+  "params": {
+    "radius": 20,
+    "duration": 360,
+    "domainSpeed": 0.42,
+    "pushDamage": 6,
+    "pullDamage": 6,
+    "blindness": true,
+    "cooldown": 1800,
+    "attacks": [
+      { "type": "sonic_boom", "cooldown": 80, "params": { "damage": 24, "radius": 18, "coneAngle": 180, "chargeTime": 24 } },
+      { "type": "slash_wave", "cooldown": 60, "params": { "damage": 14, "speed": 2.0, "range": 18 } }
+    ]
+  }
+}
+```
+
+#### Timeline
+
+![Timeline](docs/wiki/images/domain-timeline.svg)
+
+The cooldown in the picture is the default `cooldown` of `1800` real ticks (90 s). It starts when the domain ends, and the domain lasts `duration` (`300` is about 30 s) unless every trapped player is gone first.
+
 #### Details
 
+- **Who is hit:** survival and adventure players. Trapped players are hurt if they stray, outsiders if they push in. Friendly-fire settings do not apply. The walls deal magic damage that ignores armor. Attacks in `attacks` deal their own damage.
+- **Starts when:** the boss has a living target and the domain is not on its own cooldown. The boss keeps moving and fighting, faster (`domainSpeed`).
 - **The sphere:** it is fixed where the boss stood when the domain began (the centre is 1 block above its feet). It does not follow the boss, and it looks the same from all sides: a rotating outer shell, an inner shell, an equator band, a floor ring, polar caps and floating particles.
 - **Who is trapped:** every survival or adventure player inside the radius at the moment it starts. The list is fixed: nobody is added later, and players outside stay outsiders. If nobody is trapped, the domain still runs for its full `duration`.
 - **Early end:** the domain ends when every trapped player has died, logged out or become a spectator. Creative players are ignored.
@@ -3696,822 +7484,22 @@ Each entry has these fields:
 - **Cooldown:** `cooldown` starts when the domain ends and is stored on the boss under the name "domain", so two domain abilities on one boss share it. It does not start on the first use. The ability's own `cooldownTicks` does not delay any use. It only matters as the default for `cooldown`.
 - **Sound:** the collapse sound can be turned off or its volume changed with `domainBreakSound` and `domainBreakVolume` in [Settings File](#settings-file). A resource pack can replace it at `assets/fiw_bosses/sounds/domain_break.ogg`.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Abilities](#abilities), [Phases](#phases), [Settings File](#settings-file), [Rages and Enrage](#rages-and-enrage)
-
-### `rift_cleave`
-
-The boss freezes and draws a warning line of soul and sculk particles on the ground toward its target. After a short wait the line tears open. Anything standing on it takes magic damage and is shoved away from the boss.
-
-**How players beat it:** Step off the line before the windup ends, or jump. The line is a flat strip at floor level, so something airborne high enough is outside it.
-
-| | |
-|---|---|
-| Hits | Any mob the boss may hit, including creative players (they take no damage). Friendly-fire settings apply. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still and turns to face the target |
-| Starts when | Target within `range` + 6 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `damage` | `16.0` | Magic damage on the hit. Ability multipliers apply. `0` or less = knockback only. |
-| `range` | `18.0` | Length of the line in blocks. The cast also starts only if the target is within this plus 6 blocks. |
-| `width` | `1.4` | Half-width of the line, in blocks. See Details for how it is measured. |
-| `knockback` | `1.2` | Horizontal push away from the boss. A small upward push (0.35) is always added. |
-| `windupTicks` | `28` | Warning time before the rift opens, about 2.8 s. `0` opens it on the first step. |
-| `lingerTicks` | `12` | How long the rift stays visible after it opens, about 1.2 s. It is visual only and does no extra damage. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "rift_cleave", "cooldownTicks": 160, "params": { "damage": 18, "range": 20, "width": 1.5, "windupTicks": 30, "taunt": "&5The ground splits beneath you." } }
-```
-
-#### Details
-
-- **Direction:** the line starts at the boss's feet and points at the target's position when the cast starts. It is horizontal and does not turn during the windup, even though the boss keeps looking at the target.
-- **Timing at the defaults:** windup about 2.8 s, the hit lands right after it, the cast ends about 1.2 s later (about 4 s in total). The cooldown starts then.
-- **Hit shape:** an entity is hit if the middle of its body is within `width` blocks (measured in 3D) of the line, which sits 0.1 blocks above the floor, and it is between the boss and the end of the line. Because the vertical gap counts, an entity jumping high enough, or flying, is outside it. Only entities from 1 block below to 3 blocks above the line are checked.
-- **Once per cast:** each entity is hit at most once.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases), [Factions](#factions)
-
-### `fear_burst`
-
-A Warden-style fear pulse. The boss stops and gathers a growing ring of soul particles, then releases a sonic burst around itself. Everything nearby takes a little magic damage, is pushed away, and gets Darkness, Weakness and Slowness.
-
-**How players beat it:** Get outside the radius before the charge ends, or bring milk or a way to clear effects. The damage is small. The effects are the point.
-
-| | |
-|---|---|
-| Hits | Any mob the boss may hit, including creative players. Friendly-fire settings apply. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still |
-| Starts when | Target within `radius` + 4 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `10.0` | Burst radius in blocks (a sphere around the boss). |
-| `damage` | `4.0` | Magic damage to each victim. Ability multipliers apply. `0` or less = effects and knockback only. |
-| `knockback` | `1.6` | Horizontal push away from the boss. A small upward push (0.25) is always added. |
-| `windupTicks` | `24` | Charge before the burst, about 2.4 s. `0` bursts on the first step. |
-| `darknessDuration` | `100` | Darkness I time in game ticks, so `100` is 5 s. `0` or less skips it. |
-| `weaknessDuration` | `120` | Weakness I time in game ticks, `120` is 6 s. `0` or less skips it. |
-| `slownessDuration` | `60` | Slowness II time in game ticks, `60` is 3 s. `0` or less skips it. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the charge starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "fear_burst", "cooldownTicks": 180, "params": { "radius": 12, "damage": 4, "knockback": 1.8, "darknessDuration": 120, "taunt": "&8Fear the dark." } }
-```
-
-#### Details
-
-- **Timing at the defaults:** the ring grows for about 2.4 s, the burst happens right after, and the cast ends about 0.8 s later (about 3.3 s in total). The cooldown starts then.
-- **Effect durations are real game ticks.** They are not doubled by the half-speed rule.
-- **No line of sight needed:** walls do not block the burst.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases), [Factions](#factions)
-
-### `mirror_image`
-
-The boss turns invisible and a ring of decoy spots, shown only as particles, appears around it. At regular intervals it teleports to one of those spots and a new ring forms. When the ability ends it reappears with a flash and can hurt players standing next to it.
-
-**How players beat it:** Watch for the particle ring and the boss's teleport sound, and stay out of `reappearRadius` when the time runs out. The decoys are only particles, so hitting them does nothing.
-
-| | |
-|---|---|
-| Hits | Only the reappear blast: survival and adventure players, no creative or spectator. Friendly-fire settings do not apply. |
-| Damage | Magic, ignores armor (only if `reappearDamage` is above 0) |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | Target within 24 blocks (fixed) |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `cloneCount` | `4` | Number of decoy spots in the ring. Minimum 1. |
-| `radius` | `5.0` | Ring size in blocks. Each spot is placed at 0.75 to 1.1 times this distance from the boss. |
-| `duration` | `100` | How long the ability lasts, about 10 s. `0` or less ends it after one step. |
-| `swapInterval` | `25` | Time between teleports, about 2.5 s. `0` or less means the boss never teleports. |
-| `invisibility` | `true` | Make the boss invisible for the whole ability. |
-| `reappearDamage` | `0.0` | Magic damage dealt when the boss reappears. `0` or less = no damage. Ability multipliers apply. |
-| `reappearRadius` | `3.0` | Blast radius around the boss when it reappears, in blocks. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "mirror_image", "cooldownTicks": 300, "params": { "cloneCount": 5, "radius": 6, "duration": 120, "swapInterval": 30, "reappearDamage": 8, "reappearRadius": 4 } }
-```
-
-#### Details
-
-- **Timing at the defaults:** the ability lasts about 10 s and the boss teleports at about 2.5, 5, 7.5 and 10 s. The cooldown starts when it ends.
-- **Invisibility:** it lasts for the whole ability and is removed when it ends, even if the ability is cut short.
-- **Decoy spots:** they are fixed points around where the boss stood at the start and after each teleport, at the boss's own height. There is no floor check, so the boss can land in mid-air and fall. After each teleport, or a skipped one, a new ring is made around the boss.
-- **Skipped teleports:** if the boss would not fit at the chosen spot (a wall is in the way), it stays where it is.
-- **Reappear:** the blast hits players within `reappearRadius` of the boss in a sphere.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases)
-
-### `sacrifice_minion`
-
-The boss pulls the life out of its own minions. Each minion it sacrifices vanishes in a soul burst, heals the boss, and damages players standing close to where the minion was.
-
-**How players beat it:** Kill the minions fast, or stay away from them, so there is nothing to sacrifice. Do not stand next to a minion when the boss is hurt.
-
-| | |
-|---|---|
-| Hits | Survival and adventure players near each sacrificed minion. Friendly-fire settings do not apply. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving and fighting (it is instant) |
-| Starts when | The boss is at or below `belowPercent` health and has at least one of its minions within `searchRadius`. It does not need a target. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `searchRadius` | `32.0` | Only minions within this many blocks of the boss can be sacrificed. |
-| `count` | `1` | Minions sacrificed per use. Minimum 1. It takes the nearest ones first. |
-| `healAmount` | `30.0` | Health the boss gets for each minion sacrificed. It cannot go above max health. |
-| `damage` | `8.0` | Magic damage to players near each sacrificed minion. Ability multipliers apply. `0` or less = no damage. |
-| `explosionRadius` | `4.0` | Radius of the blast around each minion, in blocks. `0` or less = no damage. |
-| `belowPercent` | `1.0` | Only works while the boss health fraction is at or below this. `1.0` = always, `0.5` = at half health or lower. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when it fires. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "sacrifice_minion", "cooldownTicks": 200, "params": { "count": 2, "healAmount": 40, "damage": 10, "explosionRadius": 5, "belowPercent": 0.6 } }
-```
-
-#### Details
-
-- **Which minions:** any minion the boss owns, whichever ability or phase made them. That includes the clones made by [shadow_clone](#shadow_clone). Minions in unloaded chunks are not found.
-- **The blast:** it is a sphere around each sacrificed minion. Players it hits are pushed away (0.8 horizontal, 0.25 up).
-- **No loot:** the minion is removed, not killed, so it drops nothing and gives no kill credit.
-- **Cooldown:** starts right after the cast.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Minions](#minions-2), [shadow_clone](#shadow_clone)
-
-### `last_breath`
-
-When the boss is badly hurt it stops and channels for several seconds while a ring of soul particles grows to the full blast radius. If the channel finishes, a huge blast hits everything in range with heavy magic damage, knockback and Wither. If players deal enough damage during the channel, it is cancelled.
-
-**How players beat it:** Burst the boss down during the channel. Losing `interruptDamage` health since the cast began cancels it with no blast. Otherwise get out of the radius before the channel ends.
-
-| | |
-|---|---|
-| Hits | Any mob the boss may hit, including creative players (they take no damage). Friendly-fire settings apply. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Stands still and turns to face the target |
-| Starts when | The boss is at or below `belowPercent` health and the target is within `radius` + 8 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `belowPercent` | `0.25` | Health fraction at or below which it can start. `0.25` = 25%. `1.0` or more = always. |
-| `channelTicks` | `80` | Channel time before the blast, about 8 s. `0` blasts on the first step. |
-| `radius` | `18.0` | Blast radius in blocks (a sphere around the boss). |
-| `damage` | `24.0` | Magic damage to each victim. Ability multipliers apply. `0` or less = no damage. |
-| `knockback` | `2.2` | Horizontal push away from the boss. A 0.45 upward push is always added. |
-| `interruptDamage` | `14.0` | Health the boss must lose during the channel to cancel it. `0` or less = it cannot be interrupted. |
-| `witherDuration` | `120` | Wither II time in game ticks, so `120` is 6 s. `0` or less = no Wither. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the channel starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "last_breath", "cooldownTicks": 600, "params": { "belowPercent": 0.3, "channelTicks": 80, "damage": 24, "interruptDamage": 20, "taunt": "&4Witness my last breath!" } }
-```
-
-#### Details
-
-- **Timing at the defaults:** the channel is about 8 s, the blast comes right after, and the ability ends about 1 s later. The cooldown starts then.
-- **Interrupt rule:** each step the game compares the boss's health now with its health when the cast started. Any source counts, not only players, and healing offsets the loss. When the loss reaches `interruptDamage` the channel stops with a smoke puff. The cooldown still starts.
-- **Reaching it again:** because `belowPercent` is a health fraction, the boss will try again after the cooldown for as long as it stays low.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases), [Factions](#factions)
-
-### `wither_crown`
-
-A crown of smoke and soul particles circles above the boss's head. After a short wait the boss fires the skulls at its target one at a time. Each one is a real wither skull, and a few of them are the blue, more dangerous kind.
-
-**How players beat it:** Keep moving. Each skull aims at where you stand when it is fired, and they come one at a time. Use blocks for cover.
-
-| | |
-|---|---|
-| Hits | Whatever the skull flies into. It is a normal vanilla wither skull owned by the boss. |
-| Damage | Vanilla wither skull damage and effects. This ability has no damage setting. |
-| Boss while casting | Keeps moving and fighting, and looks at the target |
-| Starts when | Target within `range` blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `skulls` | `6` | Number of skulls to fire. Minimum 1. |
-| `orbitRadius` | `2.4` | Size of the particle crown and the spot each skull starts from, in blocks. |
-| `windupTicks` | `30` | Time before the first skull, about 3 s. `0` fires on the first step. |
-| `fireInterval` | `8` | Time between skulls, about 0.8 s. Minimum 1. |
-| `speed` | `1.0` | Skull launch speed. Higher is faster. |
-| `range` | `36.0` | The target must be within this many blocks for the ability to start. |
-| `dangerousChance` | `0.15` | Chance that each skull is the blue kind. `0` = never, `1` or more = always. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "wither_crown", "cooldownTicks": 240, "params": { "skulls": 8, "fireInterval": 6, "dangerousChance": 0.25, "taunt": "&8The crown is lit." } }
-```
-
-#### Details
-
-- **Timing at the defaults:** about 3 s of windup, then 6 skulls about 0.8 s apart (the last at about 7 s), and the ability ends at about 8.7 s. The cooldown starts then.
-- **The crown:** the particles show the skulls still to fire. They are not real until fired.
-- **Aim:** each skull is aimed at the target's body at the moment it is fired, with no lead. If the target is gone, it flies outward from the crown.
-- **Blue skulls:** the vanilla blue skull. Like any wither skull, its explosion can break blocks when the game's mob griefing rule is on.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases)
-
-### `cleanse`
-
-The boss removes every bad status effect from itself, then ignores any new ones for a short time. Use it against fights where players lean on poison, Slowness, Weakness or similar potions.
-
-**How players beat it:** Do not rely on one long debuff. Time your effects for when the immunity has ended, or when the cleanse is on cooldown.
-
-| | |
-|---|---|
-| Hits | Only the boss itself. |
-| Damage | None |
-| Boss while casting | Not a cast. It is instant and locks nothing. |
-| Starts when | Off cooldown and (with the default `requireDebuff`) the boss has at least one harmful effect. It does not need a target. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `resistTicks` | `60` | How long the boss ignores new harmful effects after a cleanse, in game ticks. `60` is 3 s. `0` or less = no immunity window. |
-| `requireDebuff` | `true` | `true`: only cleanse when the boss has an effect to remove, so the cooldown is not wasted. `false`: cleanse every time the cooldown ends. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the boss cleanses. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "cleanse", "cooldownTicks": 200, "params": { "resistTicks": 80, "taunt": "&fYour poisons mean nothing." } }
-```
-
-#### Details
-
-- **What counts as harmful:** every effect that is not beneficial. Neutral effects such as Glowing are removed too, and blocked while the immunity lasts. Beneficial effects (Regeneration, Resistance, Invisibility from [mirror_image](#mirror_image)) are kept.
-- **With `requireDebuff` true** the cleanse fires the moment a harmful effect lands, as soon as its cooldown is over.
-- **Cooldown:** `cooldownTicks` counts about 2 game ticks per unit, so `200` is about 20 s. It starts at each cleanse. `resistTicks` is real ticks and does not follow that rule.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases)
-
-### `second_wind`
-
-While armed, the boss survives the next hit that would have left it at 1 health or less. The hit is cancelled, the boss jumps back to a fraction of its max health, and it gets a short burst of Regeneration and Resistance with a totem effect. After that it needs a while to arm again.
-
-**How players beat it:** Expect the boss to come back once. Save damage cooldowns and keep pressure on after the revive, while Resistance lasts only about 3 s.
-
-| | |
-|---|---|
-| Hits | Only the boss itself. |
-| Damage | None |
-| Boss while casting | Not a cast. It only arms the revive and locks nothing. |
-| Starts when | The boss is not already armed and the re-arm delay is over. At the start of the fight the delay is already over, so it arms at once. No target needed. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `revivePercent` | `0.5` | Health fraction the boss comes back at. Limited to `0.05` to `1.0`. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the boss arms the revive (not when it is used). `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "second_wind", "cooldownTicks": 6000, "params": { "revivePercent": 0.4, "taunt": "&c...not yet." } }
-```
-
-#### Details
-
-- **The trigger:** a hit that would take the boss to 1 health or less, after shields, damage protection, adaptation and damage reduction have been applied. The hit does no damage at all.
-- **After the revive:** Regeneration II for 5 s and Resistance II for 3 s, both in real ticks.
-- **Re-arm delay:** `cooldownTicks` is the wait after the revive is spent. It counts about 2 game ticks per unit, so `6000` is about 10 minutes. Short values make the boss nearly unkillable. If you leave it out, the default is `60`, about 6 s, which is almost never what you want.
-- **Armed state:** it stays armed until used, even across phase changes.
-- **Admin kills:** `/kill` and `/boss kill` ignore it.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases), [Damage Protection](#damage-protection)
-
-### `adaptation`
-
-The boss tracks which kind of damage has hurt it most in the last few seconds and then takes less of that kind. It pushes players to mix melee, arrows, magic, fire and explosions instead of using one weapon.
-
-**How players beat it:** Switch damage type every few seconds. The resistance follows the damage you have dealt recently, so rotating weapons keeps it off balance.
-
-| | |
-|---|---|
-| Hits | Only the boss itself. |
-| Damage | None |
-| Boss while casting | Not a cast. It runs all the time the boss is active and locks nothing. |
-| Starts when | Always on, from the moment the boss is active. `cooldownTicks` is not used. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `resistPercent` | `0.4` | Damage cut against the adapted type. `0.4` = 40% less. Limited to `0.0` to `0.9`. |
-| `windowTicks` | `200` | How long each adaptation lasts before it must be set again, in game ticks. `200` is 10 s. |
-| `updateInterval` | `100` | Time between re-checks, about 10 s at the default. Minimum `20`, about 2 s. |
-| `announce` | `false` | `true` sends `taunt` whenever the adapted type changes. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the type changes and `announce` is on. `{type}` is replaced by the damage type. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "adaptation", "cooldownTicks": 0, "params": { "resistPercent": 0.5, "windowTicks": 240, "updateInterval": 100, "announce": true, "taunt": "&bI have learned your {type}." } }
-```
-
-#### Details
-
-- **Damage types:** `fire`, `explosion`, `projectile` and `magic`. Anything else counts as `melee`, including falling and void damage.
-- **Memory:** the boss adds up the damage it takes per type, after damage protection. Every second the totals lose 15%, and tiny totals are dropped, so only recent damage counts.
-- **The check:** every `updateInterval` it picks the type with the highest total and sets the resistance for `windowTicks`. If nothing has hurt the boss, nothing happens. The resistance applies to every hit of that type from any source.
-- **Effect:** only one type at a time is resisted. A new check replaces the old choice.
-- **Feedback:** a burst of particles and a sound play when the adapted type changes.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Damage Protection](#damage-protection), [Phases](#phases)
-
-### `rewind`
-
-The boss keeps a short record of where it stood and how much health it had. When its health drops to the trigger level, it teleports back to the oldest spot in that record and takes back the health it had there. This can undo a whole burst of damage, so use it as a one-time desperation move.
-
-**How players beat it:** Do not spend all your damage in the few seconds before it fires. Expect the boss to reappear where it stood about 8 s earlier, and be ready there.
-
-| | |
-|---|---|
-| Hits | Only the boss itself. |
-| Damage | None |
-| Boss while casting | Not a cast. It runs all the time the boss is active and locks nothing. |
-| Starts when | Off cooldown, the record is full, and the boss is at or below `triggerBelowPercent` of its max health. No target needed. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `delaySeconds` | `4.0` | How far back the boss rewinds. The code keeps `delaySeconds` x 20 samples, one per step, so the real delay is about double: `4.0` is about 8 s. Minimum 20 samples, about 2 s. |
-| `triggerBelowPercent` | `0.5` | It fires only when health is at or below this fraction of max. `0.4` = 40%. |
-| `healPercent` | `1.0` | Fraction of the old health that is restored. `0.5` = half of what it had. Health is never lowered by a rewind. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the rewind fires. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "rewind", "cooldownTicks": 900, "params": { "delaySeconds": 5, "triggerBelowPercent": 0.4, "healPercent": 1.0, "taunt": "&5That never happened." } }
-```
-
-#### Details
-
-- **Cooldown:** `cooldownTicks` counts about 2 game ticks per unit, so `900` is about 90 s. Minimum 1. If you leave it out, the default is `60`, about 6 s.
-- **The record:** it fills while the boss is active and is cleared when the boss is not. After a rewind it is cleared and has to fill again, so back-to-back rewinds cannot happen even with a short cooldown. The first rewind of a fight needs a full record too.
-- **What is restored:** position, and health only if `oldHealth x healPercent` (capped at max health) is higher than the current health.
-- **Teleport:** the boss lands at the exact old position with no safety check, with a particle trail from where it was.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases)
-
-### `gravity_well`
-
-A funnel of portal particles forms around the boss. Players inside it float upward with Levitation and are dragged toward the boss. When it ends, the Levitation runs out and they fall, taking fall damage and optional impact damage.
-
-**How players beat it:** Stay outside the radius, or fight your way out of the pull. Bring Slow Falling or water for the drop.
-
-| | |
-|---|---|
-| Hits | Survival and adventure players within `radius` of the boss. Friendly-fire settings do not apply. |
-| Damage | Magic, ignores armor (only the optional `impactDamage`). The fall is normal fall damage. |
-| Boss while casting | Keeps moving and fighting. The well moves with it. |
-| Starts when | Target within `radius` + 6 blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `radius` | `8.0` | Well radius in blocks (a sphere around the boss). The cast starts when the target is within this plus 6. |
-| `pullStrength` | `0.5` | Horizontal pull toward the boss. Each step adds `pullStrength x 0.15` to the player's speed. `0` = no pull. |
-| `levitationAmplifier` | `2` | Levitation level minus 1. `2` is Levitation III. Higher lifts faster and higher. |
-| `duration` | `50` | How long the well lasts, about 5 s. `0` or less ends it after one step. |
-| `impactDamage` | `0.0` | Magic damage when the well ends. `0` or less = none. Ability multipliers apply. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the cast starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "gravity_well", "cooldownTicks": 260, "params": { "radius": 9, "duration": 60, "levitationAmplifier": 2, "impactDamage": 6 } }
-```
-
-#### Details
-
-- **Timing at the defaults:** the well lasts about 5 s. Players keep rising for the whole time, then fall about half a second after it ends.
-- **Pull:** players already within 1 block of the boss horizontally are not pulled. The pull is gentle at the default strength.
-- **Levitation:** it is re-applied every step with a 12 tick (0.6 s) length so it ends right after the well does.
-- **Impact:** `impactDamage` hits players within `radius` of the boss when the well ends, even if the ability was cut short by a phase change.
-- **Cooldown:** starts when the well ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases)
-
-### `shadow_clone`
-
-The boss spawns a few copies of itself. They look the same, with the same skin, equipment, size and speed, but have 1 health and hit for 1 damage by default. When a clone dies it bursts into black smoke and can give a debuff to the player who killed it.
-
-**How players beat it:** Work out which one is real. At the defaults the clones die in one hit and the real boss does not. If the clones carry a debuff, be careful who lands the killing blow.
-
-| | |
-|---|---|
-| Hits | The clones attack like melee minions. The debuff goes to a player who kills one. |
-| Damage | Each clone's melee damage (`damage`). It is the clone's own attack, not ability damage. |
-| Boss while casting | Not a cast. It keeps moving and fighting. |
-| Starts when | The boss has a living target and no clones from the last wave are still alive |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `count` | `3` | Clones per wave. Minimum 1. |
-| `health` | `1.0` | Health of each clone. |
-| `damage` | `1.0` | Melee damage of each clone. |
-| `debuff` | none | Effect id given to the player who kills a clone, such as `minecraft:blindness`. Missing or unknown ids are ignored with no warning, so no debuff. |
-| `debuffSeconds` | `5` | Length of the debuff in seconds (the number is a whole number of seconds, times 20). |
-| `debuffAmplifier` | `0` | Debuff level minus 1. `0` = level I. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the clones spawn. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "shadow_clone", "cooldownTicks": 300, "params": { "count": 3, "health": 1, "damage": 2, "debuff": "minecraft:blindness", "debuffSeconds": 4, "debuffAmplifier": 0 } }
-```
-
-#### Details
-
-- **Spawn:** each clone appears 1.5 to 3.5 blocks from the boss at a random angle, already targeting the boss's target.
-- **Copies:** the clones copy the boss's name, size, reach, speed, equipment, skin and disguise. They follow the boss. Their armor and knockback resistance are 0.
-- **They are minions:** the boss registers them like any other minion, so [sacrifice_minion](#sacrifice_minion) can eat them.
-- **Debuff:** only if the last thing to hit the clone was a player. A clone that is sacrificed or removed gives no debuff.
-- **Cooldown:** the ability stays active as long as any clone lives. The cooldown starts when the last one dies, and a new wave only comes after that.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Minions](#minions-2), [sacrifice_minion](#sacrifice_minion)
-
-### `blink_strike`
-
-The boss stops and a warning ring closes in on its target. After the windup it teleports just behind the target and slashes the spot where they stand.
-
-**How players beat it:** The ring follows the target until the strike, so you cannot walk out of it. Armor reduces the hit, so plan to absorb it. Other players can avoid it by staying out of the ring.
-
-| | |
-|---|---|
-| Hits | Survival and adventure players near the target's position. Friendly-fire settings do not apply. |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still until it teleports |
-| Starts when | Target within `maxRange` blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `maxRange` | `18.0` | The target must be within this many blocks for the ability to start. |
-| `backstepDistance` | `2.2` | How far behind the target (the opposite way they are facing) the boss lands. |
-| `strikeRadius` | `2.8` | Radius of the strike around the target's position, in blocks. |
-| `damage` | `10.0` | Damage to each player hit. Ability multipliers apply. |
-| `knockback` | `0.9` | Horizontal push away from where the boss lands. A 0.35 upward push is always added. |
-| `windupTicks` | `16` | Warning time before the strike, about 1.6 s. `0` strikes on the first step. |
-
-This ability has no `taunt` setting.
-
-#### Example
-
-```json
-{ "type": "blink_strike", "cooldownTicks": 160, "params": { "maxRange": 18, "strikeRadius": 2.8, "damage": 10, "windupTicks": 16 } }
-```
-
-#### Details
-
-- **Timing at the defaults:** the ring tightens for about 1.6 s, the strike comes right after it, and the cast ends about 0.8 s later (about 2.4 s in total). The cooldown starts then.
-- **Aim follows the target:** during the whole windup the strike centre is the target's current position, and the boss lands behind them at the end. The strike hits the target (and anyone within `strikeRadius`, from 0.5 blocks below to 2.5 above) wherever they stand at that moment.
-- **Landing spot:** the boss looks for a safe, standable spot `backstepDistance` behind the target, up to 4 blocks up or down. If none, it tries 8 spots in a circle, and if all fail it stays where it is and the strike still happens.
-- **Cooldown:** starts when the cast ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases)
-
-### `curse_bomb`
-
-The boss marks the nearest players. They glow and a ring of soul particles grows around their feet. When the timer ends, a blast goes off centred on each marked player, wherever they have moved to.
-
-**How players beat it:** Do not stand next to a marked player. Marked players should run away from the group, since the blast follows them and hurts everyone in its radius.
-
-| | |
-|---|---|
-| Hits | Survival and adventure players in each blast. Friendly-fire settings do not apply. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a living target and at least one survival or adventure player is within `targetRadius` |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `targetRadius` | `24.0` | Players are chosen from a box this many blocks out from the boss in every direction (a cube, not a sphere). |
-| `blastRadius` | `4.0` | Radius of each blast around its marked player, in blocks. |
-| `damage` | `9.0` | Magic damage to each player in a blast. Ability multipliers apply. |
-| `knockback` | `0.8` | Horizontal push away from the blast centre. A 0.35 upward push is always added. |
-| `markTicks` | `60` | Time from the mark to the blast, about 6 s. |
-| `maxTargets` | `2` | How many players are marked: the nearest ones. Use 1 or more. `0` means it never starts, and a negative number raises an error. |
-| `hitMarkedPlayer` | `true` | `false` makes a marked player immune to their own blast. Other marked players' blasts still hit them. |
-
-This ability has no `taunt` setting.
-
-#### Example
-
-```json
-{ "type": "curse_bomb", "cooldownTicks": 260, "params": { "maxTargets": 2, "markTicks": 60, "blastRadius": 4, "damage": 9 } }
-```
-
-#### Details
-
-- **Timing at the defaults:** the mark lasts about 6 s, the blast goes off right after it, and the ability ends about 0.8 s later.
-- **Glowing:** each marked player glows from the mark until the blast, and Glowing is removed when the ability ends.
-- **Blast position:** the centre is wherever the player is at the moment of detonation. The blast reaches 1 block below and 2.5 above that point.
-- **Several blasts:** a player in the overlap of two blasts is hit by each.
-- **Dropped marks:** a marked player who dies or goes creative or spectator is dropped from the mark with no blast.
-- **Cooldown:** starts when the ability ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [doom_mark](#doom_mark), [Factions](#factions)
-
-### `soul_tether`
-
-The boss ties soul chains to the nearest players. Each chain pulls the player toward the boss and pulses damage. If a player gets too far away, the chain snaps, hurts them and yanks them back.
-
-**How players beat it:** Stay close to the boss, inside `breakDistance`. Be careful at the start: any player already farther than `breakDistance` is snapped immediately.
-
-| | |
-|---|---|
-| Hits | Survival and adventure players tied to the boss. Friendly-fire settings do not apply. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving and fighting |
-| Starts when | The boss has a living target and at least one survival or adventure player is within `targetRadius` |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `targetRadius` | `22.0` | Players are chosen from a box this many blocks out from the boss in every direction (a cube, not a sphere). |
-| `breakDistance` | `16.0` | A tethered player at or beyond this distance from the boss snaps the chain. Values under 1 are treated as 1 in the pull formula. |
-| `pullStrength` | `0.16` | Pull toward the boss each step, scaled up to this at `breakDistance`. `0` = no pull. |
-| `pulseDamage` | `2.0` | Magic damage per pulse. `0` or less = no pulses. |
-| `snapDamage` | `8.0` | Magic damage when a chain snaps. |
-| `durationTicks` | `90` | How long the tether lasts, about 9 s. |
-| `damageInterval` | `20` | Time between pulses, about 2 s. `0` or less = no pulses. |
-| `maxTargets` | `2` | How many players are tied: the nearest ones. Use 1 or more. `0` means it never starts, and a negative number raises an error. |
-
-This ability has no `taunt` setting.
-
-#### Example
-
-```json
-{ "type": "soul_tether", "cooldownTicks": 240, "params": { "maxTargets": 2, "breakDistance": 14, "pulseDamage": 3, "snapDamage": 10 } }
-```
-
-#### Details
-
-- **Timing at the defaults:** it lasts about 9 s with a pulse about every 2 s. The ability ends early if every tethered player is gone or snapped.
-- **Default trap:** `targetRadius` (22) is larger than `breakDistance` (16), so players between 16 and 22 blocks away snap at once. Raise `breakDistance` or lower `targetRadius` if you do not want that.
-- **Pull:** each step the player is pushed toward the boss horizontally by `pullStrength` times `distance / breakDistance` (at most 1).
-- **Snap:** the player takes `snapDamage`, is thrown toward the boss (1.1 horizontal, 0.45 up) and is released from the tether. Chains that last the whole duration do not snap on expiry.
-- **Dropped players:** a player who dies or goes creative or spectator is released.
-- **Cooldown:** starts when the ability ends.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [gravity_well](#gravity_well), [Factions](#factions)
-
-### `wind_charge`
-
-The boss jumps high toward its target and, when it lands, smashes the ground with a burst of wind. Everything close to the landing spot takes damage and is thrown up and away. The damage is set by this ability, not by the item the boss holds, so a boss can wield a mace for looks and hit for any amount.
-
-**How players beat it:** Watch where the boss will come down and be more than `radius` blocks from that spot when it lands. The leap is short, so you can usually simply back away.
-
-| | |
-|---|---|
-| Hits | Any mob the boss may hit, including creative players (they take no damage). Friendly-fire settings apply. |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Leaps: it cannot walk, turn or jump on its own until it lands |
-| Starts when | The boss is standing on the ground and the target is between `minRange` and `maxRange` blocks away |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `damage` | `8.0` | Base damage on landing. Ability multipliers apply. |
-| `fallDamagePerBlock` | `0.0` | Extra damage for each block the boss fell from the top of its leap to the landing. `0` = no bonus. |
-| `maxFallBonus` | `20.0` | Most extra damage the fall bonus can add. |
-| `radius` | `3.0` | Slam radius in blocks, measured from the boss. |
-| `knockback` | `1.1` | Horizontal push away from the boss. |
-| `launchPower` | `0.7` | Upward push on everything hit. |
-| `jumpPower` | `1.0` | Upward speed of the leap. Vanilla jump is about 0.42. |
-| `horizontalSpeed` | `0.5` | Forward speed of the leap, in blocks per game tick at takeoff. It fades quickly in the air. |
-| `selfNoFallDamage` | `true` | The boss takes no fall damage from the landing. |
-| `minRange` | `3.0` | The target must be at least this far for the ability to start. |
-| `maxRange` | `12.0` | The target must be no farther than this. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the leap starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "wind_charge", "cooldownTicks": 200, "params": { "damage": 12, "fallDamagePerBlock": 1.0, "maxFallBonus": 8, "radius": 4, "taunt": "&bFeel the wind!" } }
-```
-
-#### Details
-
-- **The leap:** at the defaults it lasts about 1.25 s, rises about 6 blocks and carries the boss about 5 blocks forward. Targets farther than that are not reached, so `maxRange` above about 8 makes the slam land short.
-- **The slam:** triggers on the first landing after the boss has been airborne for a moment. If the boss never lands, the ability gives up after about 10 s.
-- **Fall bonus:** `fallDamagePerBlock` x the blocks fallen from the highest point, capped at `maxFallBonus`.
-- **Hit shape:** every allowed entity whose position is within `radius` of the boss. Hit entities are pushed away with `knockback` and up with `launchPower`.
-- **Cooldown:** starts when the boss lands.
-- **Holding a real mace:** a mace in the boss's hand gets the normal vanilla smash on its own. The two are independent.
-
-**Works on:** every version and loader. On 1.20.1 the wind particles and sound are different, because Minecraft 1.20.1 has no wind charge effects.
-
-**See also:** [Abilities](#abilities), [Equipment](#equipment), [Factions](#factions)
-
-### `earthquake`
-
-The boss stomps, then a crack runs along the ground toward its target and launches every player it passes under. The direction is locked when the stomp ends, so players can sidestep it. The crack climbs 1-block steps, follows drops of up to 4 blocks, and stops at taller walls, deeper drops or unloaded chunks. No blocks are changed.
-
-**How players beat it:** Watch the stomp and step out of the line before the crack starts moving, then keep to the side. The crack only goes where it was aimed.
-
-| | |
-|---|---|
-| Hits | Survival and adventure players, each at most once per cast. Creative and spectator players, and anyone the boss's friendly-fire settings protect, are ignored. |
-| Damage | Normal mob attack, armor applies |
-| Boss while casting | Stands still and does not attack until the crack ends (about 4 s at the defaults). The cast fails if the boss is not standing near the ground. |
-| Starts when | Target within `range` blocks |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `range` | `20.0` | The target must be within this many blocks of the boss to start the cast. |
-| `length` | `16.0` | How far the crack travels, in blocks. |
-| `width` | `3.0` | Players within half this distance of the crack are hit. Must be above 0. |
-| `speed` | `0.4` | Blocks the crack moves per tick. At least `0.05`. |
-| `windupTicks` | `40` | Stomp before the crack starts, `40` is 2 s. At least 1. |
-| `damage` | `8.0` | Damage per player as a normal mob attack, so armor applies. Ability multipliers apply. `0` = launch only. |
-| `launchPower` | `0.9` | Upward launch speed. The player keeps their sideways speed. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the stomp starts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "earthquake", "cooldownTicks": 160, "params": { "length": 20, "damage": 9, "taunt": "&6The ground splits!" } }
-```
-
-#### Details
-
-- **Real ticks:** this ability counts real game ticks, so `20` is 1 s. The usual doubling does not apply. `cooldownTicks` still counts every 2nd tick, so `160` is about 16 s.
-- **Timing at the defaults:** the stomp lasts 2 s, and the crack covers 16 blocks at 0.4 blocks per tick in about 2 s, so the cast takes about 4 s. The cooldown starts then.
-- **Aim:** the direction is chosen when the stomp ends, not when it begins.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [Phases](#phases), [Factions](#factions)
-
-### `doom_mark`
-
-The boss marks one player with a ring over their head and a ticking sound that speeds up. It marks the boss's target if that is a valid player in range, otherwise a random one. When the countdown ends, the mark goes off only if the boss can see the player and the player is within `range` x 1.5.
-
-**How players beat it:** Break line of sight with a wall or pillar, or get far enough away, before the countdown ends. Only the final moment counts, so stepping back into view just before the end still gets you hit.
-
-| | |
-|---|---|
-| Hits | One player at a time: a survival or adventure player. Friendly-fire settings apply. |
-| Damage | Magic, ignores armor (Resistance and Protection still reduce it) |
-| Boss while casting | Keeps moving and fighting during the countdown |
-| Starts when | A valid player is within `range` blocks. The boss does not need a target and no line of sight is needed to start. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `range` | `24.0` | How far from the boss a player can be marked. |
-| `delayTicks` | `60` | Countdown before the mark goes off, `60` is 3 s. At least 1. |
-| `damage` | `20.0` | Magic damage when it goes off. Ability multipliers apply. |
-| `warnMessage` | none | Optional chat message to the marked player, for example `"&4Break line of sight!"`. |
-| `escapeMessage` | `&7The mark fades.` | Sent to the player when the mark fades. An empty string sends nothing. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when the mark is placed. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "doom_mark", "cooldownTicks": 240, "params": { "delayTicks": 80, "damage": 24, "taunt": "&4You cannot hide." } }
-```
-
-#### Details
-
-- **Real ticks:** `delayTicks` counts real game ticks, so `20` is 1 s. The usual doubling does not apply. `cooldownTicks` still counts every 2nd tick, so `240` is about 24 s.
-- **Who is picked:** the boss's target if it is a valid player in range, otherwise a random valid player in range.
-- **The check:** only the last moment counts. At the end, the mark detonates if the player is within `range` x 1.5 of the boss and the boss has line of sight to them. Otherwise it fades with `escapeMessage`.
-- **Dropped marks:** the mark ends silently (no damage, no message) if the player dies, respawns, logs out, changes dimension, or switches to creative or spectator.
-- **Cooldown:** starts once the mark resolves.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [curse_bomb](#curse_bomb), [Factions](#factions)
-
-### `bone_cage`
-
-The boss traps players in a ring of bone particles around the spot where they stood when it was cast. The cage does not follow them. Caged players are slowed, and anyone who walks, sprints, pearls or is knocked past the wall is pushed back inside and hurt.
-
-**How players beat it:** Stay inside and fight. Crossing the wall only costs health. The boss can walk in and out, so it can be hit from inside. Wait for the cage to expire.
-
-| | |
-|---|---|
-| Hits | Survival and adventure players, up to `maxTargets` per cast. Friendly-fire settings apply. |
-| Damage | Magic, ignores armor |
-| Boss while casting | Keeps moving and fighting, and walks in and out freely |
-| Starts when | A survival or adventure player is within `range` blocks. The boss does not need a target. |
-
-#### Settings
-
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `range` | `16.0` | Players within this many blocks of the boss can be caged. |
-| `radius` | `2.5` | Cage radius in blocks. At least 1. |
-| `durationTicks` | `80` | How long the cages last, `80` is 4 s. At least 1. |
-| `wallDamage` | `4.0` | Magic damage each time a player is pushed back in, at most once per 10 ticks per player. Ability multipliers apply. `0` = none. |
-| `slowness` | `1` | Slowness level minus 1. `0` = Slowness I, `1` = Slowness II. Below `0` = no slowness. |
-| `maxTargets` | `1` | Players caged per cast. At least 1. The boss's target first, then the nearest. |
-| `taunt` | none | Chat line sent as `[Boss] text` to players within 48 blocks when it casts. `&` colour codes work. |
-
-#### Example
-
-```json
-{ "type": "bone_cage", "cooldownTicks": 220, "params": { "maxTargets": 2, "radius": 3, "wallDamage": 5 } }
-```
-
-#### Details
-
-- **Real ticks:** `durationTicks` counts real game ticks, so `20` is 1 s. The usual doubling does not apply. `cooldownTicks` still counts every 2nd tick, so `220` is about 22 s.
-- **No height limit:** the particles stop about 3 blocks up, but the wall has no height limit, so jumping or flying does not get you out.
-- **Pushing back:** a player outside the wall is moved back just inside it and loses their outward speed. A player on a mount is dismounted.
-- **Early release:** a cage breaks if its player dies, logs out, changes dimension, or switches to creative or spectator. All cages break when the boss dies or the time runs out.
-- **Cooldown:** starts when the cages end.
-
-**Works on:** every version and loader.
-
-**See also:** [Abilities](#abilities), [soul_tether](#soul_tether), [Factions](#factions)
+**Works on:** every version and loader. **See also:** [Abilities](#abilities) · [Phases](#phases) · [Settings File](#settings-file) · [Rages and Enrage](#rages-and-enrage)
 
 ## Loot
 
 The `loot` list says what a boss (or a minion) drops when it dies. Each entry is rolled on its own, so you can mix sure drops with rare ones. By default everything falls on the ground in one pile. For a raid where every player gets their own roll, add a `rewards` block, see [Raid Rewards](#raid-rewards).
 
 `loot` is a root field of a boss file and of a minion file. A [variant](#variants) can carry its own `loot` list that replaces the boss's list.
+
+> [!TIP]
+> Start with one sure drop (`chance` `1.0`) so players always feel rewarded, then add one or two rare entries. Run `/boss validate` after editing, it catches entries with no `item` or `toolId`.
+
+### Quick example
+
+A boss that drops 10 to 120 diamonds half of the time, a named sword 15 percent of the time and a nether star 5 percent of the time. The sword's `nbt` is one JSON string, so its inner quotes are escaped.
 
 ```json
 {
@@ -4530,6 +7518,8 @@ The `loot` list says what a boss (or a minion) drops when it dies. Each entry is
 
 ### Entry fields
 
+Each entry is one drop. Entries are rolled one after another, and one entry failing its `chance` never affects the others.
+
 | Field | Default | What it does |
 |-------|---------|--------------|
 | `item` | none | Item id such as `minecraft:diamond` or `mymod:item`. An entry needs `item` or `toolId`, otherwise it is skipped and `/boss validate` says so. |
@@ -4538,7 +7528,7 @@ The `loot` list says what a boss (or a minion) drops when it dies. Each entry is
 | `count` | `1` | Fixed amount. Ignored when `minCount` or `maxCount` is set. A value below `1` counts as `1`. |
 | `minCount` | none | Low end of a random amount. |
 | `maxCount` | none | High end of a random amount. |
-| `chance` | `1.0` | Chance to drop, from `0` to `1`. `1.0` always drops, `0.05` is 5 percent. |
+| `chance` | `1.0` | Chance to drop, from `0` to `1`. `1.0` always drops, `0.5` is a coin flip, `0.05` is 5 percent. In per-player mode this is the base chance before damage luck. |
 
 Fields used only in per-player mode (they are ignored in the default shared mode):
 
@@ -4547,6 +7537,57 @@ Fields used only in per-player mode (they are ignored in the default shared mode
 | `unique` | `false` | Rolled once for the whole raid and given to exactly one player. |
 | `damageLuck` | the `rewards` value | Overrides `rewards.damageLuck` for this entry. `0` to `1`, values outside are clamped. |
 | `topRanks` | `0` | Only the top N damage dealers can get this entry. `0` means every eligible player. |
+
+### Examples
+
+**Starter drop.** One guaranteed item and a rare bonus. Good for a first boss.
+
+```json
+{
+  "loot": [
+    { "item": "minecraft:iron_ingot", "minCount": 3, "maxCount": 8 },
+    { "item": "minecraft:diamond", "chance": 0.1 }
+  ]
+}
+```
+
+**Named, enchanted trophy.** A single item with a custom name and enchantment, rare enough to feel special.
+
+```json
+{
+  "item": "minecraft:netherite_axe",
+  "nbt": "{display:{Name:'{\"text\":\"Wardens Edge\",\"color\":\"red\",\"italic\":false}'},Enchantments:[{id:\"minecraft:sharpness\",lvl:5}]}",
+  "chance": 0.08
+}
+```
+
+**Hard variant, better loot.** The normal boss drops common items. The `hard` variant replaces the whole list, and its `lootMultiplier` doubles the counts.
+
+```json
+{
+  "loot": [ { "item": "minecraft:emerald", "minCount": 2, "maxCount": 5 } ],
+  "variants": {
+    "hard": {
+      "lootMultiplier": 2.0,
+      "loot": [
+        { "item": "minecraft:emerald", "minCount": 5, "maxCount": 10 },
+        { "item": "minecraft:netherite_scrap", "minCount": 1, "maxCount": 3, "chance": 0.4 }
+      ]
+    }
+  }
+}
+```
+
+**Raid drop.** A one-of-a-kind weapon that favours the best fighters, plus a drop only the top 3 can win. This needs a `rewards` block with `"lootMode": "per_player"`, see [Raid Rewards](#raid-rewards).
+
+```json
+{
+  "loot": [
+    { "toolId": "void_reaver", "unique": true, "chance": 0.3, "damageLuck": 0.8 },
+    { "item": "minecraft:enchanted_golden_apple", "chance": 0.5, "topRanks": 3 }
+  ]
+}
+```
 
 ### Amounts
 
@@ -4566,6 +7607,9 @@ Variant and affix `lootMultiplier` values multiply `count`, `minCount` and `maxC
 
 An item id that does not exist is skipped and a warning is written to the server log when the drop happens. `/boss validate` only checks that the id is written correctly (lowercase, optional namespace).
 
+> [!WARNING]
+> A misspelled item id is not noticed until the boss dies, and then it only shows up in the server log. Kill a test boss on a throwaway world after you change a table and read the log.
+
 ### NBT
 
 `nbt` is a legacy NBT text. Write it as one JSON string, with inner quotes escaped.
@@ -4574,15 +7618,25 @@ An item id that does not exist is skipped and a warning is written to the server
 - On newer versions the mod turns these keys into item components: `Enchantments`, `display` (`Name` and `Lore` as JSON text), `CustomModelData`, `AttributeModifiers`, `Damage`, `Unbreakable` and `RepairCost`. Any other key is stored in the item's custom data.
 - If the text cannot be parsed, a warning is logged and the item drops without it.
 
-**Works on:** every version and loader. `nbt` is read as components on 1.20.5 and newer, as plain NBT on 1.20.1.
+> [!NOTE]
+> `toolId` items need the optional Fiw Custom Items mod and do not work on 1.20.1, see [Fiw Custom Items](#fiw-custom-items-1).
 
-**See also:** [Raid Rewards](#raid-rewards), [Variants](#variants), [Fiw Custom Items](#fiw-custom-items-1), [Minions](#minions-2)
+---
+
+**Works on:** every version and loader. `nbt` is read as components on 1.20.5 and newer, as plain NBT on 1.20.1. **See also:** [Raid Rewards](#raid-rewards) · [Variants](#variants) · [Fiw Custom Items](#fiw-custom-items-1) · [Minions](#minions-2)
 
 ## Raid Rewards
 
 Raid rewards turn a boss into an MMO style raid. Everyone who really fought it rolls the loot table on their own and receives the items straight in their inventory. No one fights over a ground pile and no one player takes everything. You can also run commands for the killer, the top damage dealer and every participant.
 
 Add a `rewards` block to the boss file. Without it the boss keeps the classic behaviour: its [loot](#loot) drops once on the ground.
+
+> [!TIP]
+> Quickest start: add `"rewards": { "lootMode": "per_player" }` and leave everything else out. Every player who did at least 5 percent of the boss's health gets their own roll of the `loot` list.
+
+### Quick example
+
+A raid boss. Each fighter rolls diamonds, the top 3 can win golden apples, one lucky player gets the unique sword, and the top dealer gets a nether star. Everyone is locked out for 24 hours.
 
 ```json
 {
@@ -4623,7 +7677,73 @@ A complete boss is in [`examples/raid/raid_titan.json`](https://github.com/Fi3w0
 | `lockoutPerVariant` | `false` | `false`: one lockout for the boss, shared by all its variants. `true`: each variant has its own. |
 | `lockoutMessage` | `&7You looted {boss}&7 recently. No rewards for another {time}.` | Sent to a locked-out player. Placeholders: `{boss}`, `{time}` (such as `1h 05m` or `12m 30s`). Empty means no message. |
 
+#### minDamagePercent
+
+The bar to count as a real fighter. At `5.0`, a 1000 HP boss needs 50 damage from you. Raise it to `10` or more to stop players who tag along for one hit. Set `0` for small bosses where everyone in the fight record should be paid.
+
+#### damageLuck and maxChance
+
+With `damageLuck` `0` every eligible player has the same odds, which is friendly to support players. With `1` odds follow damage: someone who dealt twice the average gets twice the `chance`. Values like `0.5` blend the two. `maxChance` stops the boost from reaching 100 percent. Example: an entry with `chance` `0.3`, `damageLuck` `1` and `maxChance` `0.9` can give the top dealer up to 90 percent, never more.
+
+#### lockoutHours
+
+Use it to make the boss a daily or weekly event: `24` for daily, `168` for weekly. It counts real time and uses the player's id, so a rename does not reset it.
+
 The three command lists use the placeholders below. The `minDamagePercent` check uses the boss's final health, after its variant and affixes.
+
+### Examples
+
+**Everyone gets a roll.** The simplest raid setup. Every fighter gets their own roll for each entry.
+
+```json
+{
+  "rewards": { "lootMode": "per_player" },
+  "loot": [ { "item": "minecraft:diamond", "minCount": 2, "maxCount": 6 } ]
+}
+```
+
+**Reward effort.** Higher damage means better odds, and the top 3 get a bonus drop. A player must deal 10 percent to qualify.
+
+```json
+{
+  "rewards": { "lootMode": "per_player", "minDamagePercent": 10.0, "damageLuck": 0.7, "maxChance": 0.95 },
+  "loot": [
+    { "item": "minecraft:diamond", "minCount": 3, "maxCount": 8 },
+    { "item": "minecraft:enchanted_golden_apple", "chance": 0.4, "topRanks": 3 }
+  ]
+}
+```
+
+**Weekly boss with a lockout.** The loot is per player, and a player who got rewards cannot get more for a week. The locked-out message tells them how long is left.
+
+```json
+{
+  "rewards": {
+    "lootMode": "per_player",
+    "lockoutHours": 168,
+    "lockoutMessage": "&7You already looted {boss}&7. Come back in {time}."
+  },
+  "loot": [ { "item": "minecraft:netherite_ingot", "chance": 0.5 } ]
+}
+```
+
+**Hard variant with its own lockout.** Normal and hard are separate runs, so a player can loot each once a day. The hard variant also pays commands for the MVP.
+
+```json
+{
+  "rewards": {
+    "lootMode": "per_player",
+    "lockoutHours": 24,
+    "lockoutPerVariant": true,
+    "participantCommands": ["xp add {player} 10 levels"],
+    "mvpCommands": ["say {mvp} led the raid on {boss} with {percent}% of the damage!"]
+  },
+  "variants": {
+    "hard": { "healthMultiplier": 2.0, "lootMultiplier": 2.0 }
+  },
+  "loot": [ { "item": "minecraft:diamond", "minCount": 4, "maxCount": 10 } ]
+}
+```
 
 ### Who is eligible
 
@@ -4666,7 +7786,10 @@ Commands run as the server, with their output hidden. A leading `/` is allowed a
 
 With `lockoutHours` above `0`, every eligible player who is not already locked gets locked for that many hours as soon as the boss dies. A player who is still locked is removed from the roll: no loot, no commands, and they are not counted in `{participants}`. They still appear in the [Fight Summary](#fight-summary-1) and are told how long is left.
 
-Lockouts are saved in `config/fiw_bosses/data/lockouts.json` and survive restarts. A lockout cannot stop the classic ground drop, since anyone can pick that up. Use `per_player` loot together with `lockoutHours`.
+Lockouts are saved in `config/fiw_bosses/data/lockouts.json` and survive restarts.
+
+> [!WARNING]
+> A lockout cannot stop the classic ground drop, since anyone can pick that up. Always use `"lootMode": "per_player"` together with `lockoutHours`.
 
 ### Cases that earn nothing
 
@@ -4678,15 +7801,31 @@ Lockouts are saved in `config/fiw_bosses/data/lockouts.json` and survive restart
 
 The damage record is saved with the boss, so rewards survive a restart in the middle of a fight.
 
-**Works on:** every version and loader.
+> [!NOTE]
+> Reward commands run as the server and skip silently when a placeholder is empty. Test them on a throwaway boss, since a command with a typo shows no error in game.
 
-**See also:** [Loot](#loot), [Fight Summary](#fight-summary-1), [Kill Records](#kill-records), [Variants](#variants)
+---
+
+**Works on:** every version and loader. **See also:** [Loot](#loot) · [Fight Summary](#fight-summary-1) · [Kill Records](#kill-records) · [Variants](#variants)
 
 ## Fight Summary
 
 The fight summary is an optional chat recap sent when a boss dies: the killing blow, who dealt the most damage (with percent), who took the most damage, who fell, unique drops and how long the fight took. It is off by default.
 
 Only real participants appear. A player who never took part is never listed as "0 damage".
+
+> [!TIP]
+> Quickest start: run `/boss summary on` as an admin. It saves to `settings.json` and every boss sends the recap from the next kill.
+
+### Quick example
+
+Turn it on for the whole server in `settings.json`, with a top 5 list and a larger audience:
+
+```json
+{
+  "fightSummary": { "enabled": true, "topCount": 5, "broadcastRange": 96 }
+}
+```
 
 ### What it looks like
 
@@ -4740,7 +7879,45 @@ The global values live in `settings.json` under `fightSummary`. A boss can overr
 
 A section with no entries (nobody took damage, nobody died) is left out.
 
-Per-boss override, always on for this boss, only the damage ranking:
+#### Settings in practice
+
+- `topCount` sets how long the rankings are. `3` fits a 5-player group, `5` to `10` suits a raid. The `/boss summary top` command accepts `1` to `10`.
+- `broadcastRange` is only about outsiders. Participants always get the message wherever they are. Raise it for a world boss so onlookers see it, set `0` to tell only the fighters.
+- Turn off `showDamageTaken` and `showDeaths` when you do not want to shame players who died. Keep `showUniqueDrops` on for raids: it announces who won the rare item.
+- `showDuration` and `showKillingBlow` are cheap, keep them on.
+
+### Examples
+
+**Server default.** On for everybody, standard lists. This goes in `settings.json`.
+
+```json
+{ "fightSummary": { "enabled": true } }
+```
+
+**One boss only.** The global summary stays off. This boss, a raid boss, turns it on with a top 5.
+
+```json
+{
+  "id": "raid_titan",
+  "fightSummary": { "enabled": true, "topCount": 5 }
+}
+```
+
+**Quiet boss.** Damage ranking only, shown to the fighters and nobody else.
+
+```json
+{
+  "fightSummary": {
+    "enabled": true,
+    "showDamageTaken": false,
+    "showDeaths": false,
+    "showKillingBlow": false,
+    "broadcastRange": 0
+  }
+}
+```
+
+**Always on for this boss**, with the damage ranking only and a longer list:
 
 ```json
 {
@@ -4764,15 +7941,23 @@ These commands change the global values and save them to `settings.json`. They n
 /boss summary show <damage|taken|deaths|drops|killer|duration> <true|false>
 ```
 
-`/boss summary` rewrites the whole `settings.json`. If the file had a mistake when it was loaded, fix and reload it first, otherwise the defaults are saved over it.
+> [!WARNING]
+> `/boss summary` rewrites the whole `settings.json`. If the file had a mistake when it was loaded, fix and reload it first, otherwise the defaults are saved over it.
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Raid Rewards](#raid-rewards), [Settings File](#settings-file), [Discord Webhooks](#discord-webhooks), [Kill Records](#kill-records)
+**Works on:** every version and loader. **See also:** [Raid Rewards](#raid-rewards) · [Settings File](#settings-file) · [Discord Webhooks](#discord-webhooks) · [Kill Records](#kill-records)
 
 ## Summoning and Altars
 
 Players can start a boss themselves by right-clicking with a summon item, optionally on a specific block (an altar). Each entry in the boss's `summon` list is one way to do it. A boss can have several, for example a normal key and a hard key.
+
+> [!TIP]
+> Quickest start: `"summon": [ { "item": "minecraft:nether_star" } ]`. Right-click with a nether star anywhere and the boss appears. Add `altar` later when you have built a spot for it.
+
+### Quick example
+
+A renamed blaze rod that works only on a lodestone, with a 5 minute wait per player, and a custom item that calls the hard variant.
 
 ```json
 {
@@ -4808,6 +7993,60 @@ Each entry of `summon`:
 
 An entry with neither `item` nor `toolId` never matches anything.
 
+#### name, the key trick
+
+`item` alone matches every copy of that item, so every blaze rod in a player's chest works. Add `name` and only a renamed stack counts. Players rename items in an anvil, so for something they cannot make by hand give the item out as loot or use a `toolId` item. Colours are ignored when comparing, `&6Ember Key` matches a stack named `Ember Key`.
+
+#### consume and cooldownSeconds
+
+With `consume` `true` (the default) the key is a ticket: one item is used per summon. Set `false` for a reusable altar tool and limit abuse with `cooldownSeconds`. `300` is 5 minutes per player, `3600` is hourly. A cooldown only starts when the boss really spawns.
+
+### Examples
+
+**Simplest key.** Any nether star summons the boss on any block. The item is used up.
+
+```json
+{ "summon": [ { "item": "minecraft:nether_star" } ] }
+```
+
+**Altar boss that needs a key item.** Only a renamed blaze rod, and only on a lodestone. Players cannot start it with a plain blaze rod or on a random block. The boss appears on top of the lodestone.
+
+```json
+{
+  "summon": [
+    {
+      "item": "minecraft:blaze_rod",
+      "name": "&6Ember Key",
+      "altar": "minecraft:lodestone",
+      "message": "&e{player}&7 lit the altar. {boss}&7 awakens!"
+    }
+  ]
+}
+```
+
+**Normal and hard keys.** The first entry is the everyday version. The second, a pricier item at the same altar, calls the `hard` variant.
+
+```json
+{
+  "summon": [
+    { "item": "minecraft:blaze_rod", "name": "&6Ember Key", "altar": "minecraft:lodestone" },
+    { "item": "minecraft:nether_star", "altar": "minecraft:lodestone", "variant": "hard" }
+  ],
+  "variants": { "hard": { "healthMultiplier": 2.0, "lootMultiplier": 2.0 } }
+}
+```
+
+**Protected, rate-limited altar.** A reusable Fiw Custom Items key (`consume` `false`) with a per-player wait, plus a server cap so only one boss lives at a time. See [Spawn Limits](#spawn-limits).
+
+```json
+{
+  "summon": [
+    { "toolId": "storm_core", "altar": "minecraft:beacon", "consume": false, "cooldownSeconds": 1800 }
+  ],
+  "spawnLimits": { "maxAlive": 1, "cooldownSeconds": 600 }
+}
+```
+
 ### How it works
 
 - Works from either hand, on the server side only. A click that matches an entry always counts as used, even when the summon is refused, so a summon item does not also open the chest or door you clicked.
@@ -4826,17 +8065,26 @@ An entry with neither `item` nor `toolId` never matches anything.
 | On a side or bottom face of a block | In the space next to that face. |
 | In the air | On the ground about 5 blocks in front of you (flat direction, up to 3 blocks higher or 6 lower), or at your own position when there is no standable spot. Altar entries never fire in the air. |
 
-#### Protect your altars
+> [!WARNING]
+> FIW Bosses adds no build protection. Bosses never break blocks, but players can build around an altar during the fight, or break the altar block. Use a claim mod (FTB Chunks or similar) to protect altars and spawn points.
 
-FIW Bosses adds no build protection. Bosses never break blocks, but players can build around an altar during the fight. Use a claim mod (FTB Chunks or similar) to protect altars and spawn points.
+> [!NOTE]
+> A `toolId` summon entry needs Fiw Custom Items and never matches on 1.20.1, see [Fiw Custom Items](#fiw-custom-items-1).
 
-**Works on:** every version and loader.
+---
 
-**See also:** [Spawn Limits](#spawn-limits), [Variants](#variants), [Fiw Custom Items](#fiw-custom-items-1), [Schedules](#schedules)
+**Works on:** every version and loader, except `toolId` entries on 1.20.1. **See also:** [Spawn Limits](#spawn-limits) · [Variants](#variants) · [Fiw Custom Items](#fiw-custom-items-1) · [Schedules](#schedules)
 
 ## Spawn Limits
 
 Spawn limits stop players from spamming a boss. They cap how many of a boss can be alive and add a server-wide cooldown between summons. They only apply to **player summons** (summon items and altars, see [Summoning and Altars](#summoning-and-altars)). Admin `/boss spawn`, command blocks, [schedules](#schedules) and Fiw Custom Items `run_command` items are never limited.
+
+> [!TIP]
+> Quickest start: `"spawnLimits": { "maxAlive": 1 }`. Nobody can summon a second copy while one is alive.
+
+### Quick example
+
+One boss at a time, and a 30 minute pause on the whole server after each summon, with custom messages.
 
 ```json
 {
@@ -4862,7 +8110,39 @@ Spawn limits stop players from spamming a boss. They cap how many of a boss can 
 
 Placeholders in all three messages: `{boss}` (display name), `{alive}`, `{max}` and `{time}`. `{time}` reads like `1h 05m`, `12m 30s` or `45s`, and is `0s` in `aliveMessage`. `&` colour codes work.
 
+#### maxAlive or cooldown
+
+Use `maxAlive` when you want one fight at a time, it lifts as soon as the boss dies. Use `cooldownSeconds` when you want a pause between fights even if the first boss dies fast. Using both is common: `maxAlive` `1` and a `cooldownSeconds` of `600` means the boss cannot return for 10 minutes after the last summon. The cooldown counts from the summon, not from the kill.
+
 The per-player wait itself is not set here. It is `cooldownSeconds` inside each entry of the boss's `summon` list.
+
+### Examples
+
+**One at a time.** Nothing else.
+
+```json
+{ "spawnLimits": { "maxAlive": 1 } }
+```
+
+**Hourly world boss.** Anyone can summon it, but only once an hour for the whole server. A friendly message shows the remaining time.
+
+```json
+{
+  "spawnLimits": {
+    "cooldownSeconds": 3600,
+    "cooldownMessage": "&6{boss}&6 is resting. Try again in {time}."
+  }
+}
+```
+
+**Three allowed, per-player waits too.** Up to 3 alive, a short server pause, and each player also waits through their own entry cooldown (set in the boss's `summon` list, see [Summoning and Altars](#summoning-and-altars)).
+
+```json
+{
+  "spawnLimits": { "maxAlive": 3, "cooldownSeconds": 120, "aliveMessage": "&c{alive}/{max} {boss}&c are already awake." },
+  "summon": [ { "item": "minecraft:blaze_rod", "cooldownSeconds": 900 } ]
+}
+```
 
 ### How it is checked
 
@@ -4891,13 +8171,23 @@ Permission level 2.
 
 The first shows the alive count (as `1/1 alive` when `maxAlive` is set) and the remaining server-wide cooldown. `reset` clears the server-wide and per-player cooldowns and the alive list, then counts again the bosses of that id that are loaded right now. Use it if a boss was deleted by a world edit or a crash and the mod still thinks it is alive. Bosses in unloaded chunks are added back when their chunk loads.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> Limits do nothing against `/boss spawn`, command blocks and [schedules](#schedules). If a summoned boss seems stuck at "already awake" after you deleted it by editing the world, run `/boss limits <bossId> reset`.
 
-**See also:** [Summoning and Altars](#summoning-and-altars), [Schedules](#schedules), [Variants](#variants)
+---
+
+**Works on:** every version and loader. **See also:** [Summoning and Altars](#summoning-and-altars) · [Schedules](#schedules) · [Variants](#variants)
 
 ## Variants
 
 Variants are named versions of one boss, such as a "hard" mode with more health, more damage and better loot. A summon item, a schedule or `/boss spawn <id> variant <name>` picks the variant. The boss keeps its variant through restarts.
+
+> [!TIP]
+> Quickest start: add one variant with a bigger `healthMultiplier`, then run `/boss spawn <id> variant hard` to try it.
+
+### Quick example
+
+A "hard" mode with double health, 50 percent more damage and double loot.
 
 ```json
 {
@@ -4921,12 +8211,62 @@ A full boss is in [`examples/summon/ember_warden.json`](https://github.com/Fi3w0
 | Setting | Default | What it does |
 |---------|---------|--------------|
 | `displayName` | none | Replaces the boss's name on the nameplate, boss bar and messages. An empty value keeps the normal name. |
-| `healthMultiplier` | `1.0` | Multiplies max health. Zero or negative counts as `1.0`. |
-| `damageMultiplier` | `1.0` | Multiplies all damage the boss deals. Zero or negative counts as `1.0`. |
+| `healthMultiplier` | `1.0` | Multiplies max health. `1.5` is a mild step up, `2.0` doubles the length of the fight, `3.0` suits a big raid. Zero or negative counts as `1.0`. |
+| `damageMultiplier` | `1.0` | Multiplies all damage the boss deals, melee and abilities. `1.25` to `1.5` is enough, because armor still reduces it. Zero or negative counts as `1.0`. |
 | `meleeDamageMultiplier` | `1.0` | Multiplies melee hits only, on top of `damageMultiplier`. Zero or negative counts as `1.0`. |
 | `abilityDamageMultiplier` | `1.0` | Multiplies ability hits only, on top of `damageMultiplier`. Zero or negative counts as `1.0`. |
-| `lootMultiplier` | `1.0` | Multiplies loot counts, see below. |
+| `lootMultiplier` | `1.0` | Multiplies loot counts, see below. Reward harder variants with `1.5` to `2.0`. |
 | `loot` | none | A loot list that replaces the boss's own `loot` for this variant. |
+
+### Examples
+
+**Hard mode.** More health and damage, same loot table, bigger counts.
+
+```json
+{
+  "variants": {
+    "hard": { "healthMultiplier": 2.0, "damageMultiplier": 1.4, "lootMultiplier": 2.0 }
+  }
+}
+```
+
+**Glass cannon.** Squishy but hits hard with abilities, with melee untouched. Good for a boss that should feel dangerous but short.
+
+```json
+{
+  "variants": {
+    "frenzied": {
+      "displayName": "&cFrenzied Ember Warden",
+      "healthMultiplier": 0.6,
+      "abilityDamageMultiplier": 2.0
+    }
+  }
+}
+```
+
+**Hard variant with better loot.** The hard variant replaces the loot list with a better one, and the multiplier doubles it. The normal boss keeps its own list.
+
+```json
+{
+  "loot": [ { "item": "minecraft:iron_ingot", "minCount": 4, "maxCount": 8 } ],
+  "variants": {
+    "hard": {
+      "healthMultiplier": 2.0,
+      "lootMultiplier": 2.0,
+      "loot": [
+        { "item": "minecraft:diamond", "minCount": 3, "maxCount": 6 },
+        { "item": "minecraft:netherite_scrap", "chance": 0.35 }
+      ]
+    }
+  }
+}
+```
+
+**Nightly event.** A scheduled hard spawn at 20:00 every day, see [Schedules](#schedules). Schedules have no day-of-week setting.
+
+```json
+{ "id": "weekend_hard", "boss": "ember_warden", "variant": "hard", "times": ["20:00"], "locations": [ { "x": 0, "z": 0 } ] }
+```
 
 ### How a variant is picked
 
@@ -4949,15 +8289,25 @@ An unknown variant name is refused by the command ("has no variant"). From a sum
 - [Kill Records](#kill-records), spawn limits and the alive count count by boss id, so all variants share them.
 - The [Discord webhook](#discord-webhooks) shows the variant name.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> Variant names are case sensitive and a wrong name quietly spawns the normal boss from a schedule. Check the spelling in every `summon` entry and schedule, since `/boss validate` does not check schedules.
 
-**See also:** [Affixes](#affixes), [Summoning and Altars](#summoning-and-altars), [Schedules](#schedules), [Loot](#loot)
+---
+
+**Works on:** every version and loader. **See also:** [Affixes](#affixes) · [Summoning and Altars](#summoning-and-altars) · [Schedules](#schedules) · [Loot](#loot)
 
 ## Affixes
 
 Spawn affixes make the same boss play a little differently each time. Every time the boss spawns it rolls random affixes from a pool. Each affix puts a word in front of the boss's name and changes some stats. A boss with the `armored` affix is called "Armored Storm Sentinel".
 
 Affixes are rolled on every spawn route (`/boss spawn`, summon items, schedules). The boss keeps what it rolled through restarts and `/boss reload`.
+
+> [!TIP]
+> Quickest start: define `swift` and `armored` once in `settings.json` (see Shared affixes), then give a boss `"affixes": { "pool": [ { "id": "swift" }, { "id": "armored" } ] }`.
+
+### Quick example
+
+Each spawn has a 75 percent chance to roll one affix from the pool. `swift` is picked more often than `armored`, and `thundering` is defined right in the pool.
 
 ```json
 {
@@ -4989,7 +8339,7 @@ The `affixes` block in a boss file:
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
-| `chance` | `1.0` | Chance (`0` to `1`) that a spawn rolls any affixes at all. |
+| `chance` | `1.0` | Chance (`0` to `1`) that a spawn rolls any affixes at all. `1.0` means every boss is modified, `0.3` makes a modified boss a pleasant surprise. |
 | `count` | `1` | How many different affixes one spawn rolls. At most the number of usable entries in the pool, never the same one twice. `0` or less rolls none. |
 | `pool` | `[]` | The affixes to pick from. An empty pool rolls nothing. |
 | `nameFormat` | `{affixes} {name}` | The new name. `{affixes}` is the rolled names joined by spaces, `{name}` is the boss's own name (or its variant name). For example `{name} the {affixes}`. A format without `{name}` drops the boss's name, and `/boss validate` warns about it. |
@@ -5002,17 +8352,71 @@ Each entry in the pool, or each entry in the shared library:
 |---------|---------|--------------|
 | `id` | none, required | Name of the affix. It must not contain a comma, or it never rolls. A duplicate id in one pool uses the first only. |
 | `name` | none | Shown before the boss name. `&` colour codes work. |
-| `weight` | `1.0` | Relative chance to be picked. `0` or less never picks it. |
+| `weight` | `1.0` | Relative chance to be picked, compared with the other entries. Weights `3` and `1` give 75 and 25 percent. `0` or less never picks it. |
 | `healthMultiplier` | `1.0` | Multiplies max health. Zero or negative counts as `1.0`. |
 | `damageMultiplier` | `1.0` | Multiplies all damage the boss deals. Zero or negative counts as `1.0`. |
 | `meleeDamageMultiplier` | `1.0` | Multiplies melee hits only. Zero or negative counts as `1.0`. |
 | `abilityDamageMultiplier` | `1.0` | Multiplies ability hits only. Zero or negative counts as `1.0`. |
-| `speedMultiplier` | `1.0` | Multiplies the boss's movement speed. Zero or negative counts as `1.0`. |
+| `speedMultiplier` | `1.0` | Multiplies the boss's movement speed. `1.2` is noticeable, `1.5` is hard to outrun. Zero or negative counts as `1.0`. |
 | `armorBonus` | `0` | Added to the boss's `armor`. The result never goes below `0`. |
 | `lootMultiplier` | `1.0` | Multiplies loot counts, like a variant's. Never takes a count below `1`, and `unique` drops stay single. |
 | `abilities` | none | Extra abilities the boss uses in every phase, and in every rage that lists its own `abilities`. They are added after the phase's own abilities. |
 
 An affix that has no `name` and changes nothing never rolls. In a boss pool, an entry that sets only `id` (and maybe `weight`) takes everything from the shared library.
+
+### Examples
+
+**One affix for flavour.** Only a lone shared affix, always rolled. Needs `armored` in the shared library.
+
+```json
+{ "affixes": { "pool": [ { "id": "armored" } ] } }
+```
+
+**Occasional modifier.** A third of spawns roll one of three affixes, `swift` three times as often as the others.
+
+```json
+{
+  "affixes": {
+    "chance": 0.35,
+    "pool": [
+      { "id": "swift", "weight": 3 },
+      { "id": "armored", "weight": 1 },
+      { "id": "vampiric", "weight": 1 }
+    ]
+  }
+}
+```
+
+**Two affixes, custom name.** Always rolls two, shown as "Storm Sentinel the Swift Armored".
+
+```json
+{
+  "affixes": {
+    "count": 2,
+    "nameFormat": "{name} the {affixes}",
+    "pool": [ { "id": "swift" }, { "id": "armored" }, { "id": "vampiric" } ]
+  }
+}
+```
+
+**Affix with a new ability and better loot.** Half of the spawns, hard variant or not, add lightning and 1.5 times the loot.
+
+```json
+{
+  "variants": { "hard": { "healthMultiplier": 2.0, "lootMultiplier": 1.5 } },
+  "affixes": {
+    "chance": 0.5,
+    "pool": [
+      {
+        "id": "stormcalled",
+        "name": "&eStormcalled",
+        "lootMultiplier": 1.5,
+        "abilities": [ { "type": "chain_lightning", "cooldownTicks": 140, "params": { "damage": 6.0 } } ]
+      }
+    ]
+  }
+}
+```
 
 ### Shared affixes
 
@@ -5038,13 +8442,22 @@ A pool entry that names an id the library does not have, and sets nothing else, 
 - A boss that is already alive keeps the affixes it rolled. If an affix is later removed from both the pool and `settings.json`, that boss loses it on its next load and the log says so.
 - Admins can read what a boss rolled with `/data get entity <boss> BossAffixes`.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> An affix id with a comma never rolls, and an affix with no `name` that changes nothing never rolls either. If a boss never gets its affix, run `/boss validate`.
 
-**See also:** [Variants](#variants), [Settings File](#settings-file), [Phases](#phases), [Loot](#loot)
+> [!NOTE]
+> The name appears everywhere the boss name does: the nameplate, boss bar, messages and the [Discord webhook](#discord-webhooks).
+
+---
+
+**Works on:** every version and loader. **See also:** [Variants](#variants) · [Settings File](#settings-file) · [Phases](#phases) · [Loot](#loot)
 
 ## Schedules
 
 Schedules make a boss spawn on its own at a set place, either every N minutes or at fixed times of day, with server-wide countdown messages first. Use them for world events. At most one boss from a schedule is alive at a time. While the last one lives (even in an unloaded chunk) the schedule skips its turn.
+
+> [!TIP]
+> Quickest start: copy `examples/schedules/clockwork_guardian.json` into `config/fiw_bosses/bosses/`, run `/boss reload`, then use `/boss schedule trigger clockwork_guardian` to see the countdown and spawn now.
 
 There are two places to write a schedule:
 
@@ -5052,6 +8465,10 @@ There are two places to write a schedule:
 - In a boss file as `"schedule": { ... }`. `id` and `boss` default to that boss. A `boss` that names another boss is ignored with a warning.
 
 If the same boss is scheduled in both places, the boss file wins and the `settings.json` entry is ignored. `/boss reload` and the server log list every problem found. `examples/schedules/clockwork_guardian.json` is a working boss file with an interval schedule. Copy it to `config/fiw_bosses/bosses/`.
+
+### Quick example
+
+Two daily spawns of a hard Ember Warden in the Nether, at 18:00 and 21:30 server time, at one of two places, with a countdown at 10 minutes, 1 minute and 10 seconds.
 
 ```json
 {
@@ -5073,7 +8490,7 @@ If the same boss is scheduled in both places, the boss file wins and the `settin
 }
 ```
 
-The same inside a boss file (the schedule goes in the boss's own JSON):
+The same idea inside a boss file (the schedule goes in the boss's own JSON, and `id` and `boss` default to that boss):
 
 ```json
 {
@@ -5116,7 +8533,66 @@ Each location:
 | `x`, `z` | `0` | Block position. |
 | `y` | none | Height. When left out, the boss stands on the top block at that spot. |
 
+#### intervalMinutes or times
+
+`intervalMinutes` is a repeating timer: `30` spawns every half hour, good for a busy server's roaming boss. `times` is a clock: `["20:00"]` is every evening at eight, good for an event people plan around. The clock is the server's time zone. There is no day-of-week setting, so for a weekends-only event use `enabled` and `/boss reload`, or run `/boss schedule trigger <id>` yourself.
+
+#### announceSeconds
+
+Seconds before the spawn at which a countdown message goes out. `[600, 60, 10]` warns 10 minutes, 1 minute and 10 seconds before. Give `[]` for a surprise spawn, or `[300]` for one warning. The countdown also shows where the boss will appear, which is what draws players to the spot.
+
+#### locations
+
+One entry is picked at random for each spawn. List several for a roaming boss. Leave out `y` and the boss stands on the highest block at that spot, which is almost always what you want. Give `y` for caves or the Nether, where a top block would be the ceiling.
+
 Message placeholders: `{boss}` (display name), `{time}` (such as `10m 00s` or `45s`), `{x}`, `{y}`, `{z}` and `{dimension}`. In the countdown, `{y}` shows `~` when the location has no `y`. In the spawn message `{y}` is the real height.
+
+### Examples
+
+**Roaming boss.** Spawns every 45 minutes at the world centre. Nothing else to set. This uses a default countdown.
+
+```json
+{ "id": "roamer", "boss": "clockwork_guardian", "intervalMinutes": 45, "locations": [ { "x": 0, "z": 0 } ] }
+```
+
+**Evening world boss.** One fixed time, a long warning, and a message that tells players where to go. There is no weekday setting, so for a weekends-only event flip `"enabled"` on Friday and Monday and run `/boss reload`.
+
+```json
+{
+  "id": "evening_titan",
+  "boss": "storm_sentinel",
+  "times": ["20:00"],
+  "locations": [ { "dimension": "minecraft:overworld", "x": 500, "z": -200 } ],
+  "announceSeconds": [900, 300, 60, 10],
+  "announceMessage": "&e{boss}&e rises in {time} at {x}, {z}. Bring friends!",
+  "spawnMessage": "&c{boss}&c has risen at {x}, {y}, {z}!"
+}
+```
+
+**Random lair, hard variant.** Two lairs in different dimensions, the nether one underground.
+
+```json
+{
+  "id": "hard_hunt",
+  "boss": "ember_warden",
+  "variant": "hard",
+  "intervalMinutes": 120,
+  "locations": [
+    { "dimension": "minecraft:overworld", "x": 300, "z": 300 },
+    { "dimension": "minecraft:the_nether", "x": 100, "y": 70, "z": -80 }
+  ],
+  "spawnMessage": "&4The hunt begins! {boss}&4 is at {x}, {y}, {z} in {dimension}."
+}
+```
+
+**Event with rewards and a record.** Pair a schedule with [Raid Rewards](#raid-rewards) and a 22 hour lockout, so each player can loot the daily boss once a day. Scheduled spawns ignore [Spawn Limits](#spawn-limits).
+
+```json
+{
+  "schedule": { "times": ["19:00"], "locations": [ { "x": 0, "z": 0 } ] },
+  "rewards": { "lootMode": "per_player", "lockoutHours": 22 }
+}
+```
 
 ### When it fires
 
@@ -5144,13 +8620,30 @@ Permission level 2.
 
 State is kept in `config/fiw_bosses/data/schedules.json`.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> A schedule with both `intervalMinutes` and `times`, or with neither, is disabled with a log warning, and so is one with no `locations`. After editing, read the log or run `/boss reload`, which lists every problem.
 
-**See also:** [Spawn Limits](#spawn-limits), [Variants](#variants), [Settings File](#settings-file), [Commands](#commands)
+> [!NOTE]
+> Make sure the area is loaded and has room. If the boss does not fit at the spot, nothing spawns and that turn counts as done.
+
+---
+
+**Works on:** every version and loader. **See also:** [Spawn Limits](#spawn-limits) · [Variants](#variants) · [Settings File](#settings-file) · [Commands](#commands)
 
 ## Arena Leash
 
 The arena leash stops players from dragging a boss far away to cheese it. A boss pulled too far from where it spawned resets: it teleports home, heals to full, goes back to phase 1, ends any rage, and its damage record is cleared. Nobody earns loot for the abandoned attempt.
+
+![Leash radius](docs/wiki/images/Arena-Leash-area.svg)
+
+The picture shows the radius used in the example (`32`). The default is `0`, which means no leash.
+
+> [!TIP]
+> Quickest start: `"arena": { "radius": 40 }`. Pick a radius a little bigger than your arena build, so the fight fits but a boss cannot be pulled out of it.
+
+### Quick example
+
+A 32 block leash. A boss dragged further than that goes home, heals and starts over, and its minions are removed.
 
 ```json
 {
@@ -5166,9 +8659,45 @@ The arena leash stops players from dragging a boss far away to cheese it. A boss
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
-| `radius` | `0` | Distance in blocks from the spawn point. `0` or less means no leash. |
+| `radius` | `0` | Distance in blocks from the spawn point. `0` or less means no leash. `24` to `40` suits a normal arena, `64` or more suits an open world boss that roams. A very small radius (under about 12) can reset the boss in a normal fight when it chases a player. |
 | `resetMessage` | `&7{boss}&7 retreats to its lair and recovers.` | Sent to players within 64 blocks of the boss after it is back home. `{boss}` is the display name. Empty means silent. |
-| `minionsOnReset` | `"despawn"` | What happens to the boss's own custom minions: `"despawn"` removes them with no loot, `"teleport"` brings them to the boss. Anything else counts as `"despawn"`. |
+| `minionsOnReset` | `"despawn"` | What happens to the boss's own custom minions: `"despawn"` removes them with no loot (so a reset never gives free minion drops), `"teleport"` brings them home with the boss (keeps a ready swarm). Anything else counts as `"despawn"`. |
+
+### Examples
+
+**Basic arena.** A boss in a dungeon room.
+
+```json
+{ "arena": { "radius": 30 } }
+```
+
+**World boss with a message.** A bigger leash and a clear line when it resets, for players who lured it away.
+
+```json
+{
+  "arena": {
+    "radius": 64,
+    "resetMessage": "&c{boss}&c shakes off its chasers and returns to its throne."
+  }
+}
+```
+
+**Minion boss, keep the swarm.** Resets teleport the minions home with the boss instead of deleting them, so players cannot thin the swarm by luring.
+
+```json
+{
+  "arena": { "radius": 40, "minionsOnReset": "teleport" }
+}
+```
+
+**Layered anti-cheese.** The leash plus stuck detection: a boss that cannot reach anyone teleports to its target first, then resets the second time. See [Anti-Cheese](#anti-cheese).
+
+```json
+{
+  "arena": { "radius": 36 },
+  "antiCheese": { "stuck": { "seconds": 10, "escalation": [["teleport_to_target"], ["reset"]] } }
+}
+```
 
 ### How it works
 
@@ -5184,13 +8713,26 @@ The arena leash stops players from dragging a boss far away to cheese it. A boss
 
 A boss with no `arena` block has no leash. Bosses do not despawn on their own unless you set up [Idle](#idle-1) despawn, so a leash is the usual way to stop a boss from being lost far away.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> A reset clears the damage record, so players who fought for ten minutes get nothing. Tell your players the radius, and do not set it smaller than the area you expect the fight to cover.
 
-**See also:** [Anti-Cheese](#anti-cheese), [Rages and Enrage](#rages-and-enrage), [Raid Rewards](#raid-rewards), [Idle](#idle-1)
+> [!NOTE]
+> Scheduled bosses use their spawn point as the arena centre, so a schedule plus a leash keeps world bosses near their spot.
+
+---
+
+**Works on:** every version and loader. **See also:** [Anti-Cheese](#anti-cheese) · [Rages and Enrage](#rages-and-enrage) · [Raid Rewards](#raid-rewards) · [Idle](#idle-1)
 
 ## Anti Cheese
 
 Bosses and minions never break blocks, and players may build during fights (protect spawn points and altars with a claim mod). The `antiCheese` block handles the classic cheeses: hiding where the boss cannot reach, boats and minecarts, and slowing blocks such as cobwebs.
+
+> [!TIP]
+> Quickest start: `"antiCheese": { "stuck": {} }`. A boss that cannot reach its target for 8 seconds teleports next to it. Everything else here is optional.
+
+### Quick example
+
+Stuck boss escalates (teleports, then teleports and strikes, then teleports and enrages), boats are destroyed and start a rage, and powder snow still slows it.
 
 ```json
 {
@@ -5216,8 +8758,8 @@ A full boss is in [`examples/anticheese/rift_sentinel.json`](https://github.com/
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
-| `stuck` | off | Stuck detection. Opt-in: add the block to turn it on. See Stuck detection. |
-| `destroyVehicles` | `true` | A boss or custom minion that ends up riding a boat or minecart gets off and the vehicle is destroyed at once. A living vehicle (a horse, for example) is not destroyed, the boss just dismounts. |
+| `stuck` | off | Stuck detection. Opt-in: add the block to turn it on. It stops players from standing on a pillar or behind a fence where the boss can never reach. See Stuck detection. |
+| `destroyVehicles` | `true` | Stops the boat and minecart cheese. A boss or custom minion that ends up riding a boat or minecart gets off and the vehicle is destroyed at once. A living vehicle (a horse, for example) is not destroyed, the boss just dismounts. |
 | `vehicleRage` | none | Name of a [rage](#rages-and-enrage) to start when that happens. Boss only. A name not in `rages` is reported by `/boss validate`. |
 | `ignoreSlowBlocks` | off | Opt-in: cobwebs, powder snow, sweet berry bushes, honey, soul sand and other slowing blocks do not slow the boss. See Slowing blocks. |
 
@@ -5228,14 +8770,18 @@ The boss counts as stuck when it has a living target more than 3 blocks away, bu
 | Setting | Default | What it does |
 |---------|---------|--------------|
 | `enabled` | `true` | Turn it off without deleting the block. |
-| `seconds` | `8` | How long the boss must stay in place, in real seconds. Minimum `1`. |
-| `radius` | `1.5` | How far (in blocks, any direction) it may move and still count as stuck. |
+| `seconds` | `8` | How long the boss must stay in place, in real seconds. Minimum `1`. `5` is strict and can fire during a normal stall, `15` gives players a long grace. |
+| `radius` | `1.5` | How far (in blocks, any direction) it may move and still count as stuck. Raise it for a boss that paces back and forth at a wall. |
 | `actions` | `["teleport_to_target"]` | What to do every time the boss gets stuck. |
 | `escalation` | none | A list of action lists, one per occurrence (1st, 2nd, 3rd...). The last entry repeats. When present it replaces `actions`. |
 | `teleportAttackMultiplier` | `1.0` | Damage of the `teleport_attack` strike, as a multiple of the boss's current melee attack damage. |
 | `despawnMessage` | `&c{boss}&c was stuck and vanished.` | Sent to players within 64 blocks when `despawn` runs. |
 
 The count of occurrences is kept for the boss's life and starts over when the boss resets (arena leash or the `reset` action).
+
+#### escalation
+
+`escalation` is a list of steps, one per time the boss gets stuck. `[["teleport_to_target"], ["teleport_attack"], ["teleport_to_target", "rage:trapped"]]` means: first time a plain teleport, second time a teleport with a strike, third time (and every time after) a teleport and a rage. Several actions in one step run together. Use `actions` instead when every occurrence should do the same thing.
 
 #### Actions
 
@@ -5262,19 +8808,74 @@ An unknown action is ignored, and `/boss validate` warns about it. To make a stu
 
 An empty `"ignoreSlowBlocks": {}` already turns it on for every slowing block.
 
+### Examples
+
+**Just unstick it.** The simplest setup. The boss teleports to its target after 8 seconds.
+
+```json
+{ "antiCheese": { "stuck": {} } }
+```
+
+**Pillar punisher.** A player who towers up out of reach gets a strike. The boss teleports and hits once, with 1.5 times its melee damage.
+
+```json
+{
+  "antiCheese": {
+    "stuck": { "seconds": 6, "actions": ["teleport_attack"], "teleportAttackMultiplier": 1.5 }
+  }
+}
+```
+
+**Boat stopper with a rage.** Boats and minecarts are destroyed (default) and the boss gets faster for 20 seconds when it happens.
+
+```json
+{
+  "antiCheese": { "vehicleRage": "boated" },
+  "rages": { "boated": { "durationSeconds": 20, "speedMultiplier": 1.5 } }
+}
+```
+
+**Full set.** Stuck escalation ending in a reset, no slowing from cobwebs and honey, and a custom despawn line.
+
+```json
+{
+  "antiCheese": {
+    "stuck": {
+      "seconds": 10,
+      "escalation": [["teleport_to_target"], ["teleport_attack"], ["reset"]],
+      "despawnMessage": "&c{boss}&c gave up."
+    },
+    "ignoreSlowBlocks": {}
+  }
+}
+```
+
+> [!WARNING]
+> `despawn` removes the boss with no loot, rewards or summary, and `reset` wipes the damage record. Use them as a last resort in `escalation`, never as the first step.
+
 ### Minions
 
 Custom minions use `destroyVehicles` and have their own stuck handling, `teleportWhenStuck`, described in [Minions](#minions-2). They do not use `stuck`, `ignoreSlowBlocks` or `vehicleRage`.
 
-**Works on:** every version and loader.
+> [!NOTE]
+> `ignoreSlowBlocks` removes only the slowdown, not the damage from berry bushes or freezing. Use [Damage Protection](#damage-protection) for that.
 
-**See also:** [Arena Leash](#arena-leash), [Rages and Enrage](#rages-and-enrage), [Damage Protection](#damage-protection), [Minions](#minions-2)
+---
+
+**Works on:** every version and loader. **See also:** [Arena Leash](#arena-leash) · [Rages and Enrage](#rages-and-enrage) · [Damage Protection](#damage-protection) · [Minions](#minions-2)
 
 ## Rages and Enrage
 
 A rage is a phase that starts because of what is happening in the fight, not because of the boss's health. Three things can start one: a stuck action `rage:<name>` ([Anti-Cheese](#anti-cheese)), `antiCheese.vehicleRage`, or the enrage timer (`afterSeconds`), which starts a rage after a set time. Admins can also start one with a command.
 
 While a rage is active it is laid over the current HP phase. HP phases keep advancing underneath, and when the rage ends the boss is back in the phase its health calls for.
+
+> [!TIP]
+> Quickest start: an enrage timer. Add `"rages": { "enrage": { "afterSeconds": 300, "damageMultiplier": 1.5 } }` and the boss hits 50 percent harder after 5 minutes of fighting.
+
+### Quick example
+
+Two rages. `trapped` is started by a stuck action and lasts 30 s. `timer` starts on its own 5 minutes into the fight.
 
 ```json
 {
@@ -5305,17 +8906,71 @@ A full boss is in [`examples/anticheese/rift_sentinel.json`](https://github.com/
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
-| `durationSeconds` | `0` | How long the rage lasts, in real seconds. `0` means until the fight ends or the boss resets. |
-| `afterSeconds` | `0` | Enrage timer: start this rage on its own this many seconds after the fight began. `0` turns the timer off. |
+| `durationSeconds` | `0` | How long the rage lasts, in real seconds. `15` to `30` for a punishment, `0` for a permanent enrage. A new rage replaces this one early. |
+| `afterSeconds` | `0` | Enrage timer: start this rage on its own this many seconds after the fight began. `300` is 5 minutes. `0` turns the timer off. |
 | `extraHealthPercent` | `0` | Raises max health by this percent of the boss's base health while active. Current health rises by the same amount. It is taken away again when the rage ends. |
 | `healPercent` | `0` | Heals this percent of max health when the rage starts. |
 | `bossBarColor` | none | Boss bar colour while active: `PINK`, `BLUE`, `RED`, `GREEN`, `YELLOW`, `PURPLE` or `WHITE`. An invalid value keeps the current colour. |
+
+#### What to put in a rage
+
+Think of a rage as a short alternative phase. Common choices: `speedMultiplier` (`1.3` makes a boss hard to kite), `damageMultiplier` (`1.5` is a clear threat), `abilities` (a harsher list than the phase's own), `minions` (a rush of helpers) and `bossBarColor` plus a `transitionMessage` so players see something changed.
 
 A rage can also set any phase field. Each field it sets **replaces** the same field of the current HP phase as a whole, it is not merged:
 
 `speedMultiplier`, `damageMultiplier`, `meleeDamageMultiplier`, `abilityDamageMultiplier`, `protection`, `abilities`, `minions`, `equipment`, `shield`, `transitionMessage`, `transitionSound` and `transitionParticle`. See [Phases](#phases) for what each one does. `hpThresholdPercent` is ignored.
 
 So a rage that lists `abilities` replaces the phase's whole ability list, and a rage with no `abilities` keeps the phase's own. Equipment from a rage is put away again when the rage ends.
+
+### Examples
+
+**Soft enrage.** After 4 minutes the boss does 40 percent more damage for the rest of the fight. No duration, so it does not end.
+
+```json
+{ "rages": { "enrage": { "afterSeconds": 240, "damageMultiplier": 1.4, "bossBarColor": "RED", "transitionMessage": "&4The boss loses patience!" } } }
+```
+
+**Boat punisher.** A boss that gets a player off a boat gets faster for 20 seconds. Needs `vehicleRage`, see [Anti-Cheese](#anti-cheese).
+
+```json
+{
+  "antiCheese": { "vehicleRage": "boated" },
+  "rages": { "boated": { "durationSeconds": 20, "speedMultiplier": 1.5 } }
+}
+```
+
+**Trapped rage with a heal.** When a boss is stuck, it comes back angry: it heals a little, gets extra health and uses a closer ability.
+
+```json
+{
+  "antiCheese": { "stuck": { "escalation": [["teleport_to_target"], ["teleport_to_target", "rage:trapped"]] } },
+  "rages": {
+    "trapped": {
+      "durationSeconds": 30,
+      "healPercent": 15,
+      "extraHealthPercent": 25,
+      "abilities": [ { "type": "blink_strike", "cooldownTicks": 60, "params": { "damage": 8 } } ]
+    }
+  }
+}
+```
+
+**Two stage timer with a swarm.** At 3 minutes the boss gets faster. At 6 minutes a harsher rage with minions replaces it (a rage needs the `summon_minions` ability to call them).
+
+```json
+{
+  "rages": {
+    "hurry": { "afterSeconds": 180, "speedMultiplier": 1.25 },
+    "doom": {
+      "afterSeconds": 360,
+      "damageMultiplier": 1.6,
+      "bossBarColor": "PURPLE",
+      "abilities": [ { "type": "summon_minions", "cooldownTicks": 200 } ],
+      "minions": [ { "minionId": "shadow_guard", "count": 3, "maxAlive": 6 } ]
+    }
+  }
+}
+```
 
 ### How a rage starts and ends
 
@@ -5345,13 +9000,37 @@ Permission level 2. `<targets>` is an entity selector.
 
 `start` only works on bosses in their active fight that have a rage with that name.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> A rage that lists `abilities` replaces the phase's whole ability list, it does not add to it. Copy the abilities you still want into the rage.
 
-**See also:** [Anti-Cheese](#anti-cheese), [Arena Leash](#arena-leash), [Phases](#phases), [Boss Fields](#boss-fields)
+> [!NOTE]
+> The enrage clock restarts when the boss resets, so a leash reset gives the fight a fresh timer.
+
+---
+
+**Works on:** every version and loader. **See also:** [Anti-Cheese](#anti-cheese) · [Arena Leash](#arena-leash) · [Phases](#phases) · [Boss Fields](#boss-fields)
 
 ## Settings File
 
 `config/fiw_bosses/settings.json` holds the settings that apply to the whole server. A boss or minion can override a few of them in its own file. The mod creates the file with defaults the first time it starts, and `/boss reload` reads it again. A ready copy with sample affixes is in [`examples/settings.json`](https://github.com/Fi3w0/Fiw-Bosses/blob/main/examples/settings.json).
+
+> [!TIP]
+> You never need to write this file from scratch. Start the server once, then edit the one the mod made. Only keep the keys you change.
+
+### Quick example
+
+A typical server file: fight summary on, a Discord webhook, shared path finding for big swarms and one shared affix.
+
+```json
+{
+  "fightSummary": { "enabled": true, "topCount": 5 },
+  "webhooks": { "discord": "https://discord.com/api/webhooks/ID/TOKEN" },
+  "pathfinding": "shared",
+  "affixes": { "swift": { "name": "&bSwift", "speedMultiplier": 1.35 } }
+}
+```
+
+### The default file
 
 This is the file with every key at its default:
 
@@ -5383,15 +9062,17 @@ You can leave out any key. A missing key, or a missing field inside `fightSummar
 
 ### Keys
 
+Every key of the file, in the order of the default file above.
+
 | Key | Default | What it does |
 |-----|---------|--------------|
 | `fightSummary` | see below | Default [Fight Summary](#fight-summary-1) for every boss. A boss's own `fightSummary` overrides it field by field. |
-| `combatTrackingRange` | `48` | Blocks around a boss within which players count as in the fight for damage taken and deaths. `0` or less resets to `48`. |
-| `showBossBarHealth` | `false` | When `true`, the boss bar title shows the real HP (such as `1,500/1,500`) for every boss. A boss's own `bossBar.showHealth` overrides it. |
+| `combatTrackingRange` | `48` | Blocks around a boss within which players count as in the fight for damage taken and deaths. Raise it for big arenas so players at the edge are counted, lower it to ignore bystanders. `0` or less resets to `48`. |
+| `showBossBarHealth` | `false` | When `true`, the boss bar title shows the real HP (such as `1,500/1,500`) for every boss. Handy for testing balance, spoiler for a mystery boss. A boss's own `bossBar.showHealth` overrides it. |
 | `webhooks` | `{ "discord": "" }` | The Discord kill webhook, see [Discord Webhooks](#discord-webhooks). |
 | `pathfinding` | `"vanilla"` | Default path finding for bosses and custom minions, `"vanilla"` or `"shared"`. See [Path Finding](#path-finding-1). An unknown value is reported and counts as `"vanilla"`. |
 | `domainBreakSound` | `true` | Turns the collapse sound of the `domain` ability on or off for every boss. |
-| `domainBreakVolume` | `50` | Volume of that sound, `0` (silent) to `100` (the loudest the setting allows). Values outside are clamped, and a warning is logged. The sound carries 48 blocks. |
+| `domainBreakVolume` | `50` | Volume of that sound, `0` (silent) to `100` (the loudest the setting allows). Use `20` if players find it startling. Values outside are clamped, and a warning is logged. The sound carries 48 blocks. |
 | `schedules` | `[]` | Scheduled spawns, see [Schedules](#schedules). |
 | `affixes` | `{}` | Shared [affix](#affixes) library by id. |
 
@@ -5416,6 +9097,49 @@ You can leave out any key. A missing key, or a missing field inside `fightSummar
 | `discord` | `""` | Discord webhook URL. Empty means no webhook. |
 | `enabled` | not set | Set `false` to turn the global webhook off while keeping the URL. |
 
+### Examples
+
+**Minimal.** Only turn the summary on. Everything else stays at its default.
+
+```json
+{ "fightSummary": { "enabled": true } }
+```
+
+**Public server.** Summary on, Discord kill feed, quieter domain sound.
+
+```json
+{
+  "fightSummary": { "enabled": true, "topCount": 5, "broadcastRange": 96 },
+  "webhooks": { "discord": "https://discord.com/api/webhooks/ID/TOKEN" },
+  "domainBreakVolume": 25
+}
+```
+
+**Event server.** A schedule, shared affixes and shared path finding in one file. See [Schedules](#schedules) and [Affixes](#affixes).
+
+```json
+{
+  "pathfinding": "shared",
+  "schedules": [
+    {
+      "id": "evening_boss",
+      "boss": "storm_sentinel",
+      "times": ["20:00"],
+      "locations": [ { "x": 0, "z": 0 } ]
+    }
+  ],
+  "affixes": {
+    "armored": { "name": "&7Armored", "armorBonus": 8, "healthMultiplier": 1.25 }
+  }
+}
+```
+
+**Balance testing.** Show real boss HP and widen the fight range while you tune a boss.
+
+```json
+{ "showBossBarHealth": true, "combatTrackingRange": 64 }
+```
+
 ### How the file is loaded
 
 - Unknown keys are ignored, and `/boss validate` and the server log report them with a hint (for example `did you mean 'webhooks'?`).
@@ -5424,13 +9148,32 @@ You can leave out any key. A missing key, or a missing field inside `fightSummar
 - The `/boss summary` commands change `fightSummary` and **rewrite the whole file** with the current values. If the file failed to load and the defaults are active, a `/boss summary` command would save those defaults over your broken file. Fix and reload first.
 - The file is written safely (a temporary file is moved over it), so a crash in the middle does not leave half a file.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> One wrong type, such as `"topCount": "3"` in quotes, rejects the whole file and every setting falls back to its default. Check the server log after `/boss reload`.
 
-**See also:** [Config Files](#config-files), [Fight Summary](#fight-summary-1), [Discord Webhooks](#discord-webhooks), [Schedules](#schedules)
+> [!NOTE]
+> Never share this file with the webhook URL in it, see [Discord Webhooks](#discord-webhooks).
+
+---
+
+**Works on:** every version and loader. **See also:** [Config Files](#config-files) · [Fight Summary](#fight-summary-1) · [Discord Webhooks](#discord-webhooks) · [Schedules](#schedules)
 
 ## Discord Webhooks
 
 A Discord webhook posts a message into one of your Discord channels every time a boss is killed for real. Use it to announce kills to your community. Posting happens in the background and never slows the server.
+
+> [!TIP]
+> Quickest start: create the webhook in Discord, paste its URL into `settings.json` under `webhooks.discord`, run `/boss reload`, then kill a test boss with a weapon, not `/boss kill`.
+
+### Quick example
+
+The global webhook, used for every boss:
+
+```json
+{
+  "webhooks": { "discord": "https://discord.com/api/webhooks/ID/TOKEN" }
+}
+```
 
 ### Set it up
 
@@ -5458,6 +9201,32 @@ A boss can use its own channel, or opt out of the global one:
 }
 ```
 
+### Examples
+
+**One channel for all bosses.** The global line above, nothing else.
+
+**World boss in its own channel.** Everyday bosses use the global webhook, the world boss posts into an announcements channel.
+
+```json
+{
+  "id": "evening_titan",
+  "webhook": { "discord": "https://discord.com/api/webhooks/ID/TOKEN" }
+}
+```
+
+**Silence a test boss.** The global webhook stays on, this boss never posts.
+
+```json
+{ "id": "test_boss", "webhook": { "enabled": false } }
+```
+
+**Pause everything but keep the URL.** Useful for maintenance, for example when you test bosses all day.
+
+```json
+{ "webhooks": { "discord": "https://discord.com/api/webhooks/ID/TOKEN", "enabled": false } }
+```
+
+> [!WARNING]
 > Never post a webhook URL in an issue, a screenshot or a log. Anyone who has it can post to your channel.
 
 ### Settings
@@ -5500,13 +9269,29 @@ It posts on every kill that counts: the boss died, the damage record is not empt
 
 The post is one attempt with a 5 second connection limit and a 10 second request limit. There are no retries. If Discord is unreachable or answers with an error, a warning is logged and the kill is not posted later.
 
-**Works on:** every version and loader.
+> [!NOTE]
+> The post does not depend on the fight summary. You can have the Discord feed with the in-game summary off.
 
-**See also:** [Settings File](#settings-file), [Fight Summary](#fight-summary-1), [Kill Records](#kill-records)
+---
+
+**Works on:** every version and loader. **See also:** [Settings File](#settings-file) · [Fight Summary](#fight-summary-1) · [Kill Records](#kill-records)
 
 ## Kill Records
 
 The mod keeps score of boss kills: how many times each boss died, the fastest kill and who was in that fight, the most damage one player dealt in a single fight, and kills per player. You read it with `/boss stats`. There is nothing to configure.
+
+> [!TIP]
+> Quickest start: nothing to set up. Kill a boss with a weapon, then run `/boss stats` to see it.
+
+### Quick example
+
+See everything about one boss, as an admin:
+
+```text
+/boss stats storm_sentinel
+```
+
+This shows its kills, its fastest kill and the party that made it, the most damage dealt by one player in a fight, and the top 5 players by kills.
 
 ### What is recorded
 
@@ -5521,6 +9306,10 @@ Every rewarded kill updates the records of that boss id. A kill is recorded when
 
 "Took part in" means being in the boss's damage record when it died: someone who hit it, or who was engaged with it and took damage or died, within [`combatTrackingRange`](#settings-file) blocks. Players who logged off before the kill still count. Loot lockouts do not matter.
 
+### Settings
+
+There are none. Records are always on. Two things change what counts: whether a fight counts as a rewarded kill (see above), and [`combatTrackingRange`](#settings-file) in `settings.json`, which decides who is counted as in the fight.
+
 ### Commands
 
 Permission level 2.
@@ -5534,6 +9323,26 @@ Permission level 2.
 - `/boss stats <bossId>` shows that boss's kills, fastest kill with the party, top damage in one fight, and the top 5 players by kills. It says there are no kills when the boss has none.
 
 Fastest times read like `2m 14s` or `45s`.
+
+### Examples
+
+**Check the server's bosses.** The list is sorted by kills, so it shows what players fight most.
+
+```text
+/boss stats
+```
+
+**Settle a speedrun dispute.** The fastest party and the time are kept per boss, so you can check who held a record.
+
+```text
+/boss stats ember_warden
+```
+
+**Reset one boss's records.** Stop the server, open `config/fiw_bosses/data/records.json`, delete the boss's entry from `bosses` and start the server. Do this after you rebalance a boss so old record times mean something.
+
+To reset every boss, leave `{ "bosses": {} }`.
+
+**Announce records.** Set up a [Discord webhook](#discord-webhooks). When a kill beats the fastest time it adds a "New fastest kill!" footer, with no other setup.
 
 ### The file
 
@@ -5561,13 +9370,32 @@ Records are saved in `config/fiw_bosses/data/records.json`. Back it up with your
 
 A new fastest kill adds a "New fastest kill!" footer to the [Discord webhook](#discord-webhooks).
 
-**Works on:** every version and loader.
+> [!WARNING]
+> Do not edit `records.json` while the server runs, the mod will write over your change. If the file cannot be read it is kept as `records.json.broken` and you start with empty records.
 
-**See also:** [Raid Rewards](#raid-rewards), [Fight Summary](#fight-summary-1), [Discord Webhooks](#discord-webhooks), [Commands](#commands)
+> [!NOTE]
+> Variants and affixes share one boss's records. A hard variant kill and a normal kill both count toward the same fastest time.
+
+---
+
+**Works on:** every version and loader. **See also:** [Raid Rewards](#raid-rewards) · [Fight Summary](#fight-summary-1) · [Discord Webhooks](#discord-webhooks) · [Commands](#commands)
 
 ## Path Finding
 
 Path finding decides how a boss or custom minion plans its walking route to a target. The default is plain Minecraft path finding. Switch to `shared` when a boss calls big swarms of minions, because many mobs each planning their own route is slow.
+
+> [!TIP]
+> Quickest start: leave it alone. Set `"pathfinding": "shared"` in `settings.json` only if the server lags when a boss summons a big swarm.
+
+### Quick example
+
+Set the whole server to `shared`:
+
+```json
+{ "pathfinding": "shared" }
+```
+
+That goes in `settings.json`. A boss can then opt out with `"pathfinding": "vanilla"` in its own file.
 
 ### Settings
 
@@ -5579,6 +9407,8 @@ Path finding decides how a boss or custom minion plans its walking route to a ta
 
 Values are `"vanilla"` and `"shared"`, in any letter case. Anything else is reported by `/boss validate` and counts as `"vanilla"`.
 
+#### Per boss
+
 ```json
 {
   "id": "swarm_queen",
@@ -5589,6 +9419,35 @@ Values are `"vanilla"` and `"shared"`, in any letter case. Anything else is repo
     { "hpThresholdPercent": 1.0, "abilities": [] }
   ]
 }
+```
+
+### Examples
+
+**Server default.** Every boss and custom minion uses shared routes.
+
+```json
+{ "pathfinding": "shared" }
+```
+
+**One swarm boss.** The server stays on vanilla, only this boss uses shared planning. See the `swarm_queen` file above.
+
+**A swarm minion.** A cheap minion in `minions/` uses shared routes, so ten of them cost far less to plan. Its boss and the other minions stay as they are.
+
+```json
+{
+  "id": "swarm_bug",
+  "baseEntity": "custom",
+  "renderEntity": "minecraft:silverfish",
+  "health": 12,
+  "speed": 0.35,
+  "pathfinding": "shared"
+}
+```
+
+**Precise duelist among a swarm.** Shared is set for the server but this single minion, which needs exact paths, goes back to `vanilla`.
+
+```json
+{ "id": "assassin", "baseEntity": "custom", "pathfinding": "vanilla" }
 ```
 
 ### The two modes
@@ -5609,13 +9468,25 @@ Shared routes are only used within one dimension. A boss with `fluid.canSwim` on
 
 The mode is set when the entity is created or loaded. After `/boss reload`, new spawns use the new value. Entities that are already alive keep their mode until they load again, for example after a restart. Vanilla-base minions always use their own mob's path finding.
 
-**Works on:** every version and loader.
+> [!WARNING]
+> `shared` mode makes entities re-plan less often, so a minion can be slightly slow to react to a player who suddenly changes direction. If a boss feels sluggish at corners, try `vanilla` for it.
 
-**See also:** [Minions](#minions-2), [Movement](#movement), [Settings File](#settings-file), [Water and Lava](#water-and-lava)
+> [!NOTE]
+> The setting is read when an entity loads. After `/boss reload`, only new spawns and later loads use the new value.
+
+---
+
+**Works on:** every version and loader. **See also:** [Minions](#minions-2) · [Movement](#movement) · [Settings File](#settings-file) · [Water and Lava](#water-and-lava)
 
 ## Fiw Custom Items
 
 Fiw Custom Items is a separate, optional mod that adds items you design in JSON. FIW Bosses can use those items through a `toolId`: as boss and minion gear, as loot, and as summon keys. FIW Bosses does not need the mod to run. It looks for it while starting and quietly turns the `toolId` features off when it is missing.
+
+> [!WARNING]
+> `toolId` does not work on Minecraft 1.20.1. Fiw Custom Items has no 1.20.1 build, so there `toolId` entries give nothing and summon entries with a `toolId` never match. Use plain `item` entries on 1.20.1.
+
+> [!TIP]
+> Quickest start: install Fiw Custom Items next to FIW Bosses, make an item with an id such as `void_reaver`, then write `{ "toolId": "void_reaver" }` where you would write `{ "item": "..." }`.
 
 Your item files, recipes and triggers belong to Fiw Custom Items and are not described here. This page lists every place `toolId` works in a FIW Bosses file and what happens when it cannot be used. Boss files with `toolId` examples are in [`examples/fiw_tools_integration/`](https://github.com/Fi3w0/Fiw-Bosses/tree/main/examples/fiw_tools_integration).
 
@@ -5629,6 +9500,10 @@ Your item files, recipes and triggers belong to Fiw Custom Items and are not des
 | Boss and minion loot | `loot[].toolId` | The item drops, or is handed to a player in [Raid Rewards](#raid-rewards). `unique` and `topRanks` work with it. |
 | Variant loot | `variants.<name>.loot[].toolId` | Same, for that variant's loot list. |
 | Summon items | `summon[].toolId` | A player summons the boss by right-clicking with that item. See [Summoning and Altars](#summoning-and-altars). |
+
+### Quick example
+
+A boss that holds a custom weapon, can be summoned with a custom key on an obsidian altar, and drops the weapon as a one-of-a-kind reward.
 
 ```json
 {
@@ -5649,6 +9524,44 @@ Your item files, recipes and triggers belong to Fiw Custom Items and are not des
 ```
 
 In the other direction, FIW Bosses tells Fiw Custom Items when a boss changes phase, so an item can use an `on_boss_phase` trigger. The phase numbers it sends start at 1.
+
+### Examples
+
+**Armed boss.** The boss holds a custom item and wears vanilla armor. The simplest use.
+
+```json
+{
+  "equipment": {
+    "mainHand": { "toolId": "void_reaver" },
+    "head": { "item": "minecraft:netherite_helmet" }
+  }
+}
+```
+
+**Key item and altar.** A custom item is the only thing that summons the boss, and only on an altar block. Players cannot craft a copy by renaming a vanilla item.
+
+```json
+{ "summon": [ { "toolId": "rift_apple", "altar": "minecraft:obsidian", "cooldownSeconds": 600 } ] }
+```
+
+**Phase gear.** The boss changes weapon in phase 2. The rest of the phase list stays the same.
+
+```json
+{
+  "hpThresholdPercent": 0.5,
+  "equipment": { "mainHand": { "toolId": "void_reaver_enraged" } },
+  "abilities": []
+}
+```
+
+**Raid prize.** A unique custom weapon for one fighter, weighted by damage. Needs a per-player `rewards` block, see [Raid Rewards](#raid-rewards).
+
+```json
+{
+  "rewards": { "lootMode": "per_player", "damageLuck": 0.7 },
+  "loot": [ { "toolId": "void_reaver", "unique": true, "chance": 0.5 } ]
+}
+```
 
 ### `toolId` and `item`
 
@@ -5672,13 +9585,35 @@ On startup the log says `Fiw Tools detected (N item id(s) registered); toolId JS
 
 The link is made by reflection, so FIW Bosses has no hard dependency and the same code runs on every FIW Bosses version and loader. Fiw Custom Items runs on Minecraft 1.21.1 and newer. It has no 1.20.1 build, so on 1.20.1 `toolId` entries give nothing and summon entries with a `toolId` never match.
 
-**Works on:** Minecraft 1.21.1 and newer, on Fabric and NeoForge. Not on 1.20.1 (Fiw Custom Items has no 1.20.1 build).
+> [!NOTE]
+> If a `toolId` entry does nothing, check the server log for `Unknown Fiw Tools item id`, and look at the startup line `Fiw Tools detected`. If it is missing, the mod was not found.
 
-**See also:** [Loot](#loot), [Raid Rewards](#raid-rewards), [Summoning and Altars](#summoning-and-altars), [Equipment](#equipment)
+---
+
+**Works on:** Minecraft 1.21.1 and newer, on Fabric and NeoForge. Not on 1.20.1 (Fiw Custom Items has no 1.20.1 build). **See also:** [Loot](#loot) · [Raid Rewards](#raid-rewards) · [Summoning and Altars](#summoning-and-altars) · [Equipment](#equipment)
 
 ## Behavior Notes
 
 This page collects the rules that apply to every boss and are not set in any one config field: who a boss attacks, how abilities share the boss's attention, when it cannot be hurt, and what survives a restart. Read it when a boss does something you did not expect.
+
+> [!TIP]
+> Quickest check: boss does something odd? Read the section named after it here (targeting, ability order, invulnerable states, restarts). Most surprises are in one of those four.
+
+### Quick example
+
+Ability order is priority. Here the boss always lets `charge` finish before `slam` can interrupt it, because `charge` comes first in the list:
+
+```json
+{
+  "abilities": [
+    { "type": "charge", "cooldownTicks": 120 },
+    { "type": "slam", "cooldownTicks": 100, "params": { "radius": 4, "damage": 8 } },
+    { "type": "heal", "cooldownTicks": 400, "params": { "amount": 60.0 } }
+  ]
+}
+```
+
+`heal` locks nothing, so it can run beside the others.
 
 ### Targeting
 
@@ -5711,6 +9646,24 @@ The per ability pages say which ones lock the boss. Cooldown and timing numbers 
 - Explosions do not damage or push bosses.
 - Damage with the generic kill type (`/kill`, `/boss kill`) always lands, whatever the state.
 
+### Examples
+
+**Put the signature attack first.** The ability that must never be interrupted goes first in the list. A minor attack goes last.
+
+```json
+{ "abilities": [ { "type": "beam", "cooldownTicks": 160 }, { "type": "melee_slash", "cooldownTicks": 60 } ] }
+```
+
+**Let a boss be wounded in its intro.** A boss with `preFightDialogue` cannot be hurt until a player right-clicks it, so players cannot snipe it from afar. See [Dialogue](#dialogue).
+
+**Keep movement smart for a duelist, plain for a tank.** `side` (default) circles the target, `vanilla` charges straight in.
+
+```json
+{ "movement": "vanilla" }
+```
+
+**Remove a boss safely.** `/boss kill` gives no rewards or records. Use it for test bosses. For a real kill use a weapon or plain `/kill`.
+
 ### Rewards and records
 
 - A boss pays out its loot, rewards and summary once, however it dies.
@@ -5733,6 +9686,12 @@ The per ability pages say which ones lock the boss. Cooldown and timing numbers 
 
 Admin commands and the full list of settings live on [Commands](#commands) and [Boss Fields](#boss-fields).
 
-**Works on:** every version and loader.
+> [!WARNING]
+> Deleting a boss file does not remove living bosses at once. They vanish the next time they load, so do not expect `/boss reload` to clear the arena.
 
-**See also:** [Phases](#phases), [Movement](#movement), [Abilities](#abilities), [Anti-Cheese](#anti-cheese)
+> [!NOTE]
+> Phases never go back up when the boss heals. Only `/boss phase` moves a boss to an earlier phase.
+
+---
+
+**Works on:** every version and loader. **See also:** [Phases](#phases) · [Movement](#movement) · [Abilities](#abilities) · [Anti-Cheese](#anti-cheese)

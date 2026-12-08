@@ -2,6 +2,30 @@ Every field you can put at the top level of a boss file, with its default and a 
 
 Times written in "ticks" in this table are real game ticks: `20` is 1 second. Ability timings follow a different rule, explained on [Abilities](Abilities). Unknown keys do not break anything, they are ignored, and `/boss validate` points them out with a "did you mean" hint.
 
+> [!TIP]
+> You do not need to learn every field. Start from [Your First Boss](Your-First-Boss), then come back here when you want to change one thing and need to know what it is called.
+
+## Quick example
+
+A boss that sets one field from each group below, and leaves the rest at their defaults:
+
+```json
+{
+  "id": "stone_warden",
+  "displayName": "&8&lStone Warden",
+  "health": 500,
+  "armor": 10,
+  "scale": 1.5,
+  "renderEntity": "minecraft:iron_golem",
+  "movement": "guard_point",
+  "phases": [ { "hpThresholdPercent": 1.0 } ],
+  "loot": [ { "item": "minecraft:iron_ingot", "count": 16 } ],
+  "idleTimeout": 6000
+}
+```
+
+It is a 500 HP iron golem look-alike, one and a half times normal size, that guards the spot where it found you, drops iron, and despawns after 5 minutes with nobody near.
+
 ## Identity and body
 
 | Field | Type | Default | What it does |
@@ -75,6 +99,81 @@ Times written in "ticks" in this table are real game ticks: `20` is 1 second. Ab
 | `idleHealAmount` | number | `2.0` | HP per heal step when healing. |
 | `idleHealInterval` | whole number | `40` | Ticks between heal steps, `40` is 2 s. |
 
+## Field notes
+
+A few fields work in ways the table cannot say in one line.
+
+- **`health` and `armor`** are separate dials. Health is how long the fight lasts, armor is how much each hit is worth. Raise `health` first, then add `armor` or [Damage Protection](Damage-Protection) for specific weapons.
+- **`attackDamage` and `speed`** set the pressure of the plain melee. Abilities add on top. A boss that is mostly abilities can use a low `attackDamage` (or `0`) so its basic hit never feels like the real attack.
+- **`knockbackResistance`** at `1` means a boss that cannot be pushed, which also takes away the "knock it into a corner" counterplay. `0.5` (the default) is a good middle.
+- **`pathfinding`** is how the boss finds a route to its target. Leave it empty to use the server wide default, see [Path Finding](Path-Finding).
+- **The `damage...` and `target...` flags** are only read from the attacker, see [Factions](Factions).
+- **Fields in other groups** (`summon`, `schedule`, `variants`, `affixes`, `rewards`) are covered on their own pages and are all optional.
+
+## Examples
+
+**Tank.** Huge HP, hard to push, slow, hits hard but rarely.
+
+```json
+{
+  "id": "tank",
+  "displayName": "&7Tank",
+  "health": 1200,
+  "armor": 12,
+  "attackDamage": 16,
+  "knockbackResistance": 1.0,
+  "speed": 0.2,
+  "phases": [ {} ]
+}
+```
+
+**Glass cannon.** Low HP, fast, deadly. Pair it with a long phase list so it stays interesting.
+
+```json
+{
+  "id": "glass_cannon",
+  "displayName": "&bGlass Cannon",
+  "health": 150,
+  "armor": 0,
+  "attackDamage": 14,
+  "knockbackResistance": 0.0,
+  "speed": 0.36,
+  "movement": "hit_and_run",
+  "phases": [ {} ]
+}
+```
+
+**Disguised boss with its own bar.** Looks like a zombie, twice the size, with a green notched bar.
+
+```json
+{
+  "id": "giant_zombie",
+  "displayName": "&2Giant Zombie",
+  "renderEntity": "minecraft:zombie",
+  "scale": 2.0,
+  "bossBar": { "color": "GREEN", "overlay": "NOTCHED_12" },
+  "phases": [ {} ]
+}
+```
+
+**Talkative boss that heals when ignored.** Speaks first, and heals if players leave.
+
+```json
+{
+  "id": "old_wizard",
+  "displayName": "&dOld Wizard",
+  "preFightDialogue": [ "&d[Old Wizard] &fYou should not have come." ],
+  "idleTimeout": 1200,
+  "idleAction": "heal",
+  "idleHealAmount": 5.0,
+  "idleHealInterval": 20,
+  "phases": [ {} ]
+}
+```
+
+> [!WARNING]
+> A key that is not in this page is ignored without breaking the boss. If a setting does nothing, check its spelling: `/boss validate` points out unknown keys with a "did you mean" hint.
+
 ## Minimal template
 
 ```json
@@ -97,6 +196,6 @@ Times written in "ticks" in this table are real game ticks: `20` is 1 second. Ab
 
 Minion files use many of the same fields, see [Minions](Minions).
 
-**Works on:** every version and loader. `scale` is built on a synced value on 1.20.1 and a vanilla attribute on newer versions, with the same result.
+---
 
-**See also:** [Your First Boss](Your-First-Boss), [Phases](Phases), [Config Files](Config-Files), [Troubleshooting](Troubleshooting)
+**Works on:** every version and loader. `scale` is built on a synced value on 1.20.1 and a vanilla attribute on newer versions, with the same result. **See also:** [Your First Boss](Your-First-Boss) · [Phases](Phases) · [Config Files](Config-Files) · [Troubleshooting](Troubleshooting)
