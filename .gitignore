@@ -88,3 +88,4 @@ __pycache__/
 *.py[cod]
 /release/
 /RELEASE_NOTES.md
+STATUS.md
