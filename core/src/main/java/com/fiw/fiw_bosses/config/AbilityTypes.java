@@ -19,7 +19,7 @@ public final class AbilityTypes {
             "singularity_cannon", "domain", "rift_cleave", "fear_burst", "mirror_image",
             "sacrifice_minion", "last_breath", "wither_crown", "cleanse", "second_wind", "adaptation",
             "rewind", "gravity_well", "shadow_clone", "blink_strike", "curse_bomb", "soul_tether",
-            "wind_charge");
+            "wind_charge", "earthquake", "doom_mark", "bone_cage");
 
     private AbilityTypes() {}
 }

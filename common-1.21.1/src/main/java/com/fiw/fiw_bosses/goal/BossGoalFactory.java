@@ -75,6 +75,9 @@ public interface BossGoalFactory {
         register("curse_bomb", CurseBombGoal::new);
         register("soul_tether", SoulTetherGoal::new);
         register("wind_charge", WindChargeGoal::new);
+        register("earthquake", EarthquakeGoal::new);
+        register("doom_mark", DoomMarkGoal::new);
+        register("bone_cage", BoneCageGoal::new);
     }
 
     static void register(String key, BossGoalFactory factory) {
