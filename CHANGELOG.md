@@ -4,6 +4,24 @@ All notable changes to this project are documented here. Each release's section 
 is used verbatim as the GitHub Release notes (the release workflow extracts the entry
 matching the tag).
 
+## [1.3.4] - Ability fixes and a real wiki
+
+> **⚠ Testing note:** these fixes run the same code on every Minecraft version and loader and pass the automatic server checks. If an ability behaves wrong on your version, please report it on the [issue tracker](https://github.com/Fi3w0/Fiw-Bosses/issues) with your Minecraft version, loader and boss config.
+
+### Added
+- The docs are now a [wiki](https://github.com/Fi3w0/Fiw-Bosses/wiki) with one page per topic and per ability: what each ability does, how players beat it, every setting with its real default, and timings in seconds. `BOSS_CONFIG_DOCS.md` is still there, built from the same pages.
+- `taunt` now works on `shockwave`, `sonic_boom`, `ice_crystal`, `fire_arrow` and `crimson_slash`, like on the other abilities.
+
+### Fixed
+- `ground_spike` never erupted: it only showed the warning. The stone spikes now burst out, deal damage and launch players.
+- `mirror_image`: the boss no longer turns visible halfway through.
+- `judgment_mark` and `curse_bomb`: the glow on marked players now lasts until the blast.
+- `pull` no longer pulls players in creative or spectator mode.
+- Settings that are 0, negative or the wrong type no longer crash the server, freeze an ability forever or quietly turn it off. For example `slash_wave` with `"width": 0`, a negative `maxTargets` on `soul_tether` or `curse_bomb`, a projectile speed of 0, or `"fireRate": 0` on `tracking_orb`. Such values are now raised to the smallest working value.
+
+### Changed
+- The docs now give real times. Most abilities count their timers every 2nd game tick, so values like `duration: 100` last about 10 s, and `cooldownTicks: 60` waits about 6 s. Nothing about how bosses play has changed; only the docs were wrong.
+
 ## [1.3.3] - Swimming bosses and three new abilities
 
 > **⚠ Testing note:** played in game on Forge 1.20.1 and Fabric 1.21.1. Every other version and loader runs the same code and passes the automatic server checks, but was not played by hand. If a boss swims or an ability behaves wrong on your version, please report it on the [issue tracker](https://github.com/Fi3w0/Fiw-Bosses/issues) with your Minecraft version, loader and boss config.
