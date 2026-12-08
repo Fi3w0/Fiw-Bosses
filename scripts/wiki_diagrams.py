@@ -29,11 +29,13 @@ import re
 
 W, H = 560, 230
 PAD = 18
-INK, MUTED, LINE, BG = "#1f2328", "#59636e", "#d1d9e0", "#f6f8fa"
-DANGER, BOSS, PLAYER, SAFE, WARN = "#e5534b", "#8250df", "#2f81f7", "#2da44e", "#d4a72c"
+# Dark navy cards that match the wiki's pixel art; they read on GitHub's light and dark themes.
+INK, MUTED, LINE, BG = "#e6edf3", "#8b9bb0", "#2a3a50", "#0d1422"
+DANGER, BOSS, PLAYER, SAFE, WARN = "#ff6b5e", "#a371f7", "#58a6ff", "#3fb950", "#e3b341"
+ON_COLOUR = "#0d1422"  # text drawn on a bright bar
 FONT = 'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13"'
 SPEC = re.compile(r"<!-- (diagram|timeline): (.+?) -->")
-PHASE_COLOURS = ["#d4a72c", "#e5534b", "#8250df", "#2f81f7", "#2da44e"]
+PHASE_COLOURS = ["#e3b341", "#ff6b5e", "#a371f7", "#58a6ff", "#3fb950"]
 
 
 def parse_args(text):
@@ -201,7 +203,7 @@ def d_hpbar(a):
         end = marks[i + 1] if i + 1 < len(marks) else 0
         xa, xb = x1 - (x1 - x0) * m / 100, x1 - (x1 - x0) * end / 100
         out += f'<rect x="{xa:.0f}" y="100" width="{xb - xa:.0f}" height="30" fill="{PHASE_COLOURS[i % 5]}" opacity="0.85"/>'
-        out += text((xa + xb) / 2, 120, f"phase {i + 1}", "#fff", weight="600") + text(xa, 152, f"{m:g}%")
+        out += text((xa + xb) / 2, 120, f"phase {i + 1}", ON_COLOUR, weight="700") + text(xa, 152, f"{m:g}%")
     return out + text(x1, 152, "0%") + text(280, 190, "health drops from left to right")
 
 
@@ -236,7 +238,7 @@ def timeline(spec):
         w = secs * k
         out += f'<rect x="{x:.0f}" y="40" width="{max(w - 2, 2):.0f}" height="28" rx="4" fill="{PHASE_COLOURS[i % 5]}"/>'
         if w > 60:
-            out += text(x + w / 2, 59, f"{name} {secs:g} s", "#fff", weight="600")
+            out += text(x + w / 2, 59, f"{name} {secs:g} s", ON_COLOUR, weight="700")
         out += text(x, 88, f"{t:g} s", anchor="start")
         x, t = x + w, t + secs
     if cooldown:

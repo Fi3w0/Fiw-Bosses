@@ -152,6 +152,55 @@ def with_sidebar(text):
 
 GENERATED = {"Abilities": with_index, "_Sidebar": with_sidebar}
 
+# ---------------------------------------------------------------- pixel art (assets/wiki-art/build.py)
+
+ART = IMAGES / "art"
+SECTION_ART = {"Start": "start", "Build a boss": "build", "Abilities": "abilities",
+               "Run the fight": "fight", "Server": "server"}
+
+
+def page_sections():
+    """{page: top-level sidebar section}."""
+    sections, depth, top = {}, 0, None
+    for line in current("_Sidebar").splitlines():
+        m = re.match(r"<details[^>]*><summary>(.+?)</summary>", line)
+        if m:
+            depth += 1
+            if depth == 1:
+                top = m.group(1)
+        elif line.strip() == "</details>":
+            depth -= 1
+        elif depth and (link := re.match(r"- \[[^\]]+\]\(([\w-]+)\)", line)):
+            sections[link.group(1)] = top
+    return sections
+
+
+def art(name, width, alt):
+    return f'<img src="images/art/{name}.png" width="{width}" alt="{alt}">'
+
+
+def decorate(page, text):
+    """Adds the pixel art to a page as it is published. The source pages and the bundle stay plain."""
+    role = ability_meta(page)[0] if page in abilities() else None
+    if page == "_Sidebar":
+        return text.replace("**[FIW Bosses wiki](Home)**",
+                            f'<a href="Home">{art("icon", 40, "")}</a> **[FIW Bosses wiki](Home)**', 1)
+    if page == "Home":
+        return f'<p align="center">{art("icon", 160, "FIW Bosses")}</p>\n\n' + text
+    if role:
+        return re.sub(r"^(!\[role:)", art(f"role-{role.lower()}", 32, role) + r" \1", text, count=1, flags=re.M)
+    if page == "Abilities":
+        text = re.sub(r"^### (\w+)$", lambda m: f"### {m.group(1)}\n\n{art('role-' + m.group(1).lower(), 48, m.group(1))}"
+                      if m.group(1) in ROLES else m.group(0), text, flags=re.M)
+    section = page_sections().get(page)
+    if section in SECTION_ART:
+        text = f'{art("banner-" + SECTION_ART[section], 720, section)}\n\n' + text
+    return text
+
+
+def published(page):
+    return decorate(page, current(page))
+
 
 def current(page):
     """A page's text with its generated blocks filled in."""
@@ -269,6 +318,16 @@ def check():
     for name, svg in images.items():
         if not (IMAGES / name).exists() or (IMAGES / name).read_text() != svg:
             errors.append(f"images/{name} is stale or missing, run python3 scripts/wiki.py")
+    used_art = set()
+    for p in [*page_order(), "_Sidebar"]:
+        if (WIKI / f"{p}.md").exists():
+            for ref in re.findall(r'src="images/art/([^"]+)"', published(p)):
+                used_art.add(ref)
+                if not (ART / ref).exists():
+                    errors.append(f"{p}: images/art/{ref} is missing, run python3 assets/wiki-art/build.py")
+    for f in sorted(ART.glob("*.png")) if ART.exists() else []:
+        if f.name not in used_art:
+            errors.append(f"images/art/{f.name} is not used by any page")
     for name in sorted(on_disk - set(images)):
         errors.append(f"images/{name} is not made by any page, delete it")
     for p in sorted(files):
@@ -282,17 +341,21 @@ def check():
 
 # ---------------------------------------------------------------- preview and wiki copy
 
-STYLE = """body{margin:0;font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328}
-nav{position:fixed;top:0;bottom:0;left:0;width:240px;overflow:auto;padding:20px;border-right:1px solid #d1d9e0;background:#f6f8fa;font-size:14px}
-nav ul{padding-left:18px;margin:4px 0 12px}main{margin-left:281px;max-width:900px;padding:24px 40px}
-h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
-code{background:#eff1f3;padding:.2em .4em;border-radius:6px;font-size:85%}pre{background:#f6f8fa;padding:16px;border-radius:6px;overflow:auto}
-pre code{background:none;padding:0}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:6px 13px}
-tr:nth-child(2n){background:#f6f8fa}blockquote{color:#59636e;border-left:4px solid #d1d9e0;margin:0;padding:0 1em}
+STYLE = """body{margin:0;font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#e6edf3;background:#0d1117}
+nav{position:fixed;top:0;bottom:0;left:0;width:240px;overflow:auto;padding:20px;border-right:1px solid #3d444d;background:#010409;font-size:14px}
+nav ul{padding-left:18px;margin:4px 0 12px}main{margin-left:281px;max-width:900px;padding:24px 40px}img{max-width:100%;image-rendering:pixelated}
+h1,h2{border-bottom:1px solid #3d444d;padding-bottom:.3em}a{color:#4493f8;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#656c7633;padding:.2em .4em;border-radius:6px;font-size:85%}pre{background:#151b23;padding:16px;border-radius:6px;overflow:auto}
+pre code{background:none;padding:0}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #3d444d;padding:6px 13px}
+tr:nth-child(2n){background:#151b23}blockquote{color:#9198a1;border-left:4px solid #3d444d;margin:0;padding:0 1em}
 nav details>summary{cursor:pointer;font-weight:600;margin:6px 0}nav details details>summary{font-weight:400}
-.markdown-alert{padding:8px 16px;margin:16px 0;border-left:4px solid #0969da}.markdown-alert-tip{border-color:#1a7f37}
-.markdown-alert-warning{border-color:#9a6700}.markdown-alert-title{font-weight:600;display:flex;gap:6px;align-items:center}
-.markdown-alert svg{fill:currentColor}footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;color:#59636e;font-size:13px}"""
+.markdown-alert{padding:8px 16px;margin:16px 0;border-left:4px solid #1f6feb}.markdown-alert-note .markdown-alert-title{color:#4493f8}
+.markdown-alert-tip{border-color:#238636}.markdown-alert-tip .markdown-alert-title{color:#3fb950}
+.markdown-alert-warning{border-color:#9e6a03}.markdown-alert-warning .markdown-alert-title{color:#d29922}
+.markdown-alert-important{border-color:#8957e5}.markdown-alert-important .markdown-alert-title{color:#ab7df8}
+.markdown-alert-caution{border-color:#da3633}.markdown-alert-caution .markdown-alert-title{color:#f85149}
+.markdown-alert-title{font-weight:600;display:flex;gap:6px;align-items:center}
+.markdown-alert svg{fill:currentColor}footer{margin-top:40px;padding-top:12px;border-top:1px solid #3d444d;color:#9198a1;font-size:13px}"""
 
 
 def render(text):
@@ -304,12 +367,12 @@ def render(text):
 
 def preview(target):
     target.mkdir(parents=True, exist_ok=True)
-    side, foot = render(current("_Sidebar")), render(read("_Footer"))
+    side, foot = render(published("_Sidebar")), render(read("_Footer"))
     if IMAGES.exists():
         shutil.copytree(IMAGES, target / "images", dirs_exist_ok=True)
     pages = [p for p in page_order() if (WIKI / f"{p}.md").exists()]
     for i, p in enumerate(pages, 1):
-        body = render(current(p))
+        body = render(published(p))
         (target / f"{p}.html").write_text(
             f"<!doctype html><meta charset=utf-8><title>{html.escape(title(p).strip('`'))} - FIW Bosses wiki</title>"
             f"<style>{STYLE}</style><nav>{side}</nav><main><h1>{html.escape(title(p).strip('`'))}</h1>"
@@ -322,7 +385,7 @@ def preview(target):
 def copy_out(target):
     target.mkdir(parents=True, exist_ok=True)
     for page in WIKI.glob("*.md"):
-        (target / page.name).write_text(current(page.stem))
+        (target / page.name).write_text(published(page.stem))
     if IMAGES.exists():
         shutil.copytree(IMAGES, target / "images", dirs_exist_ok=True)
 
