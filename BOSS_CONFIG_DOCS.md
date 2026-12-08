@@ -590,7 +590,7 @@ block fixes that per boss/minion:
 | `floats` | true | What the boss does in water with no target. `false`: sinks and waits at the bottom, good with `drownImmune` for an underwater fighter. A `canSwim` boss that is chasing someone swims up or down to them either way |
 | `swimSpeed` | 1.0 | Speed in water/lava. With `canSwim`, a boss with `speed` 0.3 and `swimSpeed` 1.0 swims like a player (about 2.2 blocks/s); both scale that, so `speed` 0.36 with `swimSpeed` 1.5 is about 4 blocks/s (sprint-swimming players still get away). Without `canSwim` it scales the normal (slow) mob swimming speed. Values below `1.0` slow it down |
 | `pushedByFluids` | true | `false`: currents and flowing water/lava don't move it |
-| `canSwim` | false | `true`: the boss follows players into water instead of pacing on the shore, swims toward them in any direction and turns as it goes. Bosses with `movement` `side`, `vanilla`, `berserk`, `phase_walk` or `hit_and_run` swim straight at their target when no path reaches it |
+| `canSwim` | false | `true`: the boss follows players into water instead of pacing on the shore and turns as it goes. While it can see its target it swims straight at it, up, down or sideways; out of sight it follows a path around obstacles. Bosses with `movement` `static`, `sniper`, `guard_point`, `hover` or `follow_boss` keep their own movement in water |
 
 Typical presets:
 

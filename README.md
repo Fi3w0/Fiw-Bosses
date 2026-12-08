@@ -130,7 +130,7 @@ Per-boss (and per-phase, per-minion) incoming damage multipliers keyed by weapon
 Give bosses and custom minions a shared `faction` id to make them allies: no retaliation, no friendly AoE damage. Opt back in per entity with `damageFactionAllies`, `targetFactionAllies`, and `damageOwnGroup`.
 
 ### Water & lava handling
-The optional `fluid` block stops river cheese: `canSwim` (pathfinding follows players into water), `drownImmune`, `fireImmune`, `floats: false` (sinks and fights underwater), `swimSpeed`, and `pushedByFluids`.
+The optional `fluid` block stops river cheese: `canSwim` (follows players into water and swims after them in any direction), `drownImmune`, `fireImmune`, `floats: false` (sinks and waits underwater while it has no target), `swimSpeed`, and `pushedByFluids`.
 
 ### Loot ranges
 Loot entries roll random amounts with `minCount`/`maxCount` (e.g. 10–120 diamonds at 50% chance) — oversized amounts split into multiple stacks automatically.

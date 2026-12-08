@@ -80,7 +80,7 @@ That's the whole loop. Tweak the file, reload, fight again — no restart, ever.
 
 ⚔️ **Factions** — allied bosses and minions never turn on each other and their AoE can't hurt allies, with per-entity switches (`damageFactionAllies`, `targetFactionAllies`, `damageOwnGroup`) when you *want* infighting.
 
-🌊 **Water & lava handling** — no more river cheese: bosses can chase players into water (`canSwim`), never drown, sink and fight underwater (`floats: false`), swim faster, ignore currents, and shrug off lava (`fireImmune`).
+🌊 **Water & lava handling** — no more river cheese: bosses can chase players through water in any direction (`canSwim`), never drown, lurk at the bottom until someone comes (`floats: false`), swim faster, ignore currents, and shrug off lava (`fireImmune`).
 
 🏆 **Raid rewards** — MMO-style per-player loot: everyone who really fought gets their own roll straight into their inventory. Mark a drop `unique` and exactly one raider gets it — never a second copy. Top damage dealers can be luckier (`damageLuck`) or the only ones eligible (`topRanks`), and kill/participant/MVP commands hand out anything else. Leechers and `/boss kill` earn nothing.
 
