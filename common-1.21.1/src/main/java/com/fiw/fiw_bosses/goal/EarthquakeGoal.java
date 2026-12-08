@@ -73,14 +73,18 @@ public class EarthquakeGoal extends Goal {
         this.range       = params.has("range")       ? params.get("range").getAsDouble()       : 20.0;
         this.length      = params.has("length")      ? params.get("length").getAsDouble()      : 16.0;
         this.halfWidth   = (params.has("width")      ? params.get("width").getAsDouble()       : 3.0) / 2.0;
-        this.speed       = Math.max(0.05, params.has("speed") ? params.get("speed").getAsDouble() : 0.8);
-        this.windupTicks = Math.max(1, params.has("windupTicks") ? params.get("windupTicks").getAsInt() : 20);
+        this.speed       = Math.max(0.05, params.has("speed") ? params.get("speed").getAsDouble() : 0.4);
+        this.windupTicks = Math.max(1, params.has("windupTicks") ? params.get("windupTicks").getAsInt() : 40);
         this.damage      = params.has("damage")      ? params.get("damage").getAsFloat()       : 8.0f;
         this.launchPower = params.has("launchPower") ? params.get("launchPower").getAsDouble() : 0.9;
         this.taunt       = params.has("taunt")       ? params.get("taunt").getAsString()       : null;
         this.cooldown    = cooldownTicks;
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
+
+    // Ticks every game tick so speed and windupTicks are real ticks.
+    @Override
+    public boolean requiresUpdateEveryTick() { return true; }
 
     @Override
     public boolean canUse() {
