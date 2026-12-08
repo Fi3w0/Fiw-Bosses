@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Each release's section 
 is used verbatim as the GitHub Release notes (the release workflow extracts the entry
 matching the tag).
 
+## [Unreleased] - Swimming bosses chase again
+
+### Fixed
+- **Bosses with `"canSwim": true` chase you through water.** They swim toward you up, down and sideways, turn as they go, and no longer shoot off in a straight line and bounce between walls when `swimSpeed` is above 1. ([#4](https://github.com/Fi3w0/Fiw-Bosses/issues/4))
+
+### Changed
+- With `canSwim`, `swimSpeed` is now a multiple of the boss's walking speed: `1.0` swims as fast as it walks, `1.5` is 50% faster. Lower it if a boss feels too fast in water.
+- `"floats": false` now only decides what a boss does in water with no target (it sinks and waits). A `canSwim` boss that is chasing someone swims up to them instead of staying on the bottom.
+
 ## [1.3.2] - Minecraft 26.3, 26.1.2 and spawn affixes
 
 ### Added

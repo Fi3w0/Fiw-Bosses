@@ -584,10 +584,10 @@ block fixes that per boss/minion:
 |-------|---------|-------------|
 | `drownImmune` | false | Never loses air — can fight underwater forever |
 | `fireImmune` | false | Immune to fire/lava/burning damage (also never displays burning) |
-| `floats` | true | `false`: sinks instead of bobbing to the surface — combine with `drownImmune` for a true underwater fighter |
-| `swimSpeed` | 1.0 | Movement multiplier while in water/lava. `1.6` = 60% faster; values below `1.0` slow it down |
+| `floats` | true | What the boss does in water with no target. `false`: sinks and waits at the bottom, good with `drownImmune` for an underwater fighter. A `canSwim` boss that is chasing someone swims up or down to them either way |
+| `swimSpeed` | 1.0 | Speed in water/lava. With `canSwim` it is a multiple of the boss's walking speed: `1.0` swims as fast as it walks, `1.5` is 50% faster. Without `canSwim` it scales the normal (slow) mob swimming speed. Values below `1.0` slow it down |
 | `pushedByFluids` | true | `false`: currents and flowing water/lava don't move it |
-| `canSwim` | false | `true`: pathfinding stops avoiding water — the boss follows players into rivers instead of pacing on the shore |
+| `canSwim` | false | `true`: the boss follows players into water instead of pacing on the shore, swims toward them in any direction and turns as it goes. Bosses with `movement` `side`, `vanilla`, `berserk`, `phase_walk` or `hit_and_run` swim straight at their target when no path reaches it |
 
 Typical presets:
 
