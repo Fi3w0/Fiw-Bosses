@@ -175,15 +175,16 @@ public class GroundSpikeGoal extends Goal {
                 for (Vec3 pos : spikePositions) {
                     for (int col = 0; col < 4; col++) {
                         BlockPos bp = BlockPos.containing(pos.x, pos.y + col, pos.z);
-                        BlockState savedState = level.getBlockState(bp);
+                        // fall() writes plain air at bp, so only plain air is safe (a no-op).
+                        if (level.getBlockState(bp) != Blocks.AIR.defaultBlockState()) continue;
                         BlockState spikeState = col % 2 == 0
                                 ? Blocks.STONE.defaultBlockState()
                                 : Blocks.COBBLESTONE.defaultBlockState();
-                        level.setBlock(bp, spikeState, 2);
                         FallingBlockEntity blockEnt = FallingBlockEntity.fall(level, bp, spikeState);
-                        level.setBlock(bp, savedState, 2);
                         blockEnt.setDeltaMovement(0, 0.8 + col * 0.15, 0);
                         blockEnt.dropItem = false;
+                        // Never place on landing; saved to NBT as CancelDrop.
+                        blockEnt.disableDrop();
                     }
 
                     level.sendParticles(ParticleTypes.CRIT,

@@ -47,7 +47,7 @@ public class ParticleTornadoGoal extends Goal {
         // "size" is a friendly alias for maxRadius.
         this.maxRadius     = params.has("maxRadius")     ? params.get("maxRadius").getAsFloat()
                            : params.has("size")          ? params.get("size").getAsFloat()          : 4.0f;
-        this.height        = params.has("height")        ? params.get("height").getAsFloat()        : 6.0f;
+        this.height        = Math.max(0.5f, params.has("height") ? params.get("height").getAsFloat() : 6.0f);
         this.duration      = params.has("duration")      ? params.get("duration").getAsInt()        : 100;
         this.rotationSpeed = params.has("rotationSpeed") ? params.get("rotationSpeed").getAsFloat()
                            : params.has("spinSpeed")     ? params.get("spinSpeed").getAsFloat()      : 12.0f;

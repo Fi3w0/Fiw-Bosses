@@ -53,7 +53,7 @@ public class SingularityCannonGoal extends Goal {
 
     public SingularityCannonGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss       = boss;
-        this.chargeTime = params.has("chargeTime") ? params.get("chargeTime").getAsInt()    : 30;
+        this.chargeTime = Math.max(1, params.has("chargeTime") ? params.get("chargeTime").getAsInt() : 30);
         this.damage     = params.has("damage")     ? params.get("damage").getAsFloat()      : 25f;
         this.range      = params.has("range")      ? params.get("range").getAsDouble()      : 20.0;
         this.beamWidth  = params.has("beamWidth")  ? params.get("beamWidth").getAsDouble()  : 1.2;

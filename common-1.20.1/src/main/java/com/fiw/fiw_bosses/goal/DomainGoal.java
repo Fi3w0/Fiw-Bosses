@@ -127,16 +127,16 @@ public class DomainGoal extends Goal {
         hasCustomAttacks = attacksJson.size() > 0;
         if (hasCustomAttacks) {
             for (var elem : attacksJson) {
-                JsonObject entry = elem.getAsJsonObject();
-                String type    = entry.has("type")     ? entry.get("type").getAsString()          : "";
-                int    cd      = entry.has("cooldown") ? entry.get("cooldown").getAsInt()
-                        : entry.has("cooldownTicks") ? entry.get("cooldownTicks").getAsInt() : 40;
-                JsonObject ap  = entry.has("params")   ? entry.get("params").getAsJsonObject()     : new JsonObject();
                 try {
+                    JsonObject entry = elem.getAsJsonObject();
+                    String type    = entry.has("type")     ? entry.get("type").getAsString()          : "";
+                    int    cd      = entry.has("cooldown") ? entry.get("cooldown").getAsInt()
+                            : entry.has("cooldownTicks") ? entry.get("cooldownTicks").getAsInt() : 40;
+                    JsonObject ap  = entry.has("params")   ? entry.get("params").getAsJsonObject()     : new JsonObject();
                     Goal g = BossGoalFactory.create(type, boss, cd, ap);
                     domainGoals.add(new DomainGoalEntry(g, cd));
                 } catch (Exception ex) {
-                    FiwBossesCore.LOGGER.warn("Domain: unknown attack type '{}'", type);
+                    FiwBossesCore.LOGGER.warn("Domain: skipping bad attack entry {}", elem);
                 }
             }
             boss.scheduleGoalAction(this::applyDomainGoals);
