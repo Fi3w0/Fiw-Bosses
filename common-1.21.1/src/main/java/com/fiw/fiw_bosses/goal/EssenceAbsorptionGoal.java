@@ -47,10 +47,10 @@ public class EssenceAbsorptionGoal extends Goal {
 
     public EssenceAbsorptionGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss            = boss;
-        this.projectileSpeed = params.has("projectileSpeed")  ? params.get("projectileSpeed").getAsDouble()  : 0.35;
-        this.healAmount      = params.has("healAmount")       ? params.get("healAmount").getAsFloat()        : 6.0f;
+        this.projectileSpeed = Math.max(0.05, params.has("projectileSpeed")  ? params.get("projectileSpeed").getAsDouble()  : 0.35);
+        this.healAmount      = Math.max(0.0f, params.has("healAmount")       ? params.get("healAmount").getAsFloat()        : 6.0f);
         this.damage          = params.has("damage")           ? params.get("damage").getAsFloat()            : 8.0f;
-        this.weaknessDuration= params.has("weaknessDuration") ? params.get("weaknessDuration").getAsInt()    : 120;
+        this.weaknessDuration= Math.max(1, params.has("weaknessDuration") ? params.get("weaknessDuration").getAsInt()    : 120);
         this.searchDuration  = params.has("searchDuration")   ? params.get("searchDuration").getAsInt()      : 80;
         this.range           = params.has("range")            ? params.get("range").getAsDouble()            : 20.0;
         this.cooldown        = cooldownTicks;

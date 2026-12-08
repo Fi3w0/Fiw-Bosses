@@ -43,7 +43,7 @@ public class CurseBombGoal extends Goal {
         this.damage = params.has("damage") ? params.get("damage").getAsFloat() : 9.0f;
         this.knockback = params.has("knockback") ? params.get("knockback").getAsDouble() : 0.8;
         this.markTicks = params.has("markTicks") ? params.get("markTicks").getAsInt() : 60;
-        this.maxTargets = params.has("maxTargets") ? params.get("maxTargets").getAsInt() : 2;
+        this.maxTargets = Math.max(1, params.has("maxTargets") ? params.get("maxTargets").getAsInt() : 2);
         this.hitMarkedPlayer = !params.has("hitMarkedPlayer") || params.get("hitMarkedPlayer").getAsBoolean();
         this.cooldown = cooldownTicks;
         this.setFlags(EnumSet.of(Flag.LOOK));
@@ -71,7 +71,8 @@ public class CurseBombGoal extends Goal {
         if (!boss.level().isClientSide()) {
             ServerLevel level = (ServerLevel) boss.level();
             for (Player player : marked) {
-                player.addEffect(new MobEffectInstance(MobEffects.GLOWING, markTicks + 20, 0, false, true));
+                // Goal steps run every 2nd game tick, effect time is in game ticks.
+                player.addEffect(new MobEffectInstance(MobEffects.GLOWING, markTicks * 2 + 20, 0, false, true));
                 level.playSound(null, player.getX(), player.getY(), player.getZ(),
                         SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 0.7f, 1.25f);
             }

@@ -40,7 +40,7 @@ public class BeamGoal extends Goal {
         this.boss = boss;
         this.damage = params.has("damage") ? params.get("damage").getAsFloat() : 3.0f;
         this.width = params.has("width") ? params.get("width").getAsFloat() : 0.9f;
-        this.duration = params.has("duration") ? params.get("duration").getAsInt() : 50;
+        this.duration = Math.max(1, params.has("duration") ? params.get("duration").getAsInt() : 50);
         this.cooldown = cooldownTicks;
         this.taunt = params.has("taunt") ? params.get("taunt").getAsString() : null;
         this.outerParticle = ParticleTornadoGoal.particleOr(params, "particle", ParticleTypes.ELECTRIC_SPARK);

@@ -1,8 +1,11 @@
 package com.fiw.fiw_bosses.goal;
 
 import com.fiw.fiw_bosses.entity.BossEntity;
+import com.fiw.fiw_bosses.util.TextUtil;
 import com.google.gson.JsonObject;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -27,6 +30,7 @@ public class ShockwaveGoal extends Goal {
     private final float knockback;
     private final int windupTicks;
     private final int cooldown;
+    private final String taunt;
 
     private int cooldownTimer;
     private int tick;
@@ -44,9 +48,10 @@ public class ShockwaveGoal extends Goal {
         this.damage      = params.has("damage")      ? params.get("damage").getAsFloat()      : 8.0f;
         this.waves       = Math.max(1, params.has("waves")  ? params.get("waves").getAsInt()  : 3);
         this.maxRadius   = params.has("maxRadius")   ? params.get("maxRadius").getAsFloat()   : 14.0f;
-        this.waveSpeed   = params.has("waveSpeed")   ? params.get("waveSpeed").getAsFloat()   : 0.55f;
+        this.waveSpeed   = Math.max(0.05f, params.has("waveSpeed")   ? params.get("waveSpeed").getAsFloat()   : 0.55f);
         this.knockback   = params.has("knockback")   ? params.get("knockback").getAsFloat()   : 0.5f;
-        this.windupTicks = params.has("windupTicks") ? params.get("windupTicks").getAsInt()   : 20;
+        this.windupTicks = Math.max(1, params.has("windupTicks") ? params.get("windupTicks").getAsInt()   : 20);
+        this.taunt       = params.has("taunt") ? params.get("taunt").getAsString() : null;
         this.cooldown    = cooldownTicks;
         this.setFlags(EnumSet.of(Flag.MOVE));
     }
@@ -77,6 +82,18 @@ public class ShockwaveGoal extends Goal {
         if (!boss.level().isClientSide) {
             boss.level().playSound(null, boss.getX(), boss.getY(), boss.getZ(),
                     SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 1.5f, 0.5f);
+        }
+        if (taunt != null && boss.level() instanceof ServerLevel level) {
+            var bossName = boss.getCustomName();
+            Component tauntText = Component.literal("[").withStyle(ChatFormatting.DARK_GRAY)
+                    .append(bossName != null ? bossName.copy() : Component.literal("Boss"))
+                    .append(Component.literal("] ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(TextUtil.parseColorCodes(taunt));
+            for (var player : level.players()) {
+                if (player.distanceToSqr(boss) <= 48 * 48) {
+                    player.sendSystemMessage(tauntText);
+                }
+            }
         }
     }
 

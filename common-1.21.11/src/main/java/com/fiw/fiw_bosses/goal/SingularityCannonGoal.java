@@ -57,7 +57,7 @@ public class SingularityCannonGoal extends Goal {
         this.damage     = params.has("damage")     ? params.get("damage").getAsFloat()      : 25f;
         this.range      = params.has("range")      ? params.get("range").getAsDouble()      : 20.0;
         this.beamWidth  = params.has("beamWidth")  ? params.get("beamWidth").getAsDouble()  : 1.2;
-        this.beamSpeed  = params.has("beamSpeed")  ? params.get("beamSpeed").getAsDouble()  : 3.0;
+        this.beamSpeed  = Math.max(0.1, params.has("beamSpeed")  ? params.get("beamSpeed").getAsDouble()  : 3.0);
         this.cooldown   = cooldownTicks;
         this.hitPlayers = new HashSet<>();
         this.setFlags(EnumSet.of(Flag.LOOK));

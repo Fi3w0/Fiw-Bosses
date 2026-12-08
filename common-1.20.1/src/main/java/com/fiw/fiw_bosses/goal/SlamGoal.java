@@ -40,7 +40,7 @@ public class SlamGoal extends Goal {
         this.damage       = params.has("damage")        ? params.get("damage").getAsFloat()         : 20.0f;
         this.knockback    = params.has("knockback")     ? params.get("knockback").getAsFloat()      : 2.5f;
         this.cooldown     = cooldownTicks;
-        this.windupTicks  = params.has("windupTicks")   ? params.get("windupTicks").getAsInt()      : 16;
+        this.windupTicks  = Math.max(1, params.has("windupTicks")   ? params.get("windupTicks").getAsInt()      : 16);
         this.teleportRange= params.has("teleportRange") ? params.get("teleportRange").getAsFloat()  : 6.0f;
         this.taunt        = params.has("taunt")         ? params.get("taunt").getAsString()         : null;
         this.cooldownTimer = 0;

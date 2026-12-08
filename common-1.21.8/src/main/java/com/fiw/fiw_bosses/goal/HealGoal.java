@@ -26,7 +26,7 @@ public class HealGoal extends Goal {
 
     public HealGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss = boss;
-        this.amount = params.has("amount") ? params.get("amount").getAsFloat() : 30.0f;
+        this.amount = Math.max(0.0f, params.has("amount") ? params.get("amount").getAsFloat() : 30.0f);
         this.belowPercent = params.has("belowPercent") ? params.get("belowPercent").getAsFloat() : 0.3f;
         this.cooldown = cooldownTicks;
         this.taunt = params.has("taunt") ? params.get("taunt").getAsString() : null;

@@ -3,9 +3,12 @@ package com.fiw.fiw_bosses.goal;
 import com.fiw.fiw_bosses.util.Colors;
 
 import com.fiw.fiw_bosses.entity.BossEntity;
+import com.fiw.fiw_bosses.util.TextUtil;
 import com.google.gson.JsonObject;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -38,6 +41,7 @@ public class CrimsonSlashGoal extends Goal {
     private final float explosionRadius;
     private final int delayBetweenClaws;
     private final int cooldown;
+    private final String taunt;
 
     private int cooldownTimer;
     private int tick;
@@ -57,10 +61,11 @@ public class CrimsonSlashGoal extends Goal {
         this.boss              = boss;
         this.damage            = params.has("damage")            ? params.get("damage").getAsFloat()            : 12.0f;
         this.range             = params.has("range")             ? params.get("range").getAsDouble()            : 16.0;
-        this.clawCount         = params.has("clawCount")         ? params.get("clawCount").getAsInt()           : 3;
-        this.clawSpeed         = params.has("clawSpeed")         ? params.get("clawSpeed").getAsDouble()        : 1.2;
+        this.clawCount         = Math.max(1, params.has("clawCount")         ? params.get("clawCount").getAsInt()           : 3);
+        this.clawSpeed         = Math.max(0.1, params.has("clawSpeed")         ? params.get("clawSpeed").getAsDouble()        : 1.2);
         this.explosionRadius   = params.has("explosionRadius")   ? params.get("explosionRadius").getAsFloat()   : 5.0f;
-        this.delayBetweenClaws = params.has("delayBetweenClaws") ? params.get("delayBetweenClaws").getAsInt()  : 12;
+        this.delayBetweenClaws = Math.max(1, params.has("delayBetweenClaws") ? params.get("delayBetweenClaws").getAsInt()  : 12);
+        this.taunt             = params.has("taunt") ? params.get("taunt").getAsString() : null;
         this.cooldown          = cooldownTicks;
         this.setFlags(EnumSet.of(Flag.LOOK));
     }
@@ -101,6 +106,18 @@ public class CrimsonSlashGoal extends Goal {
         } else {
             Vec3 fwd = boss.getLookAngle();
             clawDir = new Vec3(fwd.x, 0, fwd.z).normalize();
+        }
+        if (taunt != null && boss.level() instanceof ServerLevel level) {
+            var bossName = boss.getCustomName();
+            Component tauntText = Component.literal("[").withStyle(ChatFormatting.DARK_GRAY)
+                    .append(bossName != null ? bossName.copy() : Component.literal("Boss"))
+                    .append(Component.literal("] ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(TextUtil.parseColorCodes(taunt));
+            for (var player : level.players()) {
+                if (player.distanceToSqr(boss) <= 48 * 48) {
+                    player.sendSystemMessage(tauntText);
+                }
+            }
         }
     }
 

@@ -32,7 +32,7 @@ public class MeteorGoal extends Goal {
 
     public MeteorGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss = boss;
-        this.count = params.has("count") ? params.get("count").getAsInt() : 3;
+        this.count = Math.max(1, params.has("count") ? params.get("count").getAsInt() : 3);
         this.height = params.has("height") ? params.get("height").getAsFloat() : 20.0f;
         this.type = params.has("type") ? params.get("type").getAsString() : "fireball";
         this.cooldown = cooldownTicks;

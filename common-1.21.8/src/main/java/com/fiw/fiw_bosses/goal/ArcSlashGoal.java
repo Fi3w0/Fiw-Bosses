@@ -50,8 +50,8 @@ public class ArcSlashGoal extends Goal {
         this.arc       = params.has("arc")       ? params.get("arc").getAsFloat()       : 180.0f;
         this.radius    = params.has("radius")    ? params.get("radius").getAsFloat()    : 4.5f;
         this.damage    = params.has("damage")    ? params.get("damage").getAsFloat()    : 12.0f;
-        this.duration  = params.has("duration")  ? params.get("duration").getAsInt()    : 8;
-        this.points    = params.has("points")    ? params.get("points").getAsInt()      : 28;
+        this.duration  = Math.max(1, params.has("duration")  ? params.get("duration").getAsInt()    : 8);
+        this.points    = Math.max(1, params.has("points")    ? params.get("points").getAsInt()      : 28);
         this.yOffset   = params.has("yOffset")   ? params.get("yOffset").getAsFloat()   : 1.1f;
         this.height    = params.has("height")    ? params.get("height").getAsFloat()    : 1.0f;
         this.roll      = params.has("roll")      ? params.get("roll").getAsFloat()      : 0.0f;

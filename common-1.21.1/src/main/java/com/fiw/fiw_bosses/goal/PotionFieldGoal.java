@@ -62,7 +62,7 @@ public class PotionFieldGoal extends Goal {
     public PotionFieldGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss          = boss;
         this.amplifier     = params.has("amplifier")      ? params.get("amplifier").getAsInt()         : 1;
-        this.effectDuration= params.has("effectDuration") ? params.get("effectDuration").getAsInt()    : 100;
+        this.effectDuration= Math.max(1, params.has("effectDuration") ? params.get("effectDuration").getAsInt()    : 100);
         this.applyInterval = params.has("applyInterval")  ? params.get("applyInterval").getAsInt()     : 20;
         this.fieldDuration = params.has("fieldDuration")  ? params.get("fieldDuration").getAsInt()     : 200;
         this.fieldRadius   = params.has("fieldRadius")    ? params.get("fieldRadius").getAsDouble()    : 5.0;

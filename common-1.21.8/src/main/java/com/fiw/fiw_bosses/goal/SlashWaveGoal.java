@@ -47,9 +47,9 @@ public class SlashWaveGoal extends Goal {
     public SlashWaveGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss       = boss;
         this.damage     = params.has("damage")     ? params.get("damage").getAsFloat()     : 14.0f;
-        this.speed      = params.has("speed")      ? params.get("speed").getAsFloat()      : 1.8f;
+        this.speed      = Math.max(0.05f, params.has("speed")      ? params.get("speed").getAsFloat()      : 1.8f);
         this.range      = params.has("range")      ? params.get("range").getAsFloat()      : 20.0f;
-        this.width      = params.has("width")      ? params.get("width").getAsFloat()      : 1.4f;
+        this.width      = Math.max(0.1f, params.has("width")      ? params.get("width").getAsFloat()      : 1.4f);
         this.chargeTime = params.has("chargeTime") ? params.get("chargeTime").getAsInt()   : 10;
         this.taunt      = params.has("taunt")      ? params.get("taunt").getAsString()     : null;
         this.cooldown   = cooldownTicks;

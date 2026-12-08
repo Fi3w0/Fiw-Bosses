@@ -50,7 +50,7 @@ public class ArrowRainGoal extends Goal {
     public ArrowRainGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss        = boss;
         this.radius      = params.has("radius")     ? params.get("radius").getAsDouble()    : 8.0;
-        this.arrowCount  = params.has("arrowCount") ? params.get("arrowCount").getAsInt()   : 20;
+        this.arrowCount  = Math.max(1, params.has("arrowCount") ? params.get("arrowCount").getAsInt()   : 20);
         this.height      = params.has("height")     ? params.get("height").getAsDouble()    : 20.0;
         this.damage      = params.has("damage")     ? params.get("damage").getAsFloat()     : 8.0f;
         this.warnTicks   = params.has("warnTicks")  ? params.get("warnTicks").getAsInt()    : 40;

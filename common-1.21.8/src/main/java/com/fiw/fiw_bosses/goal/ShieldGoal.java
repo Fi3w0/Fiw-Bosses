@@ -26,7 +26,7 @@ public class ShieldGoal extends Goal {
     public ShieldGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss = boss;
         this.durationTicks = params.has("durationTicks") ? params.get("durationTicks").getAsInt() : 60;
-        this.damageReduction = params.has("damageReduction") ? params.get("damageReduction").getAsFloat() : 0.8f;
+        this.damageReduction = Math.max(0.0f, Math.min(1.0f, params.has("damageReduction") ? params.get("damageReduction").getAsFloat() : 0.8f));
         this.cooldown = cooldownTicks;
         this.taunt = params.has("taunt") ? params.get("taunt").getAsString() : null;
         this.cooldownTimer = cooldown / 2;

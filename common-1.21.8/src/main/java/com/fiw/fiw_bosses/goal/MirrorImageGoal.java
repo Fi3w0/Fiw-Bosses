@@ -72,7 +72,8 @@ public class MirrorImageGoal extends Goal {
         rebuildImages();
 
         if (invisibility) {
-            boss.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, duration + 10, 0, false, false));
+            // Goal steps run every 2nd game tick, effect time is in game ticks.
+            boss.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, duration * 2 + 10, 0, false, false));
         }
 
         if (!boss.level().isClientSide()) {

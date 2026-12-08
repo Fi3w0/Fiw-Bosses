@@ -40,7 +40,7 @@ public class SacrificeMinionGoal extends Goal {
         this.boss = boss;
         this.searchRadius = params.has("searchRadius") ? params.get("searchRadius").getAsDouble() : 32.0;
         this.count = params.has("count") ? params.get("count").getAsInt() : 1;
-        this.healAmount = params.has("healAmount") ? params.get("healAmount").getAsFloat() : 30.0f;
+        this.healAmount = Math.max(0.0f, params.has("healAmount") ? params.get("healAmount").getAsFloat() : 30.0f);
         this.damage = params.has("damage") ? params.get("damage").getAsFloat() : 8.0f;
         this.explosionRadius = params.has("explosionRadius") ? params.get("explosionRadius").getAsDouble() : 4.0;
         this.belowPercent = params.has("belowPercent") ? params.get("belowPercent").getAsFloat() : 1.0f;

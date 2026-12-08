@@ -57,7 +57,7 @@ public class TrackingOrbGoal extends Goal {
     public TrackingOrbGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss            = boss;
         this.duration        = params.has("duration")        ? params.get("duration").getAsInt()           : 220;
-        this.fireRate        = params.has("fireRate")        ? params.get("fireRate").getAsInt()           : 35;
+        this.fireRate        = Math.max(1, params.has("fireRate")        ? params.get("fireRate").getAsInt()           : 35);
         this.damage          = params.has("damage")          ? params.get("damage").getAsDouble()          : 10.0;
         this.projectileSpeed = params.has("projectileSpeed") ? params.get("projectileSpeed").getAsDouble() : 1.6;
         this.projectileRange = params.has("projectileRange") ? params.get("projectileRange").getAsDouble() : 22.0;

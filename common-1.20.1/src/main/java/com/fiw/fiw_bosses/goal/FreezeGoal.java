@@ -33,7 +33,7 @@ public class FreezeGoal extends Goal {
     public FreezeGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss      = boss;
         this.duration  = params.has("duration")  ? params.get("duration").getAsInt()   : 60;
-        this.intensity = params.has("intensity") ? params.get("intensity").getAsInt()  : 140;
+        this.intensity = Math.max(1, params.has("intensity") ? params.get("intensity").getAsInt()  : 140);
         this.radius    = params.has("radius")    ? params.get("radius").getAsFloat()   : 8.0f;
         this.taunt     = params.has("taunt")     ? params.get("taunt").getAsString()   : null;
         this.cooldown  = cooldownTicks;

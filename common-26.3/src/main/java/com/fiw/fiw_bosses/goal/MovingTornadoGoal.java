@@ -50,7 +50,7 @@ public class MovingTornadoGoal extends Goal {
         this.duration     = params.has("duration")     ? params.get("duration").getAsInt()        : 180;
         this.damage       = params.has("damage")       ? params.get("damage").getAsDouble()       : 2.0;
         this.pullStrength = params.has("pullStrength") ? params.get("pullStrength").getAsDouble() : 0.8;
-        this.windupTicks  = params.has("windupTicks")  ? params.get("windupTicks").getAsInt()     : 20;
+        this.windupTicks  = Math.max(1, params.has("windupTicks")  ? params.get("windupTicks").getAsInt()     : 20);
         this.cooldown     = cooldownTicks;
         this.setFlags(EnumSet.of(Flag.LOOK));
     }

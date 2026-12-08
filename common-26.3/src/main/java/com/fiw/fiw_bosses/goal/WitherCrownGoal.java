@@ -36,7 +36,7 @@ public class WitherCrownGoal extends Goal {
 
     public WitherCrownGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss = boss;
-        this.skulls = params.has("skulls") ? params.get("skulls").getAsInt() : 6;
+        this.skulls = Math.max(1, params.has("skulls") ? params.get("skulls").getAsInt() : 6);
         this.orbitRadius = params.has("orbitRadius") ? params.get("orbitRadius").getAsDouble() : 2.4;
         this.windupTicks = params.has("windupTicks") ? params.get("windupTicks").getAsInt() : 30;
         this.fireInterval = params.has("fireInterval") ? params.get("fireInterval").getAsInt() : 8;

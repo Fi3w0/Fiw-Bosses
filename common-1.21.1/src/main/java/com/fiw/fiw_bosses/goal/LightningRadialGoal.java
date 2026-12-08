@@ -58,11 +58,11 @@ public class LightningRadialGoal extends Goal {
 
     public LightningRadialGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss        = boss;
-        this.bladeCount  = params.has("bladeCount")  ? params.get("bladeCount").getAsInt()    : 20;
+        this.bladeCount  = Math.max(1, params.has("bladeCount")  ? params.get("bladeCount").getAsInt()    : 20);
         this.bladeRange  = params.has("bladeRange")  ? params.get("bladeRange").getAsDouble() : 12.0;
         this.damage      = params.has("damage")      ? params.get("damage").getAsFloat()      : 16f;
         this.channelTime = params.has("channelTime") ? params.get("channelTime").getAsInt()   : 16;
-        this.bladeSpeed  = params.has("bladeSpeed")  ? params.get("bladeSpeed").getAsDouble() : 1.5;
+        this.bladeSpeed  = Math.max(0.1, params.has("bladeSpeed")  ? params.get("bladeSpeed").getAsDouble() : 1.5);
         this.cooldown    = cooldownTicks;
         this.blades      = new ArrayList<>();
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.JUMP));

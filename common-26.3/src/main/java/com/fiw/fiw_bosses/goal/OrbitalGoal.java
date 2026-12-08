@@ -37,7 +37,7 @@ public class OrbitalGoal extends Goal {
 
     public OrbitalGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss = boss;
-        this.orbCount = params.has("count") ? params.get("count").getAsInt() : 3;
+        this.orbCount = Math.max(1, params.has("count") ? params.get("count").getAsInt() : 3);
         this.radius = params.has("radius") ? params.get("radius").getAsFloat() : 3.0f;
         this.damage = params.has("damage") ? params.get("damage").getAsFloat() : 6.0f;
         this.duration = params.has("duration") ? params.get("duration").getAsInt() : 100;

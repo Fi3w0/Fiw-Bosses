@@ -1,8 +1,11 @@
 package com.fiw.fiw_bosses.goal;
 
 import com.fiw.fiw_bosses.entity.BossEntity;
+import com.fiw.fiw_bosses.util.TextUtil;
 import com.google.gson.JsonObject;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -27,6 +30,7 @@ public class FireArrowGoal extends Goal {
     private final double speed;
     private final double range;
     private final int cooldown;
+    private final String taunt;
 
     private int cooldownTimer;
     private int tick;
@@ -43,8 +47,9 @@ public class FireArrowGoal extends Goal {
         this.chargeTime      = params.has("chargeTime")      ? params.get("chargeTime").getAsInt()      : 25;
         this.damage          = params.has("damage")          ? params.get("damage").getAsFloat()          : 20.0f;
         this.explosionRadius = params.has("explosionRadius") ? params.get("explosionRadius").getAsFloat() : 4.0f;
-        this.speed           = params.has("speed")           ? params.get("speed").getAsDouble()          : 2.5;
+        this.speed           = Math.max(0.1, params.has("speed")           ? params.get("speed").getAsDouble()          : 2.5);
         this.range           = params.has("range")           ? params.get("range").getAsDouble()          : 25.0;
+        this.taunt           = params.has("taunt") ? params.get("taunt").getAsString() : null;
         this.cooldown        = cooldownTicks;
         this.setFlags(EnumSet.of(Flag.LOOK));
     }
@@ -70,6 +75,18 @@ public class FireArrowGoal extends Goal {
         traveled     = 0;
         arrowPos     = null;
         arrowDir     = null;
+        if (taunt != null && boss.level() instanceof ServerLevel level) {
+            var bossName = boss.getCustomName();
+            Component tauntText = Component.literal("[").withStyle(ChatFormatting.DARK_GRAY)
+                    .append(bossName != null ? bossName.copy() : Component.literal("Boss"))
+                    .append(Component.literal("] ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(TextUtil.parseColorCodes(taunt));
+            for (var player : level.players()) {
+                if (player.distanceToSqr(boss) <= 48 * 48) {
+                    player.sendSystemMessage(tauntText);
+                }
+            }
+        }
     }
 
     @Override

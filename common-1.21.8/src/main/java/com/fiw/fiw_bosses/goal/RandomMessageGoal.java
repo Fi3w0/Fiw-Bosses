@@ -30,7 +30,7 @@ public class RandomMessageGoal extends Goal {
         this.cooldownTimer = 0;
         this.setFlags(EnumSet.noneOf(Flag.class));
 
-        if (params.has("messages")) {
+        if (params.has("messages") && params.get("messages").isJsonArray()) {
             JsonArray arr = params.getAsJsonArray("messages");
             for (int i = 0; i < arr.size(); i++) {
                 messages.add(arr.get(i).getAsString());

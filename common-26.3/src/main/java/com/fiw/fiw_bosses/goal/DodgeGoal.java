@@ -27,7 +27,7 @@ public class DodgeGoal extends Goal {
 
     public DodgeGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss = boss;
-        this.chance = params.has("chance") ? params.get("chance").getAsFloat() : 0.3f;
+        this.chance = Math.max(0.0f, Math.min(1.0f, params.has("chance") ? params.get("chance").getAsFloat() : 0.3f));
         this.distance = params.has("distance") ? params.get("distance").getAsFloat() : 3.0f;
         this.cooldown = cooldownTicks;
         this.taunt = params.has("taunt") ? params.get("taunt").getAsString() : null;

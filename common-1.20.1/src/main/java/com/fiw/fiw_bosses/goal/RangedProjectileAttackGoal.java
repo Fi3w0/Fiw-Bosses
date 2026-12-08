@@ -35,7 +35,7 @@ public class RangedProjectileAttackGoal extends Goal {
     public RangedProjectileAttackGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss = boss;
         this.projectileType = params.has("projectile") ? params.get("projectile").getAsString() : "minecraft:small_fireball";
-        this.count = params.has("count") ? params.get("count").getAsInt() : 1;
+        this.count = Math.max(1, params.has("count") ? params.get("count").getAsInt() : 1);
         this.spread = params.has("spread") ? params.get("spread").getAsFloat() : 5.0f;
         this.cooldown = cooldownTicks;
         this.taunt = params.has("taunt") ? params.get("taunt").getAsString() : null;

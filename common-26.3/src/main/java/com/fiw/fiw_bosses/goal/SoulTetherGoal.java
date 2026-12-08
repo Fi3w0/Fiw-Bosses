@@ -43,7 +43,7 @@ public class SoulTetherGoal extends Goal {
         this.snapDamage = params.has("snapDamage") ? params.get("snapDamage").getAsFloat() : 8.0f;
         this.durationTicks = params.has("durationTicks") ? params.get("durationTicks").getAsInt() : 90;
         this.damageInterval = params.has("damageInterval") ? params.get("damageInterval").getAsInt() : 20;
-        this.maxTargets = params.has("maxTargets") ? params.get("maxTargets").getAsInt() : 2;
+        this.maxTargets = Math.max(1, params.has("maxTargets") ? params.get("maxTargets").getAsInt() : 2);
         this.cooldown = cooldownTicks;
         this.setFlags(EnumSet.of(Flag.LOOK));
     }

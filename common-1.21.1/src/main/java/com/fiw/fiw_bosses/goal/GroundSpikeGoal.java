@@ -43,6 +43,7 @@ public class GroundSpikeGoal extends Goal {
     private int tick;
     private boolean active;
     private int phase;
+    private boolean erupted;
 
     private final List<Vec3> spikePositions = new ArrayList<>();
     private final Set<UUID> hitPlayers = new HashSet<>();
@@ -77,6 +78,7 @@ public class GroundSpikeGoal extends Goal {
         tick = 0;
         active = true;
         phase = 0;
+        erupted = false;
         spikePositions.clear();
         hitPlayers.clear();
 
@@ -165,12 +167,8 @@ public class GroundSpikeGoal extends Goal {
             }
 
         } else if (phase == 1) {
-            if (tick >= markTicks + spikeTicks) {
-                active = false;
-                return;
-            }
-
-            if (tick == markTicks) {
+            if (!erupted) {
+                erupted = true;
                 BlockParticleOption stoneBlock = new BlockParticleOption(
                         ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState());
 
@@ -218,6 +216,11 @@ public class GroundSpikeGoal extends Goal {
 
                 level.playSound(null, boss.getX(), boss.getY(), boss.getZ(),
                         SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.8f, 0.7f);
+            }
+
+            if (tick >= markTicks + spikeTicks) {
+                active = false;
+                return;
             }
 
             DustParticleOptions dustRed = new DustParticleOptions(Colors.rgb(0.8f, 0.2f, 0.1f), 1.0f);

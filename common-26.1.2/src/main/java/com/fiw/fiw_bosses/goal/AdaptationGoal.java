@@ -34,7 +34,7 @@ public class AdaptationGoal extends Goal {
         this.boss = boss;
         float pct = params.has("resistPercent") ? params.get("resistPercent").getAsFloat() : 0.4f;
         this.resistPercent = Math.max(0.0f, Math.min(0.9f, pct));
-        this.windowTicks    = params.has("windowTicks")    ? params.get("windowTicks").getAsInt()    : 200;
+        this.windowTicks    = Math.max(1, params.has("windowTicks")    ? params.get("windowTicks").getAsInt()    : 200);
         this.updateInterval = Math.max(20, params.has("updateInterval") ? params.get("updateInterval").getAsInt() : 100);
         this.announce = params.has("announce") && params.get("announce").getAsBoolean();
         this.taunt = params.has("taunt") ? params.get("taunt").getAsString() : null;

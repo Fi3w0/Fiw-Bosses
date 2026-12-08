@@ -95,7 +95,8 @@ public class PullGoal extends Goal {
 
         AABB area = AABB.ofSize(boss.position(), radius * 2, radius * 2, radius * 2);
         List<Player> targets = level.getEntitiesOfClass(Player.class, area,
-                p -> p.isAlive() && p.distanceToSqr(boss) <= radius * radius);
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative()
+                        && p.distanceToSqr(boss) <= radius * radius);
 
         Vec3 bossCenter = boss.position().add(0, 1.0, 0);
         for (Player player : targets) {

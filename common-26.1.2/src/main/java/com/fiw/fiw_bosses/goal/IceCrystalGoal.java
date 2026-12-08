@@ -1,8 +1,11 @@
 package com.fiw.fiw_bosses.goal;
 
 import com.fiw.fiw_bosses.entity.BossEntity;
+import com.fiw.fiw_bosses.util.TextUtil;
 import com.google.gson.JsonObject;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -31,6 +34,7 @@ public class IceCrystalGoal extends Goal {
     private final int windupTicks;
     private final int activeDuration;
     private final int cooldown;
+    private final String taunt;
 
     private int cooldownTimer;
     private int tick;
@@ -42,10 +46,11 @@ public class IceCrystalGoal extends Goal {
         this.radius         = params.has("radius")         ? params.get("radius").getAsFloat()         : 10.0f;
         this.centerRadius   = params.has("centerRadius")   ? params.get("centerRadius").getAsFloat()   : 4.0f;
         this.damage         = params.has("damage")         ? params.get("damage").getAsFloat()          : 8.0f;
-        this.slowDuration   = params.has("slowDuration")   ? params.get("slowDuration").getAsInt()     : 60;
-        this.freezeDuration = params.has("freezeDuration") ? params.get("freezeDuration").getAsInt()   : 30;
+        this.slowDuration   = Math.max(1, params.has("slowDuration")   ? params.get("slowDuration").getAsInt()     : 60);
+        this.freezeDuration = Math.max(1, params.has("freezeDuration") ? params.get("freezeDuration").getAsInt()   : 30);
         this.windupTicks    = params.has("windupTicks")    ? params.get("windupTicks").getAsInt()      : 15;
         this.activeDuration = params.has("duration")       ? params.get("duration").getAsInt()         : 100;
+        this.taunt          = params.has("taunt") ? params.get("taunt").getAsString() : null;
         this.cooldown       = cooldownTicks;
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
@@ -68,6 +73,18 @@ public class IceCrystalGoal extends Goal {
         tick   = 0;
         state  = STATE_WINDUP;
         active = true;
+        if (taunt != null && boss.level() instanceof ServerLevel level) {
+            var bossName = boss.getCustomName();
+            Component tauntText = Component.literal("[").withStyle(ChatFormatting.DARK_GRAY)
+                    .append(bossName != null ? bossName.copy() : Component.literal("Boss"))
+                    .append(Component.literal("] ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(TextUtil.parseColorCodes(taunt));
+            for (var player : level.players()) {
+                if (player.distanceToSqr(boss) <= 48 * 48) {
+                    player.sendSystemMessage(tauntText);
+                }
+            }
+        }
     }
 
     @Override

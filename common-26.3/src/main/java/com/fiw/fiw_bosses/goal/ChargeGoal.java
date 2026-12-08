@@ -37,7 +37,7 @@ public class ChargeGoal extends Goal {
 
     public ChargeGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss = boss;
-        this.speed = params.has("speed") ? params.get("speed").getAsFloat() : 1.5f;
+        this.speed = Math.max(0.1f, params.has("speed") ? params.get("speed").getAsFloat() : 1.5f);
         this.damage = params.has("damage") ? params.get("damage").getAsFloat() : 15.0f;
         this.distance = params.has("distance") ? params.get("distance").getAsFloat() : 10.0f;
         this.cooldown = cooldownTicks;

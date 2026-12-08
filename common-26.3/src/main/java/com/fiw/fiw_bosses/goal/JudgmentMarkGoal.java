@@ -80,7 +80,8 @@ public class JudgmentMarkGoal extends Goal {
         ServerLevel level = (ServerLevel) boss.level();
 
         List<Player> targets = getPlayersInRange(castRadius);
-        int glowDuration = castTime + detonationDelay + 40;
+        // Goal steps run every 2nd game tick, effect time is in game ticks.
+        int glowDuration = (castTime + detonationDelay) * 2 + 40;
         for (Player p : targets) {
             markedUuids.add(p.getUUID());
             p.addEffect(new MobEffectInstance(MobEffects.GLOWING, glowDuration, 0, false, true));

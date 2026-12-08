@@ -55,7 +55,7 @@ public class OrbThrowGoal extends Goal {
     public OrbThrowGoal(BossEntity boss, int cooldownTicks, JsonObject params) {
         this.boss           = boss;
         this.orbitTime      = params.has("orbitTime")       ? params.get("orbitTime").getAsInt()         : 50;
-        this.speed          = params.has("speed")           ? params.get("speed").getAsDouble()          : 1.5;
+        this.speed          = Math.max(0.1, params.has("speed")           ? params.get("speed").getAsDouble()          : 1.5);
         this.range          = params.has("range")           ? params.get("range").getAsDouble()          : 22.0;
         this.knockback      = params.has("knockback")       ? params.get("knockback").getAsDouble()      : 3.5;
         this.explosionRadius= params.has("explosionRadius") ? params.get("explosionRadius").getAsDouble(): 6.0;
