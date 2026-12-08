@@ -61,6 +61,8 @@ python3 scripts/wiki.py          # rebuild the Abilities index and BOSS_CONFIG_D
 python3 scripts/wiki.py --check  # links, headings, JSON examples
 ```
 
+The diagrams come from `<!-- diagram: ... -->` and `<!-- timeline: ... -->` comments in the pages. The pixel art (mod icon, section banners, role icons) is drawn by `assets/wiki-art/build.py` and added to the pages when they are published, so the page files stay plain.
+
 Every default and limit you write must match the code. Pushing to `main` publishes the wiki.
 
 ## Pull Requests
