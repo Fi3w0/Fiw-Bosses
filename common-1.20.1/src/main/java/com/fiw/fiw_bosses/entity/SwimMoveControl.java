@@ -11,8 +11,8 @@ import net.minecraft.world.phys.Vec3;
  * Boss movement in water and lava, driven by the boss's {@code fluid} settings.
  * <ul>
  *   <li>{@code canSwim}: the boss steers its velocity toward where it wants to go on all three
- *   axes, turns to face that way, and swims straight at its target when the ground path runs out.
- *   {@code swimSpeed} is a multiple of its walking speed.</li>
+ *   axes, turns to face that way, and swims straight at a target it can see. At {@code speed}
+ *   0.3 and {@code swimSpeed} 1.0 it swims like a player; both scale that.</li>
  *   <li>Otherwise it moves like a vanilla mob in fluids, and {@code swimSpeed} scales that.</li>
  * </ul>
  * On land this is vanilla {@link MoveControl}.
@@ -21,11 +21,10 @@ public class SwimMoveControl extends MoveControl {
 
     // Share of the gap between current and wanted velocity closed each tick: the turn rate.
     private static final double STEER = 0.3;
-    // A mob's walking speed in blocks per tick is about speed^2 * 2.15 (a zombie at 0.23 walks ~2.3 blocks/s).
-    private static final double WALK_FACTOR = 2.15;
+    // A player swims about 2.2 blocks/s; a boss with the default speed 0.3 matches that.
+    private static final double PLAYER_SWIM_SPEED = 0.11;
+    private static final double DEFAULT_SPEED = 0.3;
     private static final double MAX_SWIM_SPEED = 1.2;
-    // Same speed modifier the melee chase uses on land.
-    private static final double CHASE_SPEED = 1.2;
     private static final double WATER_DRAG = 0.8;
     private static final double LAVA_DRAG = 0.5;
     private static final float VANILLA_FLUID_PUSH = 0.02f;
@@ -67,7 +66,6 @@ public class SwimMoveControl extends MoveControl {
         mob.setYya(0.0f);
 
         Vec3 goal = null;
-        double speedScale = 1.0;
         if (target != null && target.isAlive() && (op == Operation.STRAFE || boss.wantsToSwimChase())
                 && boss.getSensing().hasLineOfSight(target)) {
             // In sight: swim straight at it. Ground path nodes sit on the bottom and only count as
@@ -75,10 +73,8 @@ public class SwimMoveControl extends MoveControl {
             chasing = true;
             if (inReach(target)) return;
             goal = new Vec3(target.getX(), target.getY() + (target.getBbHeight() - boss.getBbHeight()) * 0.5, target.getZ());
-            speedScale = CHASE_SPEED;
         } else if (op == Operation.MOVE_TO) {
             goal = new Vec3(wantedX, wantedY, wantedZ);
-            speedScale = speedModifier;
         }
         if (goal == null) return;
 
@@ -86,8 +82,8 @@ public class SwimMoveControl extends MoveControl {
         double distance = toGoal.length();
         if (distance < 0.1) return;
 
-        double walk = boss.getAttributeValue(Attributes.MOVEMENT_SPEED) * speedScale;
-        double speed = Math.min(Math.min(walk * walk * WALK_FACTOR * swimSpeed, MAX_SWIM_SPEED), distance);
+        double relative = boss.getAttributeValue(Attributes.MOVEMENT_SPEED) / DEFAULT_SPEED;
+        double speed = Math.min(Math.min(PLAYER_SWIM_SPEED * relative * swimSpeed, MAX_SWIM_SPEED), distance);
         // Aim above the wanted velocity so it settles at that speed after the fluid's drag.
         Vec3 wanted = toGoal.scale(speed / distance * (1.0 - drag + STEER * drag) / STEER);
         Vec3 current = boss.getDeltaMovement();
