@@ -4,13 +4,19 @@ All notable changes to this project are documented here. Each release's section 
 is used verbatim as the GitHub Release notes (the release workflow extracts the entry
 matching the tag).
 
-## [1.3.3] - Swimming bosses chase again
+## [1.3.3] - Swimming bosses and three new abilities
+
+### Added
+- **`earthquake`**: the boss stomps and a crack runs along the ground toward its target, launching every player it passes. Sidestep it.
+- **`doom_mark`**: marks one player with a ticking countdown. Break line of sight before it ends or take a big hit, while the boss keeps chasing you.
+- **`bone_cage`**: traps players in a ring of bone that slows them and pushes them back in (with damage) if they walk, sprint or pearl out.
+- All three work the same on every Minecraft version and loader. Parameters are in `BOSS_CONFIG_DOCS.md`.
 
 ### Fixed
 - **Bosses with `"canSwim": true` chase you through water.** They swim toward you up, down and sideways, turn as they go, and no longer shoot off in a straight line and bounce between walls when `swimSpeed` is above 1. ([#4](https://github.com/Fi3w0/Fiw-Bosses/issues/4))
 
 ### Changed
-- With `canSwim`, `swimSpeed` is now a multiple of the boss's walking speed: `1.0` swims as fast as it walks, `1.5` is 50% faster. Lower it if a boss feels too fast in water.
+- With `canSwim`, a boss with `speed` 0.3 and `swimSpeed` 1.0 now swims like a player (about 2.2 blocks/s), and both values scale that. A fast boss (`speed` 0.36, `swimSpeed` 1.5) swims about 4 blocks/s, so sprint-swimming still gets you away.
 - `"floats": false` now only decides what a boss does in water with no target (it sinks and waits). A `canSwim` boss that is chasing someone swims up to them instead of staying on the bottom.
 
 ## [1.3.2] - Minecraft 26.3, 26.1.2 and spawn affixes

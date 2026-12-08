@@ -125,6 +125,9 @@ Bosses are defined as `.json` files — no coding or server restart needed.
   - [`curse_bomb`](#curse_bomb)
   - [`soul_tether`](#soul_tether)
   - [`wind_charge`](#wind_charge)
+  - [`earthquake`](#earthquake)
+  - [`doom_mark`](#doom_mark)
+  - [`bone_cage`](#bone_cage)
 - [Minion System](#minion-system)
   - [Minion Definition Fields](#minion-definition-fields)
   - [Movement Modes](#movement-modes)
@@ -585,7 +588,7 @@ block fixes that per boss/minion:
 | `drownImmune` | false | Never loses air — can fight underwater forever |
 | `fireImmune` | false | Immune to fire/lava/burning damage (also never displays burning) |
 | `floats` | true | What the boss does in water with no target. `false`: sinks and waits at the bottom, good with `drownImmune` for an underwater fighter. A `canSwim` boss that is chasing someone swims up or down to them either way |
-| `swimSpeed` | 1.0 | Speed in water/lava. With `canSwim` it is a multiple of the boss's walking speed: `1.0` swims as fast as it walks, `1.5` is 50% faster. Without `canSwim` it scales the normal (slow) mob swimming speed. Values below `1.0` slow it down |
+| `swimSpeed` | 1.0 | Speed in water/lava. With `canSwim`, a boss with `speed` 0.3 and `swimSpeed` 1.0 swims like a player (about 2.2 blocks/s); both scale that, so `speed` 0.36 with `swimSpeed` 1.5 is about 4 blocks/s (sprint-swimming players still get away). Without `canSwim` it scales the normal (slow) mob swimming speed. Values below `1.0` slow it down |
 | `pushedByFluids` | true | `false`: currents and flowing water/lava don't move it |
 | `canSwim` | false | `true`: the boss follows players into water instead of pacing on the shore, swims toward them in any direction and turns as it goes. Bosses with `movement` `side`, `vanilla`, `berserk`, `phase_walk` or `hit_and_run` swim straight at their target when no path reaches it |
 
@@ -1927,6 +1930,63 @@ independently.
 > **1.20.1 note:** the mace item and its vanilla smash mechanic don't exist on 1.20.1 (added
 > in 1.21). `wind_charge` itself works identically there — jump/slam/knockback are entirely
 > our own code — only the particle/sound flavor differs (no Gust particles pre-1.21).
+
+---
+
+### `earthquake`
+
+The boss stomps, then a crack runs along the ground toward its target and launches every player it passes under. The direction is locked when the windup ends, so players can sidestep it. The crack climbs 1-block steps, follows drops of up to 4 blocks and stops at walls. The boss stands still for the whole cast (about 2 s at the defaults).
+
+| Param | Default | Description |
+|-------|---------|-------------|
+| `range` | `20.0` | The target must be within this many blocks to start the cast. |
+| `length` | `16.0` | How far the crack travels, in blocks. |
+| `width` | `3.0` | Players within half this distance of the crack are hit. |
+| `speed` | `0.8` | Blocks the crack moves per tick (at least 0.05). |
+| `windupTicks` | `20` | Stomp before the crack starts. |
+| `damage` | `8.0` | Damage per player (ability multipliers apply). `0` = launch only. |
+| `launchPower` | `0.9` | Upward launch speed. |
+
+```json
+{ "type": "earthquake", "cooldownTicks": 160, "params": { "length": 20, "damage": 9, "taunt": "&6The ground splits!" } }
+```
+
+---
+
+### `doom_mark`
+
+Marks one player (the boss's target, or a random player in range) with a ring over their head and a ticking sound that speeds up. When the countdown ends, the mark goes off if the boss can still see the player. Breaking line of sight (behind a wall, a pillar, around a corner) makes it fade. The boss keeps fighting during the countdown, so the marked player has to get away while being chased.
+
+| Param | Default | Description |
+|-------|---------|-------------|
+| `range` | `24.0` | How far away a player can be marked. The mark only goes off within `range` x 1.5. |
+| `delayTicks` | `60` | Countdown before the mark goes off. |
+| `damage` | `20.0` | Damage when it goes off (ability multipliers apply). |
+| `warnMessage` | `&4You have been marked for doom! Break line of sight!` | Sent to the marked player. Empty = none. |
+| `escapeMessage` | `&7The mark fades.` | Sent when the player escapes. Empty = none. |
+
+```json
+{ "type": "doom_mark", "cooldownTicks": 240, "params": { "delayTicks": 80, "damage": 24, "taunt": "&4You cannot hide." } }
+```
+
+---
+
+### `bone_cage`
+
+Traps players in a ring of bone particles around where they stand. Caged players are slowed, and anyone who walks, sprints, pearls or is knocked past the wall is pushed back inside and hurt. The boss walks in and out freely and keeps fighting. Cages break early if the player dies, logs out or changes dimension.
+
+| Param | Default | Description |
+|-------|---------|-------------|
+| `range` | `16.0` | Players within this distance can be caged. |
+| `radius` | `2.5` | Cage radius (at least 1). |
+| `durationTicks` | `80` | How long the cage lasts. |
+| `wallDamage` | `4.0` | Damage when pushed back in, at most every 10 ticks. `0` = none. |
+| `slowness` | `1` | Slowness amplifier (`0` = Slowness I, `1` = Slowness II, below `0` = off). |
+| `maxTargets` | `1` | Players caged per cast: the target first, then the nearest. |
+
+```json
+{ "type": "bone_cage", "cooldownTicks": 220, "params": { "maxTargets": 2, "radius": 3, "wallDamage": 5 } }
+```
 
 ---
 

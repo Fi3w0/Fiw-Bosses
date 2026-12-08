@@ -11,12 +11,20 @@ navigation, so nothing made them swim up or down to a target. Same code in all s
 ## Fix (decided with Fi3w0)
 - `entity/SwimMoveControl`: in water/lava with `canSwim`, steers velocity in 3D toward the path
   node or the target (at the target's height), turns the boss, chases directly when the path ends
-  (modes side, vanilla, berserk, phase_walk, hit_and_run when not retreating). Speed =
-  walk speed x `swimSpeed`. Without `canSwim`: vanilla, `swimSpeed` scales the vanilla push.
+  (modes side, vanilla, berserk, phase_walk, hit_and_run when not retreating) while it can see
+  the target; out of sight it follows the path nodes at their own height (aiming at the target's
+  height made it bob above seabed nodes forever, found in Fi3w0's first test). Speed is
+  player-relative (Fi3w0's pick after "atomic speed" in test 2): 0.11 b/t x (speed / 0.3) x
+  swimSpeed. Without `canSwim`: vanilla, `swimSpeed` scales the vanilla push.
 - `entity/BossFloatGoal`: FloatGoal that stays off while chasing; `floats` now only affects idle.
 - Removed the velocity boost from `BossEntity`.
 
 ## Verify
-- [ ] `scripts/archcheck.py`, full `./gradlew build`
+- [x] `scripts/archcheck.py`, full `./gradlew build` (13 jars, core tests)
+- [x] Source parity: only API renames differ between versions
 - [ ] In-game: Forge 1.20.1 instance, `vergo` with floats false and true, ocean and walled pool
 - [ ] `verify-target.sh` on a couple of targets
+
+## Also in 1.3.3
+New abilities earthquake, doom_mark, bone_cage (written by Opus subagents, registered and
+documented by the main session). QA: `qa_swim`, `qa_new_abilities` in examples/qa and bosses.cjs.

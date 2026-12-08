@@ -206,6 +206,9 @@ Abilities are small, configurable attack modules. Add them to a phase, set a coo
 | `curse_bomb`        | Delayed player bombs that force the group to spread out                          |
 | `soul_tether`       | Chains players to the boss, pulls them inward, and punishes broken tethers        |
 | `wind_charge`       | Mace-style jump-slam with no self fall damage; damage/knockback fully config-driven, independent of the held item |
+| `earthquake`        | A crack runs along the ground toward the target and launches players it passes   |
+| `doom_mark`         | Marks one player; it goes off unless they break line of sight in time            |
+| `bone_cage`         | Traps players in a bone ring that slows them and pushes them back if they leave   |
 
 <details>
 <summary><strong>All ability IDs</strong></summary>
@@ -220,7 +223,7 @@ arrow_rain, potion_field, detect_mark, phantom_dash, guardian_shield,
 essence_absorption, judgment_mark, divine_execution, rift_cleave, fear_burst,
 mirror_image, sacrifice_minion, last_breath, wither_crown, cleanse, second_wind,
 adaptation, rewind, gravity_well, shadow_clone, blink_strike, curse_bomb,
-soul_tether, wind_charge
+soul_tether, wind_charge, earthquake, doom_mark, bone_cage
 ```
 
 </details>
