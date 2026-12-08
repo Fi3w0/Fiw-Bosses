@@ -135,8 +135,8 @@ Abilities are small, tunable attack modules. Stack them on a phase, set cooldown
 | `soul_tether` | Chains players to the boss and punishes broken tethers |
 | `wind_charge` | Mace-style jump-slam, no self fall damage, damage fully config-driven regardless of what's equipped |
 | `earthquake` | A crack runs along the ground toward the target and launches players |
-| `doom_mark` | Marks one player; break line of sight before it goes off |
-| `bone_cage` | Traps players in a bone ring that pushes them back in |
+| `doom_mark` | Marks one player; get out of sight or far away before it goes off |
+| `bone_cage` | Traps players in a ring of bone particles that pushes them back in |
 
 …and dozens more — slams, beams, meteors, orbital strikes, tornadoes, sonic booms, judgment marks, divine executions, summons, heals, shields, and ultimates. The full list and every parameter live in the [documentation](https://github.com/Fi3w0/Fiw-Bosses/blob/main/BOSS_CONFIG_DOCS.md).
 

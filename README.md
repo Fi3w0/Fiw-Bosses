@@ -207,8 +207,8 @@ Abilities are small, configurable attack modules. Add them to a phase, set a coo
 | `soul_tether`       | Chains players to the boss, pulls them inward, and punishes broken tethers        |
 | `wind_charge`       | Mace-style jump-slam with no self fall damage; damage/knockback fully config-driven, independent of the held item |
 | `earthquake`        | A crack runs along the ground toward the target and launches players it passes   |
-| `doom_mark`         | Marks one player; it goes off unless they break line of sight in time            |
-| `bone_cage`         | Traps players in a bone ring that slows them and pushes them back if they leave   |
+| `doom_mark`         | Marks one player; it goes off unless they get out of sight or far away in time    |
+| `bone_cage`         | Traps players in a ring of bone particles that slows them and pushes them back in |
 
 <details>
 <summary><strong>All ability IDs</strong></summary>
