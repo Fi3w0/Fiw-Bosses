@@ -22,7 +22,7 @@ navigation, so nothing made them swim up or down to a target. Same code in all s
 ## Verify
 - [x] `scripts/archcheck.py`, full `./gradlew build` (13 jars, core tests)
 - [x] Source parity: only API renames differ between versions
-- [ ] In-game: Forge 1.20.1 instance, `vergo` with floats false and true, ocean and walled pool
+- [x] In-game (Fi3w0, Forge 1.20.1): swim chase works, speed OK; earthquake, doom_mark, bone_cage work
 - [ ] `verify-target.sh` on a couple of targets
 
 ## Also in 1.3.3
