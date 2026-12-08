@@ -6,7 +6,7 @@ matching the tag).
 
 ## [1.3.3] - Swimming bosses and three new abilities
 
-> **⚠ Testing note:** played in game on Forge 1.20.1. Every other version and loader runs the same code and passes the automatic server checks, but was not played by hand. If a boss swims or an ability behaves wrong on your version, please report it on the [issue tracker](https://github.com/Fi3w0/Fiw-Bosses/issues) with your Minecraft version, loader and boss config.
+> **⚠ Testing note:** played in game on Forge 1.20.1 and Fabric 1.21.1. Every other version and loader runs the same code and passes the automatic server checks, but was not played by hand. If a boss swims or an ability behaves wrong on your version, please report it on the [issue tracker](https://github.com/Fi3w0/Fiw-Bosses/issues) with your Minecraft version, loader and boss config.
 >
 > **⚠ Upgrade note:** bosses with `"canSwim": true` move differently in water: their swim speed now comes from `speed` and `swimSpeed` (see Changed), and a chasing boss swims up to you even with `"floats": false`. Retest your water bosses and tune `swimSpeed` if needed.
 

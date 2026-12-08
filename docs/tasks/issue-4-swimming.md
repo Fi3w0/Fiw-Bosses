@@ -1,6 +1,6 @@
 # Issue #4: swimming bosses don't chase
 
-Status: fix built, waiting for Fi3w0's in-game test (Prism instance "FIW Bosses issue 4", Forge 1.20.1).
+Status: done, waiting for Fi3w0's go to push (push = release 1.3.3) and to reply on #4.
 
 ## Cause
 `BossEntity.tickFluidHandling` multiplied the boss's velocity by up to `swimSpeed` every tick (cap
@@ -23,7 +23,11 @@ navigation, so nothing made them swim up or down to a target. Same code in all s
 - [x] `scripts/archcheck.py`, full `./gradlew build` (13 jars, core tests)
 - [x] Source parity: only API renames differ between versions
 - [x] In-game (Fi3w0, Forge 1.20.1): swim chase works, speed OK; earthquake, doom_mark, bone_cage work
-- [ ] `verify-target.sh` on a couple of targets
+- [x] In-game (Fi3w0, Fabric 1.21.1): swim and abilities OK
+- [x] `verify-target.sh` on all 12 targets: PASS
+- [x] Measured chase speed (console, qa_swim vs NoAI zombie): water 4.0 b/s on Forge 1.20.1,
+  Fabric 1.20.1, Fabric 1.21.1; land about 5.6 b/s in the same window on 1.20.1 and 1.21.1,
+  8 b/s at full speed (speed 0.36 is simply fast). No version or loader difference.
 
 ## Also in 1.3.3
 New abilities earthquake, doom_mark, bone_cage (written by Opus subagents, registered and
