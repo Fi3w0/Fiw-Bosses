@@ -1,0 +1,36 @@
+{
+  "id": "qa_new_abilities",
+  "displayName": "&6QA New abilities",
+  "health": 400,
+  "armor": 0.0,
+  "attackDamage": 2.0,
+  "speed": 0.25,
+  "movement": "side",
+  "baseEntity": "custom",
+  "skin": null,
+  "bossBar": {
+    "color": "YELLOW",
+    "showHealth": true
+  },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        { "type": "earthquake", "cooldownTicks": 160, "params": { "damage": 4.0, "taunt": "&6QA earthquake" } }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.66,
+      "abilities": [
+        { "type": "doom_mark", "cooldownTicks": 200, "params": { "damage": 6.0, "taunt": "&6QA doom mark" } }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.33,
+      "abilities": [
+        { "type": "bone_cage", "cooldownTicks": 200, "params": { "wallDamage": 2.0, "taunt": "&6QA bone cage" } }
+      ]
+    }
+  ],
+  "loot": []
+}

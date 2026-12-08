@@ -1,0 +1,29 @@
+{
+  "id": "qa_swim",
+  "displayName": "&3QA Swimmer",
+  "health": 200,
+  "armor": 0.0,
+  "attackDamage": 2.0,
+  "speed": 0.36,
+  "movement": "side",
+  "baseEntity": "custom",
+  "skin": null,
+  "bossBar": {
+    "color": "BLUE",
+    "showHealth": true
+  },
+  "fluid": {
+    "canSwim": true,
+    "drownImmune": true,
+    "swimSpeed": 1.5,
+    "pushedByFluids": false,
+    "floats": false
+  },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": []
+    }
+  ],
+  "loot": []
+}

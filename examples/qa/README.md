@@ -39,6 +39,18 @@ Stay within 8 blocks (creative/spectator players are not captured).
 
 - [ ] In survival, `/boss spawn qa_melee` about 5 blocks away: it closes in while strafing and hits you (4 damage).
 
+### Swimming (GitHub issue #4)
+
+- [ ] `/boss spawn qa_swim` next to deep water, survival, swim away: it follows you down, up and sideways, turns as it goes, and never shoots off in a straight line or bounces between walls.
+- [ ] Normal swimming: it catches you. Sprint-swimming: you slowly pull away (it swims about 4 blocks/s).
+- [ ] Hide behind an underwater wall: it paths around instead of bobbing in place. With no target it sinks and stays down (`floats: false`).
+
+### New abilities
+
+- [ ] `/boss spawn qa_new_abilities`, survival: phase 1 casts `earthquake`, a crack that runs toward you and launches you (4 damage).
+- [ ] `/boss phase @e[nbt={BossId:"qa_new_abilities"}] set 2`: `doom_mark` marks you. Stay in sight: 6 damage. Hide behind a block before it ends: "The mark fades." It keeps fighting during the countdown.
+- [ ] Phase 3: `bone_cage` traps you in a bone particle ring with Slowness II. Walking, sprinting or pearling out pushes you back in (2 damage). It ends after 4 s.
+
 ## 3. Skins
 
 ```text

@@ -130,7 +130,8 @@ async function first() {
     ['qa_domain', '0 80 0'], ['qa_melee', '6 80 0'], ['qa_skin', '-6 80 0'], ['qa_shield', '0 80 6'],
     ['qa_golem_disguise', '10 80 10'], ['qa_golem_giant', '-12 80 -12'], ['qa_golem_small', '12 80 -12'],
     ['qa_player_giant', '-12 80 12'], ['qa_player_tiny', '4 80 -8'], ['qa_player_reach', '-4 80 -8'],
-    ['qa_scale_abilities', '16 80 0'], ['qa_loot', '-20 80 0'], ['qa_affix', '20 80 0']
+    ['qa_scale_abilities', '16 80 0'], ['qa_loot', '-20 80 0'], ['qa_affix', '20 80 0'],
+    ['qa_swim', '0 80 -20'], ['qa_new_abilities', '20 80 -20']
   ]
   for (const [id, pos] of spawns) await expect(`boss spawn ${id} ${pos}`, `Spawned boss ${id}`)
   await expect('boss spawn qa_summon variant hard 0 80 -16', 'Spawned boss qa_summon')
@@ -190,7 +191,8 @@ async function first() {
 
   await run('boss stats')
   for (const id of ['qa_melee', 'qa_skin', 'qa_shield', 'qa_golem_disguise', 'qa_golem_giant', 'qa_golem_small',
-    'qa_player_giant', 'qa_player_tiny', 'qa_player_reach', 'qa_scale_abilities', 'qa_summon', 'qa_schedule']) {
+    'qa_player_giant', 'qa_player_tiny', 'qa_player_reach', 'qa_scale_abilities', 'qa_summon', 'qa_schedule',
+    'qa_swim', 'qa_new_abilities']) {
     await run(`boss kill ${id}`, 500)
   }
   await run('boss minion kill all')
