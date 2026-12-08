@@ -52,6 +52,8 @@ CLAUDE.md
 .cursorrules
 .github/copilot-instructions.md
 docs/NEXT_SESSION_PLAN.md
+# Private agent workspace: task cards, plans, writing rules
+.agents/
 
 # Runtime config/data generated on a live server (never commit real ones).
 # Anchored to repo root so the core 'config' SOURCE package is NOT ignored.

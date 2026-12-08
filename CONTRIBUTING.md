@@ -52,6 +52,17 @@ For a single target:
 - For in-game testing, build and copy the jar to your Minecraft instance's
   `mods/` folder and use the checklist in `examples/qa/README.md`.
 
+## Documentation
+
+The docs are the [wiki](https://github.com/Fi3w0/Fiw-Bosses/wiki). Its pages live in `docs/wiki/`, one file per page; edit those, never `BOSS_CONFIG_DOCS.md` (it is generated). After a change run:
+
+```bash
+python3 scripts/wiki.py          # rebuild the Abilities index and BOSS_CONFIG_DOCS.md
+python3 scripts/wiki.py --check  # links, headings, JSON examples
+```
+
+Every default and limit you write must match the code. Pushing to `main` publishes the wiki.
+
 ## Pull Requests
 
 - Use the PR template (it will pre-fill when you open a PR).
