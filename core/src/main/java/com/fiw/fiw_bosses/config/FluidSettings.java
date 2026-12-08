@@ -11,7 +11,7 @@ public class FluidSettings {
     public boolean fireImmune = false;
     // false: sinks instead of swimming up — fights underwater.
     public boolean floats = true;
-    // Movement multiplier while in water/lava. 1.0 = vanilla speed.
+    // Speed in water/lava. With canSwim: 1.0 at speed 0.3 swims like a player. Without: scales the vanilla push.
     public float swimSpeed = 1.0f;
     // false: water/lava currents don't push this entity.
     public boolean pushedByFluids = true;

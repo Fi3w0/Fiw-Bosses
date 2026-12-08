@@ -66,7 +66,7 @@ public class SwimMoveControl extends MoveControl {
         mob.setYya(0.0f);
 
         Vec3 goal = null;
-        if (target != null && target.isAlive() && (op == Operation.STRAFE || boss.wantsToSwimChase())
+        if (target != null && target.isAlive() && boss.wantsToSwimChase()
                 && boss.getSensing().hasLineOfSight(target)) {
             // In sight: swim straight at it. Ground path nodes sit on the bottom and only count as
             // reached at their own height, so a swimmer aiming elsewhere would bob above them.
