@@ -6,7 +6,7 @@ matching the tag).
 
 ## [1.3.3] - Swimming bosses and three new abilities
 
-> Played in game on Forge 1.20.1. Every other version and loader runs the same code and passes the automatic server checks, but was not played by hand. If a boss swims or an ability behaves wrong on your version, please report it on the [issue tracker](https://github.com/Fi3w0/Fiw-Bosses/issues) with your Minecraft version, loader and boss config.
+> **⚠ Testing note:** played in game on Forge 1.20.1. Every other version and loader runs the same code and passes the automatic server checks, but was not played by hand. If a boss swims or an ability behaves wrong on your version, please report it on the [issue tracker](https://github.com/Fi3w0/Fiw-Bosses/issues) with your Minecraft version, loader and boss config.
 
 ### Added
 - **`earthquake`**: the boss stomps and a crack runs along the ground toward its target, launching every player it passes. Sidestep it.
