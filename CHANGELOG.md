@@ -4,7 +4,7 @@ All notable changes to this project are documented here. Each release's section 
 is used verbatim as the GitHub Release notes (the release workflow extracts the entry
 matching the tag).
 
-## [Unreleased] - Swimming bosses chase again
+## [1.3.3] - Swimming bosses chase again
 
 ### Fixed
 - **Bosses with `"canSwim": true` chase you through water.** They swim toward you up, down and sideways, turn as they go, and no longer shoot off in a straight line and bounce between walls when `swimSpeed` is above 1. ([#4](https://github.com/Fi3w0/Fiw-Bosses/issues/4))
