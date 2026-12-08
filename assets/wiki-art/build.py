@@ -374,6 +374,30 @@ def starfield(w, h, seed):
     return img
 
 
+def fade_edges(img, side, top):
+    """Background fades out toward the edges, so it melts into the page on any theme.
+    Stepped per art pixel (side/top = fade width in pixels)."""
+    w, h = img.size
+    for y in range(h):
+        for x in range(w):
+            k = min(1.0, (min(x, w - 1 - x) + 1) / side, (min(y, h - 1 - y) + 1) / top)
+            r, g, b, a = img.getpixel((x, y))
+            img.putpixel((x, y), (r, g, b, int(a * k * k)))
+    return img
+
+
+def fade_oval(img, soft=0.75):
+    """Oval fade: solid in the middle, gone at the edges, in whole art pixels."""
+    w, h = img.size
+    for y in range(h):
+        for x in range(w):
+            d = (((x + 0.5 - w / 2) / (w / 2)) ** 2 + ((y + 0.5 - h / 2) / (h / 2)) ** 2) ** 0.5
+            k = max(0.0, min(1.0, (1 - d) / soft))
+            r, g, b, a = img.getpixel((x, y))
+            img.putpixel((x, y), (r, g, b, int(a * k)))
+    return img
+
+
 def glow(img, colour=INK["g"]):
     """1px glow ring around every opaque pixel, like the icon's halo."""
     out = img.copy()
@@ -403,7 +427,7 @@ def text(word):
 
 def banner(key, title):
     w, h = 180, 30
-    img = starfield(w, h, seed=key)
+    img = fade_oval(starfield(w, h, seed=key))
     emblem = glow(_shape(SHAPED_EMBLEMS[key]) if key in SHAPED_EMBLEMS else bitmap(SECTION_EMBLEMS[key]))
     img.alpha_composite(emblem, (8, 7))
     label = text(title)
@@ -429,8 +453,8 @@ def main():
         upscale(img, 4).save(OUT / f"role-{role}.png", optimize=True)
     for key, title in SECTIONS.items():
         banner(key, title).save(OUT / f"banner-{key}.png", optimize=True)
-    icon = Image.open(ICON_PNG).convert("RGB").resize((160, 160), Image.LANCZOS)
-    icon.save(OUT / "icon.png", optimize=True)
+    icon = Image.open(ICON_PNG).convert("RGBA").resize((160, 160), Image.LANCZOS)
+    fade_edges(icon, side=18, top=18).save(OUT / "icon.png", optimize=True)
     print(f"wrote {len(ROLE_ORDER)} role icons, {len(SECTIONS)} banners and the icon to {OUT}")
 
 

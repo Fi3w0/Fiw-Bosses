@@ -184,7 +184,8 @@ def decorate(page, text):
     role = ability_meta(page)[0] if page in abilities() else None
     if page == "_Sidebar":
         return text.replace("**[FIW Bosses wiki](Home)**",
-                            f'<a href="Home">{art("icon", 40, "")}</a> **[FIW Bosses wiki](Home)**', 1)
+                            f'<p align="center"><a href="Home">{art("icon", 64, "")}</a><br>'
+                            f'<a href="Home"><b>FIW Bosses wiki</b></a></p>', 1)
     if page == "Home":
         return f'<p align="center">{art("icon", 160, "FIW Bosses")}</p>\n\n' + text
     if role:
