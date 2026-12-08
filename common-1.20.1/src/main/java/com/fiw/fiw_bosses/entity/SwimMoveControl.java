@@ -24,6 +24,8 @@ public class SwimMoveControl extends MoveControl {
     // A mob's walking speed in blocks per tick is about speed^2 * 2.15 (a zombie at 0.23 walks ~2.3 blocks/s).
     private static final double WALK_FACTOR = 2.15;
     private static final double MAX_SWIM_SPEED = 1.2;
+    // Same speed modifier the melee chase uses on land.
+    private static final double CHASE_SPEED = 1.2;
     private static final double WATER_DRAG = 0.8;
     private static final double LAVA_DRAG = 0.5;
     private static final float VANILLA_FLUID_PUSH = 0.02f;
@@ -58,26 +60,27 @@ public class SwimMoveControl extends MoveControl {
 
     private void swim(float swimSpeed, double drag) {
         LivingEntity target = boss.getTarget();
-        boolean hasTarget = target != null && target.isAlive();
-        Vec3 goal = null;
-        double speedScale = 1.0;
-        if (operation == Operation.MOVE_TO) {
-            goal = new Vec3(wantedX, wantedY, wantedZ);
-            speedScale = speedModifier;
-        } else if (hasTarget && (operation == Operation.STRAFE || boss.wantsToSwimChase()) && !inReach(target)) {
-            goal = target.position();
-        }
+        Operation op = operation;
         operation = Operation.WAIT;
         mob.setSpeed(0.0f);
         mob.setXxa(0.0f);
         mob.setYya(0.0f);
-        if (goal == null) return;
 
-        if (hasTarget) {
-            // Ground paths follow the bottom; swim at the target's height instead.
-            goal = new Vec3(goal.x, target.getY() + (target.getBbHeight() - boss.getBbHeight()) * 0.5, goal.z);
+        Vec3 goal = null;
+        double speedScale = 1.0;
+        if (target != null && target.isAlive() && (op == Operation.STRAFE || boss.wantsToSwimChase())
+                && boss.getSensing().hasLineOfSight(target)) {
+            // In sight: swim straight at it. Ground path nodes sit on the bottom and only count as
+            // reached at their own height, so a swimmer aiming elsewhere would bob above them.
             chasing = true;
+            if (inReach(target)) return;
+            goal = new Vec3(target.getX(), target.getY() + (target.getBbHeight() - boss.getBbHeight()) * 0.5, target.getZ());
+            speedScale = CHASE_SPEED;
+        } else if (op == Operation.MOVE_TO) {
+            goal = new Vec3(wantedX, wantedY, wantedZ);
+            speedScale = speedModifier;
         }
+        if (goal == null) return;
 
         Vec3 toGoal = goal.subtract(boss.position());
         double distance = toGoal.length();
