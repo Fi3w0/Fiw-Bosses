@@ -57,7 +57,7 @@ public class DoomMarkGoal extends Goal {
 
         String warn   = params.has("warnMessage")
                 ? params.get("warnMessage").getAsString()
-                : "&4You have been marked for doom! Break line of sight!";
+                : "";
         String escape = params.has("escapeMessage")
                 ? params.get("escapeMessage").getAsString()
                 : "&7The mark fades.";

@@ -1962,7 +1962,7 @@ Marks one player (the boss's target, or a random player in range) with a ring ov
 | `range` | `24.0` | How far away a player can be marked. The mark only goes off within `range` x 1.5. |
 | `delayTicks` | `60` | Countdown before the mark goes off. |
 | `damage` | `20.0` | Damage when it goes off (ability multipliers apply). |
-| `warnMessage` | `&4You have been marked for doom! Break line of sight!` | Sent to the marked player. Empty = none. |
+| `warnMessage` | none | Optional chat message to the marked player, e.g. `"&4Break line of sight!"`. |
 | `escapeMessage` | `&7The mark fades.` | Sent when the player escapes. Empty = none. |
 
 ```json
