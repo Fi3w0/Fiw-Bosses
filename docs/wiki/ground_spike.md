@@ -31,7 +31,8 @@ The boss marks a set of spots around where its target stands with pulsing red ri
 
 - The centre is the target's feet position when the cast starts. The spots do not move afterwards, even if the target does.
 - The inner ring is spaced evenly. The outer ring is turned half a gap so the two rings interleave.
-- At the end of the warning each spot throws up a column of 4 falling blocks (alternating stone and cobblestone), launched at different speeds. They do not drop items. The terrain under the spot is left as it was.
+- At the end of the warning each spot throws up a column of 4 flying blocks (alternating stone and cobblestone), launched at different speeds. A column block only appears where there is plain air, so a spike inside a wall, water or a chest shows fewer blocks.
+- No block in the world is ever changed. The flying blocks vanish when they land, never place themselves or drop items, and that still holds if the server restarts while they are in the air.
 - At the same moment every player inside a box 3 blocks wide around a spot (from half a block below it to 4 blocks above) takes the damage and the upward push. A player standing between two spots is hit only once.
 - The hit check runs once, at the burst. Anyone who has left the squares by then takes nothing, and nothing hurts them afterwards.
 - `cooldownTicks` (default `60` when left out) counts every second tick and starts after the cast ends.

@@ -13,7 +13,7 @@ matching the tag).
 - `taunt` now works on `shockwave`, `sonic_boom`, `ice_crystal`, `fire_arrow` and `crimson_slash`, like on the other abilities.
 
 ### Fixed
-- `ground_spike` never erupted: it only showed the warning. The stone spikes now burst out, deal damage and launch players.
+- `ground_spike` never erupted: it only showed the warning. The stone spikes now burst out, deal damage and launch players. The spikes never change or place blocks in your world.
 - `mirror_image`: the boss no longer turns visible halfway through.
 - `judgment_mark` and `curse_bomb`: the glow on marked players now lasts until the blast.
 - `pull` no longer pulls players in creative or spectator mode.
