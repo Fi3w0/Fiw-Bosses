@@ -1,0 +1,44 @@
+# Publishes docs/wiki/ to the GitHub wiki. The pages in the repo are the source; hand edits on
+# the wiki are overwritten. The wiki needs one page created by hand once before this can push.
+name: Wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/wiki/**', 'scripts/wiki.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check pages
+        run: python3 scripts/wiki.py --check
+      - name: Publish
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${REPO}.wiki.git" wiki
+          find wiki -maxdepth 1 -name '*.md' -delete
+          python3 scripts/wiki.py --out wiki
+          cd wiki
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki already up to date"
+            exit 0
+          fi
+          git commit -m "Sync from ${SHA}"
+          git push
