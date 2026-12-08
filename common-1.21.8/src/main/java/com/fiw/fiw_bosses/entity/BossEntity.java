@@ -54,7 +54,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -180,6 +179,7 @@ public class BossEntity extends Monster {
                 BossEvent.BossBarOverlay.PROGRESS
         );
         this.setPersistenceRequired();
+        this.moveControl = new SwimMoveControl(this);
         this.xpReward = 500;
         this.aggroSwitchTimer = AGGRO_SWITCH_MIN
                 + (int) (Math.random() * (AGGRO_SWITCH_MAX - AGGRO_SWITCH_MIN));
@@ -450,7 +450,7 @@ public class BossEntity extends Monster {
             var targets = targetSelector.getAvailableGoals().stream()
                     .map(WrappedGoal::getGoal).collect(Collectors.toList());
             targets.forEach(targetSelector::removeGoal);
-            if (shouldFloat()) goalSelector.addGoal(0, new FloatGoal(this));
+            if (shouldFloat()) goalSelector.addGoal(0, new BossFloatGoal(this));
             goalSelector.addGoal(9, new RandomLookAroundGoal(this));
         });
     }
@@ -793,7 +793,7 @@ public class BossEntity extends Monster {
             var targets = targetSelector.getAvailableGoals().stream()
                     .map(WrappedGoal::getGoal).collect(Collectors.toList());
             targets.forEach(targetSelector::removeGoal);
-            if (shouldFloat()) goalSelector.addGoal(0, new FloatGoal(this));
+            if (shouldFloat()) goalSelector.addGoal(0, new BossFloatGoal(this));
         });
     }
 
@@ -1515,8 +1515,13 @@ public class BossEntity extends Monster {
 
     // ── Fluid handling (config-driven water/lava behavior) ──────────────────
 
-    private FluidSettings fluidSettings() {
+    public FluidSettings fluidSettings() {
         return definition != null ? definition.fluid : null;
+    }
+
+    /** Whether a swimming boss should go straight at its target when its path runs out. */
+    public boolean wantsToSwimChase() {
+        return movementController.wantsToSwimChase();
     }
 
     /** Whether the swim-up FloatGoal should be installed for this entity. */
@@ -1546,20 +1551,6 @@ public class BossEntity extends Monster {
         }
         if (fluid.fireImmune && getRemainingFireTicks() > 0) {
             clearFire();
-        }
-        if (fluid.swimSpeed != 1.0f && (isInWater() || isInLava())) {
-            Vec3 dm = getDeltaMovement();
-            if (fluid.swimSpeed < 1.0f) {
-                setDeltaMovement(dm.x * fluid.swimSpeed, dm.y, dm.z * fluid.swimSpeed);
-            } else {
-                // Boost horizontal speed toward a cap so it can't grow unbounded.
-                double h = Math.sqrt(dm.x * dm.x + dm.z * dm.z);
-                double cap = getAttributeValue(Attributes.MOVEMENT_SPEED) * fluid.swimSpeed;
-                if (h > 1.0e-4 && h < cap) {
-                    double scale = Math.min(fluid.swimSpeed, cap / h);
-                    setDeltaMovement(dm.x * scale, dm.y, dm.z * scale);
-                }
-            }
         }
     }
 

@@ -101,6 +101,16 @@ public class SmartMovementController {
         }
     }
 
+    /** Whether the boss should swim straight at its target when its path runs out (modes that close in). */
+    public boolean wantsToSwimChase() {
+        if (boss.getBossState() != BossEntity.BossState.ACTIVE || isAbilityHoldingMove()) return false;
+        return switch (normalize(boss.getMovementMode())) {
+            case "side", "vanilla", "berserk", "phase_walk" -> true;
+            case "hit_and_run" -> retreatTimer == 0;
+            default -> false;
+        };
+    }
+
     private String normalize(String mode) {
         if (mode == null || mode.isBlank()) return "side";
         String value = mode.toLowerCase(java.util.Locale.ROOT);

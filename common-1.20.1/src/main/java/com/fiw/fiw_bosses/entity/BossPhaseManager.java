@@ -19,7 +19,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -139,7 +138,7 @@ public class BossPhaseManager {
         targets.forEach(boss.getTargetSelector()::removeGoal);
 
         // === BASE MOVEMENT ===
-        if (boss.shouldFloat()) boss.getGoalSelector().addGoal(0, new FloatGoal(boss));
+        if (boss.shouldFloat()) boss.getGoalSelector().addGoal(0, new BossFloatGoal(boss));
         // Ability goals (priority 1-5) run BEFORE MeleeAttackGoal (priority 6)
         // so a casting boss won't have its animation interrupted by basic melee.
         boss.getGoalSelector().addGoal(6, new MeleeAttackGoal(boss, 1.2, false) {
