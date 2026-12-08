@@ -15,14 +15,19 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import wiki_diagrams  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
+IMAGES = WIKI / "images"
 BUNDLE = ROOT / "BOSS_CONFIG_DOCS.md"
 ABILITY_TYPES = ROOT / "core/src/main/java/com/fiw/fiw_bosses/config/AbilityTypes.java"
 WIKI_URL = "https://github.com/Fi3w0/Fiw-Bosses/wiki"
 ROLES = ["Melee", "Ranged", "Area", "Mobility", "Control", "Defense", "Summons", "Marks", "Special"]
 SPECIAL = {"_Sidebar", "_Footer"}
 INDEX_START, INDEX_END = "<!-- index:start -->", "<!-- index:end -->"
+SIDE_START, SIDE_END = "<!-- abilities:start -->", "<!-- abilities:end -->"
 ROLE_LINE = re.compile(r"<!-- role: (\w+) \| summary: (.+?) -->")
 LINK = re.compile(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)\)")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
@@ -47,9 +52,9 @@ def page_order():
     for page in sidebar_pages():
         if page not in order:
             order.append(page)
-        if page == "Abilities":
-            order += abilities()
-    return order
+    missing = [a for a in abilities() if a not in order]
+    at = order.index("Abilities") + 1 if "Abilities" in order else len(order)
+    return order[:at] + missing + order[at:]
 
 
 def lines_outside_fences(text):
@@ -129,11 +134,42 @@ def with_index(text):
     return text[:start] + build_index() + text[end:]
 
 
+def build_sidebar_block():
+    out = [SIDE_START]
+    for role in ROLES:
+        pages = [a for a in abilities() if (WIKI / f"{a}.md").exists() and ability_meta(a)[0] == role]
+        if pages:
+            out += [f"<details><summary>{role} ({len(pages)})</summary>", "",
+                    *[f"- [{a}]({a})" for a in pages], "", "</details>"]
+    out.append(SIDE_END)
+    return "\n".join(out)
+
+
+def with_sidebar(text):
+    start, end = text.index(SIDE_START), text.index(SIDE_END) + len(SIDE_END)
+    return text[:start] + build_sidebar_block() + text[end:]
+
+
+GENERATED = {"Abilities": with_index, "_Sidebar": with_sidebar}
+
+
+def current(page):
+    """A page's text with its generated blocks filled in."""
+    return GENERATED.get(page, lambda t: t)(read(page))
+
+
+def all_images():
+    out = {}
+    for path in sorted(WIKI.glob("*.md")):
+        out.update(wiki_diagrams.render_page(path.stem, path.read_text()))
+    return out
+
+
 # ---------------------------------------------------------------- BOSS_CONFIG_DOCS.md bundle
 
 def build_bundle():
     pages = [p for p in page_order() if (WIKI / f"{p}.md").exists()]
-    texts = {p: (with_index(read(p)) if p == "Abilities" else read(p)) for p in pages}
+    texts = {p: current(p) for p in pages}
     bundle_slug, anchors = Slugger(), {}
     bundle_slug("FIW Bosses config reference")
     bundle_slug("Contents")
@@ -160,8 +196,9 @@ def build_bundle():
         out += ["", "#" * depth + " " + title(p), ""]
         for line, fenced in lines_outside_fences(texts[p].strip("\n")):
             if not fenced:
-                if ROLE_LINE.fullmatch(line.strip()):
+                if ROLE_LINE.fullmatch(line.strip()) or wiki_diagrams.SPEC.fullmatch(line.strip()):
                     continue
+                line = line.replace("](images/", "](docs/wiki/images/")
                 line = re.sub(r"^(#{1,6})(\s)", lambda m: "#" * min(6, len(m.group(1)) + depth - 1) + m.group(2), line)
                 line = LINK.sub(relink, line)
             out.append(line)
@@ -218,11 +255,26 @@ def check():
                     errors.append(f"{p}.md:{n}: link to unknown page '{target}'")
                 elif frag not in anchors[page]:
                     errors.append(f"{p}.md:{n}: link to unknown heading '{target}'")
-    if "Abilities" in files:
-        if INDEX_START not in read("Abilities") or INDEX_END not in read("Abilities"):
-            errors.append("Abilities.md: index markers missing")
-        elif with_index(read("Abilities")) != read("Abilities"):
-            errors.append("Abilities.md: index is stale, run python3 scripts/wiki.py")
+    for page, (start, end) in {"Abilities": (INDEX_START, INDEX_END), "_Sidebar": (SIDE_START, SIDE_END)}.items():
+        if start not in read(page) or end not in read(page):
+            errors.append(f"{page}.md: generated block markers missing")
+        elif current(page) != read(page):
+            errors.append(f"{page}.md: generated block is stale, run python3 scripts/wiki.py")
+    try:
+        images = all_images()
+    except ValueError as e:
+        errors.append(f"diagram: {e}")
+        images = {}
+    on_disk = {p.name for p in IMAGES.glob("*.svg")} if IMAGES.exists() else set()
+    for name, svg in images.items():
+        if not (IMAGES / name).exists() or (IMAGES / name).read_text() != svg:
+            errors.append(f"images/{name} is stale or missing, run python3 scripts/wiki.py")
+    for name in sorted(on_disk - set(images)):
+        errors.append(f"images/{name} is not made by any page, delete it")
+    for p in sorted(files):
+        for ref in re.findall(r"!\[[^\]]*\]\(images/([^)\s]+)\)", read(p)):
+            if ref not in images:
+                errors.append(f"{p}.md: image images/{ref} has no diagram or timeline comment")
     if not errors and BUNDLE.read_text() != build_bundle():
         errors.append("BOSS_CONFIG_DOCS.md is stale or hand-edited, run python3 scripts/wiki.py")
     return errors
@@ -237,7 +289,10 @@ h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}a{color:#0969da;text-d
 code{background:#eff1f3;padding:.2em .4em;border-radius:6px;font-size:85%}pre{background:#f6f8fa;padding:16px;border-radius:6px;overflow:auto}
 pre code{background:none;padding:0}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:6px 13px}
 tr:nth-child(2n){background:#f6f8fa}blockquote{color:#59636e;border-left:4px solid #d1d9e0;margin:0;padding:0 1em}
-footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;color:#59636e;font-size:13px}"""
+nav details>summary{cursor:pointer;font-weight:600;margin:6px 0}nav details details>summary{font-weight:400}
+.markdown-alert{padding:8px 16px;margin:16px 0;border-left:4px solid #0969da}.markdown-alert-tip{border-color:#1a7f37}
+.markdown-alert-warning{border-color:#9a6700}.markdown-alert-title{font-weight:600;display:flex;gap:6px;align-items:center}
+.markdown-alert svg{fill:currentColor}footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;color:#59636e;font-size:13px}"""
 
 
 def render(text):
@@ -249,11 +304,12 @@ def render(text):
 
 def preview(target):
     target.mkdir(parents=True, exist_ok=True)
-    side, foot = render(read("_Sidebar")), render(read("_Footer"))
+    side, foot = render(current("_Sidebar")), render(read("_Footer"))
+    if IMAGES.exists():
+        shutil.copytree(IMAGES, target / "images", dirs_exist_ok=True)
     pages = [p for p in page_order() if (WIKI / f"{p}.md").exists()]
     for i, p in enumerate(pages, 1):
-        text = with_index(read(p)) if p == "Abilities" else read(p)
-        body = render(text)
+        body = render(current(p))
         (target / f"{p}.html").write_text(
             f"<!doctype html><meta charset=utf-8><title>{html.escape(title(p).strip('`'))} - FIW Bosses wiki</title>"
             f"<style>{STYLE}</style><nav>{side}</nav><main><h1>{html.escape(title(p).strip('`'))}</h1>"
@@ -266,8 +322,9 @@ def preview(target):
 def copy_out(target):
     target.mkdir(parents=True, exist_ok=True)
     for page in WIKI.glob("*.md"):
-        text = with_index(page.read_text()) if page.stem == "Abilities" else page.read_text()
-        (target / page.name).write_text(text)
+        (target / page.name).write_text(current(page.stem))
+    if IMAGES.exists():
+        shutil.copytree(IMAGES, target / "images", dirs_exist_ok=True)
 
 
 def main(argv):
@@ -286,10 +343,18 @@ def main(argv):
     if argv:
         print(__doc__)
         return 2
-    if (WIKI / "Abilities.md").exists():
-        (WIKI / "Abilities.md").write_text(with_index(read("Abilities")))
+    for page in GENERATED:
+        if (WIKI / f"{page}.md").exists():
+            (WIKI / f"{page}.md").write_text(current(page))
+    images = all_images()
+    IMAGES.mkdir(exist_ok=True)
+    for old in IMAGES.glob("*.svg"):
+        if old.name not in images:
+            old.unlink()
+    for name, svg in images.items():
+        (IMAGES / name).write_text(svg)
     BUNDLE.write_text(build_bundle())
-    print("wiki: rebuilt Abilities index and BOSS_CONFIG_DOCS.md")
+    print(f"wiki: rebuilt the generated blocks, {len(images)} diagrams and BOSS_CONFIG_DOCS.md")
     return 0
 
 
