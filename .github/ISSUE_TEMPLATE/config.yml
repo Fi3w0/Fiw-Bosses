@@ -6,3 +6,6 @@ contact_links:
   - name: Modrinth page
     url: https://modrinth.com/mod/fiw-bosses
     about: Downloads and version list.
+  - name: CurseForge page
+    url: https://www.curseforge.com/minecraft/mc-mods/fiw-bosses
+    about: Downloads and version list.
