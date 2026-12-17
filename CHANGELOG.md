@@ -18,6 +18,7 @@ matching the tag).
 - `judgment_mark` and `curse_bomb`: the glow on marked players now lasts until the blast.
 - `pull` no longer pulls players in creative or spectator mode.
 - Settings that are 0, negative or the wrong type no longer crash the server, freeze an ability forever or quietly turn it off. For example `slash_wave` with `"width": 0`, a negative `maxTargets` on `soul_tether` or `curse_bomb`, a projectile speed of 0, or `"fireRate": 0` on `tracking_orb`. Such values are now raised to the smallest working value.
+- **NeoForge 26.3:** no more warning about the deprecated `logoFile` setting when the game starts.
 
 ### Changed
 - The docs now give real times. Most abilities count their timers every 2nd game tick, so values like `duration: 100` last about 10 s, and `cooldownTicks: 60` waits about 6 s. Nothing about how bosses play has changed; only the docs were wrong.
