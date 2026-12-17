@@ -1,0 +1,66 @@
+{
+  "id": "qa_ability_fixes",
+  "displayName": "&6QA Ability fixes",
+  "health": 400,
+  "armor": 0.0,
+  "attackDamage": 1.0,
+  "speed": 0.25,
+  "movement": "side",
+  "baseEntity": "custom",
+  "skin": null,
+  "bossBar": {
+    "color": "YELLOW",
+    "showHealth": true
+  },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        { "type": "ground_spike", "cooldownTicks": 80, "params": { "damage": 4.0, "knockback": 1.0 } }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.85,
+      "abilities": [
+        { "type": "mirror_image", "cooldownTicks": 100, "params": { "taunt": "&6QA mirror image" } }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.7,
+      "abilities": [
+        { "type": "judgment_mark", "cooldownTicks": 100, "params": { "damage": 4.0, "castTime": 30, "detonationDelay": 60, "preCastMessage": "&6QA judgment mark", "postHitMessage": "&6QA judgment blast" } }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.55,
+      "abilities": [
+        { "type": "curse_bomb", "cooldownTicks": 100, "params": { "damage": 4.0 } }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.4,
+      "abilities": [
+        { "type": "pull", "cooldownTicks": 80, "params": { "taunt": "&6QA pull" } }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.25,
+      "abilities": [
+        { "type": "slash_wave", "cooldownTicks": 80, "params": { "damage": 2.0, "width": 0, "speed": 0, "range": 4, "taunt": "&6QA slash wave, width 0" } },
+        { "type": "tracking_orb", "cooldownTicks": 100, "params": { "damage": 1.0, "fireRate": 0, "duration": 20 } },
+        { "type": "soul_tether", "cooldownTicks": 100, "params": { "pulseDamage": 1.0, "snapDamage": 1.0, "maxTargets": -1 } }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.1,
+      "abilities": [
+        { "type": "shockwave", "cooldownTicks": 120, "params": { "damage": 1.0, "taunt": "&6QA shockwave" } },
+        { "type": "sonic_boom", "cooldownTicks": 120, "params": { "damage": 1.0, "taunt": "&6QA sonic boom" } },
+        { "type": "ice_crystal", "cooldownTicks": 120, "params": { "damage": 1.0, "taunt": "&6QA ice crystal" } },
+        { "type": "fire_arrow", "cooldownTicks": 120, "params": { "damage": 1.0, "taunt": "&6QA fire arrow" } },
+        { "type": "crimson_slash", "cooldownTicks": 120, "params": { "damage": 1.0, "taunt": "&6QA crimson slash" } }
+      ]
+    }
+  ],
+  "loot": []
+}

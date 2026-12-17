@@ -1,4 +1,4 @@
-# QA pack (1.3.3)
+# QA pack (1.3.4)
 
 One test pack for the current version. Update it in place for each release instead of adding
 new folders.
@@ -50,6 +50,19 @@ Stay within 8 blocks (creative/spectator players are not captured).
 - [ ] `/boss spawn qa_new_abilities`, survival, within 20 blocks: phase 1 casts `earthquake`, a crack that runs toward you and launches you (4 damage).
 - [ ] `/boss phase @e[nbt={BossId:"qa_new_abilities"}] set 2`: `doom_mark` marks you. Stay in sight: 6 damage. Hide behind a block (or run far away) when it ends: "The mark fades." It keeps fighting during the countdown.
 - [ ] `/boss phase @e[nbt={BossId:"qa_new_abilities"}] set 3`: `bone_cage` traps you in a bone particle ring with Slowness II. Walking, sprinting or pearling out pushes you back in (2 damage). It ends after 4 s.
+
+### Ability fixes (1.3.4)
+
+`/boss spawn qa_ability_fixes` on flat ground, survival, within 10 blocks. Change phase with
+`/boss phase @e[nbt={BossId:"qa_ability_fixes"}] set <n>`.
+
+- [ ] Phase 1 `ground_spike`: red rings for about 4 s, then stone columns burst out, hurt you (4 damage) and throw you up. No block is left behind or changed, and no stone drops.
+- [ ] Phase 2 `mirror_image`: the boss stays invisible for the whole 10 s, then reappears.
+- [ ] Phase 3 `judgment_mark`: you glow until the blast (about 9 s).
+- [ ] Phase 4 `curse_bomb`: you glow until the blast (about 6 s).
+- [ ] Phase 5 `pull`: drags you in survival. `/gamemode creative` next to a second survival player, or just after it starts: creative is not pulled.
+- [ ] Phase 6, broken settings on purpose (`width` 0, `speed` 0, `fireRate` 0, `maxTargets` -1): no crash or freeze, and all three abilities keep being used.
+- [ ] Phase 7: `shockwave`, `sonic_boom`, `ice_crystal`, `fire_arrow` and `crimson_slash` each show their `QA ...` chat line.
 
 ## 3. Skins
 
